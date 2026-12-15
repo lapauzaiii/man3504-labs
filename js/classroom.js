@@ -96,8 +96,8 @@
     const x=i=>48+i*(w-66)/Math.max(values.length-1,1),y=v=>h-32-(v-low)/(high-low)*(h-60);
     ctx.strokeStyle='#89939c';ctx.beginPath();ctx.moveTo(48,18);ctx.lineTo(48,h-32);ctx.lineTo(w-18,h-32);ctx.stroke();
     for(let i=0;i<4;i++){const value=low+i*(high-low)/3;ctx.fillText(value.toFixed(1),3,y(value)+4);}
-    ctx.strokeStyle='#067c86';ctx.lineWidth=2;ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke();
-    values.forEach((v,i)=>{ctx.fillStyle='#067c86';ctx.beginPath();ctx.arc(x(i),y(v),3,0,Math.PI*2);ctx.fill();ctx.fillStyle=dark; if(values.length<=8||i%4===0)ctx.fillText(String(i+1),x(i)-3,h-12);});
+    ctx.strokeStyle='#1b3a5c';ctx.lineWidth=2;ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke();
+    values.forEach((v,i)=>{ctx.fillStyle='#1b3a5c';ctx.beginPath();ctx.arc(x(i),y(v),3,0,Math.PI*2);ctx.fill();ctx.fillStyle=dark; if(values.length<=8||i%4===0)ctx.fillText(String(i+1),x(i)-3,h-12);});
   }
   draw();drawWork();window.addEventListener('resize',draw);window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 })();

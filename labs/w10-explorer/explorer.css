@@ -1,18 +1,18 @@
 /* Week 10 Lean Explorer — builds on ../../styles/shared.css tokens */
 :root {
-  --teal: #067c86;
+  --teal: #1b3a5c;
   --amber: #b45309;
   --red: #b42318;
   --green: #1f7a3a;
-  --va: #067c86;
+  --va: #1b3a5c;
   --wait: #E97132;
-  --choice: #8a6fb0;
+  --choice: #5b7896;
   --water: #3b82c4;
   --ink: var(--text-primary);
   --card: var(--bg-secondary);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --teal: #4fc3cc; --va: #4fc3cc; --amber: #f0a35e; --red: #ff8a80; --green: #6fcf8f; --choice: #b8a2db; --water: #4f8fca; }
+  :root { --teal: #9cc3e6; --va: #9cc3e6; --amber: #f0a35e; --red: #ff8a80; --green: #6fcf8f; --choice: #b8c7d6; --water: #4f8fca; }
 }
 
 body { font-size: 15px; }
@@ -169,7 +169,7 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); text-a
 .day b { display: block; margin-bottom: 4px; }
 .blk { border-radius: 4px; padding: 3px 5px; margin-bottom: 3px; color: #fff; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .b-IPA { background: #0E2841; }
-.b-Lager { background: #067c86; }
+.b-Lager { background: #1b3a5c; }
 .b-Seasonal { background: #b4541f; }
 @media (prefers-color-scheme: dark) { .b-IPA { background: #3a5f8a; } }
 
@@ -188,7 +188,7 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); text-a
 .vsm-bar .choice-wait { background: var(--wait); }
 .vsm td:nth-child(2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .vsm .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #fff; }
-.tag-va { background: #067c86; }
+.tag-va { background: #1b3a5c; }
 .tag-wait { background: #b4541f; }
 .toggle2 { display: inline-flex; border: 1px solid var(--choice); border-radius: 6px; overflow: hidden; }
 .toggle2 button { min-height: 36px; padding: 4px 10px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
