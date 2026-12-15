@@ -268,59 +268,64 @@ function displayScenarios() {
 }
 
 // ============================================
-// Phase 2: Quiz Questions (Exact from W5.C)
+// Phase 2: Practice cards (written for this lab; not drawn from W5.C)
 // ============================================
 
 const quizzes = [
   {
     id: 'q1',
-    question: 'Which method uses repeated anonymous questionnaires to move a panel of experts toward a forecast?',
+    question: 'Cowford Green Build needs a five-year forecast of demand for net-zero homes, a market with no sales history. It asks eight outside experts for estimates over three anonymous rounds, sharing a summary between rounds. Which method is this?',
     type: 'multiple-choice',
-    options: ['Delphi method', 'Sales force composite', 'Market survey', 'Moving average'],
+    options: ['Delphi method', 'Jury of executive opinion', 'Market survey', 'Linear regression'],
     correctAnswer: 0,
-    explanation: 'Delphi is the structured, iterative expert method that uses anonymity to reduce groupthink.',
+    explanation: 'Anonymous, repeated rounds of expert input with feedback between rounds is the Delphi method. Anonymity keeps one strong voice from steering the group.',
   },
   {
     id: 'q2',
-    question: 'A sales force composite is built primarily from:',
+    question: 'Before launching an oat-milk cold brew, Cowford Coffee asks 400 customers in its cafés whether they would buy it at $5.50. Which method is this, and what is its main weakness?',
     type: 'multiple-choice',
-    options: ['External economists', 'Estimates from salespeople closest to customers', 'Anonymous consumer panels', 'Time-series smoothing'],
+    options: [
+      'Sales force composite; salespeople are too optimistic',
+      'Market survey; people do not always buy what they say they will',
+      'Delphi method; it takes too many rounds',
+      'Moving average; it lags the trend',
+    ],
     correctAnswer: 1,
-    explanation: 'Sales force composite leverages the frontline input of salespeople who know customers best.',
+    explanation: 'Asking potential customers directly is a market survey. Stated intent tends to run higher than actual purchases, so treat the result as an upper bound.',
   },
   {
     id: 'q3',
-    question: 'Which qualitative method directly asks potential customers about purchasing intentions?',
+    question: 'Cowford Logistics fits daily deliveries = 120 + 0.8 × (online orders the day before). Yesterday brought 500 online orders. How many deliveries does it forecast today?',
     type: 'multiple-choice',
-    options: ['Jury of executive opinion', 'Delphi method', 'Market survey', 'Trend projection'],
+    options: ['120', '400', '520', '620'],
     correctAnswer: 2,
-    explanation: 'Market survey gathers direct customer input on purchase intent—ideal for new products.',
+    explanation: 'y = 120 + 0.8 × 500 = 120 + 400 = 520 deliveries.',
   },
   {
     id: 'q4',
-    question: 'In the regression equation y = a + bx, the slope b represents:',
+    question: 'Cowford Coffee regresses daily iced drink sales on the day\'s high temperature (°F): sales = −150 + 6x. What does the 6 mean?',
     type: 'multiple-choice',
     options: [
-      'The forecast when x equals zero',
-      'The expected change in y for a one-unit increase in x',
-      'The unexplained proportion of variation',
-      'The average forecast error',
+      'About 6 more iced drinks are sold for each additional degree',
+      'Sales are 6 when the temperature is zero',
+      '6% of the variation in sales is explained',
+      'The forecast is off by 6 drinks on average',
     ],
-    correctAnswer: 1,
-    explanation: 'The slope b quantifies the rate of change—how much y changes per unit change in x.',
+    correctAnswer: 0,
+    explanation: 'The slope is the expected change in y for a one-unit increase in x. The intercept (−150) has no useful meaning here, because the data never include days near 0°F.',
   },
   {
     id: 'q5',
-    question: 'An R-squared value of 0.85 means:',
+    question: 'A regression of Cowford Medical Supply\'s weekly orders on regional hospital admissions has R² = 0.64. Which statement is supported?',
     type: 'multiple-choice',
     options: [
-      'The forecast is accurate 85% of the time',
-      '85% of the variation in the dependent variable is explained by the model',
-      'The slope equals 0.85',
-      'The model proves causation',
+      'Admissions cause 64% of orders',
+      'The forecast will be right 64% of the time',
+      'About 64% of the week-to-week variation in orders moves with admissions',
+      'The slope is 0.64',
     ],
-    correctAnswer: 1,
-    explanation: 'R² measures the proportion of variance explained—not forecast accuracy or causation.',
+    correctAnswer: 2,
+    explanation: 'R² is the share of variation in y explained by the model. It does not measure accuracy or prove causation.',
   },
 ];
 
@@ -349,7 +354,7 @@ function initializeQuizzes() {
     side.textContent = showingAnswer ? 'Answer' : 'Question';
 
     const title = DOMUtils.create('div', 'flashcard-title');
-    title.textContent = `Concept Check ${currentIndex + 1} of ${quizzes.length}`;
+    title.textContent = `Practice card ${currentIndex + 1} of ${quizzes.length}`;
 
     const main = DOMUtils.create('div', 'flashcard-main');
     main.textContent = showingAnswer ? q.options[q.correctAnswer] : q.question;
