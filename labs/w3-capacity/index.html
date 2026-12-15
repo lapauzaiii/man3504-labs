@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3 Capacity and Bottleneck Lab | MAN 3504</title>
+  <meta name="description" content="Find the bottleneck, move it, and compare capacity decisions with expected value. Cowford Logistics, Coffee, and Green Build.">
+  <link rel="stylesheet" href="../../styles/course.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../../weeks/w03/">Week 3</a></nav>
+  <p class="kicker">Week 3 · Interactive lab · Ungraded</p>
+  <h1>Capacity and Bottleneck Lab</h1>
+  <p class="sub">Find the step that limits the whole process, see what happens when you improve it, and weigh a capacity decision under uncertainty. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 3 Recap has the same formulas.</p></noscript>
+
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Find the bottleneck</h2>
+    <p>Pick a scenario, then change any capacity or the demand. Use <strong>+10%</strong> on a step to see whether output moves, and where the bottleneck goes next.</p>
+    <div class="scenario-pick" role="group" aria-label="Scenario">
+      <button type="button" class="btn ghost" data-scenario="logistics">Cowford Logistics sort center</button>
+      <button type="button" class="btn ghost" data-scenario="coffee">Cowford Coffee morning rush</button>
+      <button type="button" class="btn ghost" data-scenario="greenbuild">Cowford Green Build plants</button>
+    </div>
+    <p id="scenarioNote" class="fine"></p>
+    <div class="process" id="process"></div>
+    <div class="demand-row">
+      <label for="demand">Demand (<span class="unit"></span>)</label>
+      <input id="demand" type="number" min="0" step="any" inputmode="decimal">
+    </div>
+    <div class="result" id="processResult" aria-live="polite"></div>
+    <details class="log-wrap"><summary>What you changed</summary><ol id="log" class="log"></ol></details>
+    <p class="actions"><button type="button" class="btn ghost" id="resetProcess">Reset this scenario</button></p>
+  </section>
+
+  <section class="panel" aria-labelledby="p2">
+    <h2 id="p2">2. Measure capacity</h2>
+    <p>Starts with the Logistics sort center from class. Try your own numbers.</p>
+    <div class="grid-3">
+      <label>Design capacity<input id="design" type="number" min="0" step="any" value="1200"></label>
+      <label>Effective capacity<input id="effective" type="number" min="0" step="any" value="1050"></label>
+      <label>Actual output<input id="actual" type="number" min="0" step="any" value="945"></label>
+    </div>
+    <div class="result" id="measureResult" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="p3">
+    <h2 id="p3">3. Decide before you know demand</h2>
+    <p>Green Build's facility decision from class. Change the probabilities or payoffs and watch the expected values. Probabilities must add up to 1.</p>
+    <div class="table-wrap">
+      <table class="ev-table">
+        <thead><tr><th scope="col">Demand</th><th scope="col">Probability</th><th scope="col">Build</th><th scope="col">Don't build</th></tr></thead>
+        <tbody id="evBody"></tbody>
+      </table>
+    </div>
+    <div class="result" id="evResult" aria-live="polite"></div>
+    <p class="fine">Expected value is a long-run average. Ask what happens to the company in the worst row before you trust it.</p>
+  </section>
+
+  <p class="actions"><a class="btn ghost" href="../../weeks/w03/">Back to Week 3</a> <a class="btn ghost" href="../../weeks/w03/recap/">Week 3 Recap</a></p>
+</main>
+</body>
+</html>

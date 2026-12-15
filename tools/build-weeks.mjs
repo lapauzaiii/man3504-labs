@@ -1,0 +1,390 @@
+#!/usr/bin/env node
+// Builds the Spring 2027 week pages from content/wNN.md.
+//
+// content/wNN.md holds each week's Notion page text exactly as the Notion
+// fetch returns it (Course Site Source, Spring 2027). This script turns that
+// text into three static pages per week:
+//   weeks/wNN/index.html          hub with Before, During, and After
+//   weeks/wNN/present/index.html  the class deck (present mode or read mode)
+//   weeks/wNN/recap/index.html    the printable Weekly Recap
+//
+// Usage: node tools/build-weeks.mjs [content-dir] [output-root]
+// Instructor-only material must never reach this folder. The publish check
+// below stops the build if it finds any sign of it.
+
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+/* ---------- publish check ---------- */
+
+const BLOCKED = [
+  [/🔒/u, 'a locked (instructor-only) marker'],
+  [/instructor only/i, 'the words "Instructor Only"'],
+  [/answer key/i, 'the words "answer key"'],
+  [/talk track/i, 'the words "talk track"'],
+  [/notion\.(so|site)|app\.notion\.com/i, 'a Notion link'],
+];
+
+export function publishCheck(text, label = 'content') {
+  for (const [re, what] of BLOCKED) {
+    const m = text.match(re);
+    if (m) {
+      const line = text.slice(0, m.index).split('\n').length;
+      throw new Error(`Publish check failed in ${label}, line ${line}: found ${what}. Instructor material stays in Notion.`);
+    }
+  }
+}
+
+/* ---------- Notion text clean-up ---------- */
+
+// Drop child-page blocks (the locked instructor subpage shows up as one) and
+// turn Notion's line breaks and escapes back into plain Markdown.
+export function normalize(raw) {
+  return raw
+    .replace(/\r\n/g, '\n')
+    .replace(/<page\b[^>]*>[\s\S]*?<\/page>/g, '')
+    .replace(/<br\s*\/?>/g, '\n')
+    .replace(/<\/?(b|strong)>/g, '**')
+    .replace(/<\/?(i|em)>/g, '*')
+    .replace(/\\([$*_`[\]()#>|~-])/g, '$1');
+}
+
+/* ---------- inline Markdown ---------- */
+
+export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Links in the Notion pages are written from the site root, such as
+// [Lab](/labs/w3-capacity/). BASE turns them into relative links for the page
+// being rendered, so they work under the GitHub Pages project path.
+let BASE = './';
+
+export function inline(md) {
+  let out = esc(md);
+  out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => {
+    let safe = /^(https?:\/\/|\.{0,2}\/|#)/.test(href.replace(/&amp;/g, '&')) ? href : '#';
+    if (/^\/(?!\/)/.test(safe)) safe = BASE + safe.slice(1);
+    const ext = /^https?:/.test(safe) ? ' target="_blank" rel="noopener"' : '';
+    return `<a href="${safe}"${ext}>${text}</a>`;
+  });
+  return out;
+}
+
+/* ---------- block parser ---------- */
+
+// Splits a run of lines into blocks: paragraphs, bullet lists, numbered
+// lists, checkbox lists (question options), and tables.
+export function blocks(lines) {
+  const out = [];
+  let i = 0;
+  const isBlank = l => !l.trim();
+  while (i < lines.length) {
+    const l = lines[i];
+    if (isBlank(l)) { i++; continue; }
+    let m;
+    if (/^- \[( |x)\] /.test(l)) {
+      const items = [];
+      while (i < lines.length && (m = lines[i].match(/^- \[( |x)\] (.*)$/))) { items.push({ correct: m[1] === 'x', text: m[2] }); i++; }
+      out.push({ type: 'options', items });
+    } else if (/^- /.test(l)) {
+      const items = [];
+      while (i < lines.length && /^- /.test(lines[i])) { items.push(lines[i].slice(2)); i++; }
+      out.push({ type: 'ul', items });
+    } else if (/^\d+\. /.test(l)) {
+      const items = [];
+      while (i < lines.length && (m = lines[i].match(/^\d+\. (.*)$/))) { items.push(m[1]); i++; }
+      out.push({ type: 'ol', items });
+    } else if (/^\|/.test(l)) {
+      const rows = [];
+      while (i < lines.length && /^\|/.test(lines[i])) {
+        const cells = lines[i].trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+        if (!cells.every(c => /^:?-{3,}:?$/.test(c))) rows.push(cells);
+        i++;
+      }
+      out.push({ type: 'table', head: rows[0], rows: rows.slice(1) });
+    } else {
+      out.push({ type: 'p', text: l.trim() });
+      i++;
+    }
+  }
+  return out;
+}
+
+// A question is a paragraph (optionally starting "Poll:" or "**Q1.**"),
+// followed by checkbox options and an "Explanation:" paragraph.
+function takeQuestion(bs, start) {
+  const prompt = bs[start];
+  const opts = bs[start + 1];
+  if (!prompt || prompt.type !== 'p' || !opts || opts.type !== 'options') return null;
+  const exp = bs[start + 2];
+  const hasExp = exp && exp.type === 'p' && /^Explanation:/.test(exp.text);
+  const correct = opts.items.filter(o => o.correct).length;
+  if (correct !== 1) throw new Error(`Question "${prompt.text.slice(0, 60)}" needs exactly one checked option (found ${correct}).`);
+  return {
+    q: {
+      prompt: prompt.text.replace(/^Poll:\s*/, '').replace(/^\*\*Q\d+\.\*\*\s*/, ''),
+      options: opts.items,
+      explanation: hasExp ? exp.text.replace(/^Explanation:\s*/, '') : '',
+    },
+    used: hasExp ? 3 : 2,
+  };
+}
+
+function sections(lines, level) {
+  const marker = '#'.repeat(level) + ' ';
+  const out = [];
+  let cur = null;
+  for (const l of lines) {
+    if (l.startsWith(marker)) { cur = { title: l.slice(marker.length).trim(), lines: [] }; out.push(cur); }
+    else if (cur) cur.lines.push(l);
+  }
+  return out;
+}
+
+export function parseWeek(raw, label = 'week') {
+  publishCheck(raw, label);
+  const text = normalize(raw);
+  const lines = text.split('\n');
+  const firstH2 = lines.findIndex(l => l.startsWith('## '));
+  const meta = {};
+  for (const l of lines.slice(0, firstH2 < 0 ? lines.length : firstH2)) {
+    const m = l.match(/^([A-Za-z ]+):\s*(.+)$/);
+    if (m) meta[m[1].trim().toLowerCase()] = m[2].trim();
+  }
+  for (const k of ['week', 'title']) if (!meta[k]) throw new Error(`${label}: missing "${k[0].toUpperCase() + k.slice(1)}:" line at the top.`);
+  const week = { meta, number: Number(meta.week), before: {}, slides: [], after: { recap: [], practice: [], labs: [] } };
+  const top = Object.fromEntries(sections(lines, 2).map(s => [s.title.toLowerCase(), s.lines]));
+
+  for (const s of sections(top.before || [], 3)) {
+    const key = s.title.toLowerCase();
+    const bs = blocks(s.lines);
+    if (key.startsWith('warm')) week.before.warmup = takeQuestion(bs, 0)?.q;
+    else week.before[key] = bs;
+  }
+
+  for (const s of sections(top.during || [], 3)) {
+    if (!/^Slide:/.test(s.title)) continue;
+    const bs = blocks(s.lines);
+    const slide = { title: s.title.replace(/^Slide:\s*/, ''), tag: '', body: [] };
+    for (let i = 0; i < bs.length; i++) {
+      const b = bs[i];
+      if (b.type === 'p' && /^Tag:/.test(b.text)) { slide.tag = b.text.replace(/^Tag:\s*/, ''); continue; }
+      if (b.type === 'p' && /^Steps:\s*$/.test(b.text) && bs[i + 1]?.type === 'ol') { slide.body.push({ type: 'steps', items: bs[i + 1].items }); i++; continue; }
+      if (b.type === 'p' && /^Poll:/.test(b.text)) {
+        const got = takeQuestion(bs, i);
+        if (!got) throw new Error(`${label}: poll on slide "${slide.title}" has no options.`);
+        slide.body.push({ type: 'poll', ...got.q }); i += got.used - 1; continue;
+      }
+      if (b.type === 'p' && /^Lab:/.test(b.text)) { slide.body.push({ type: 'lab', text: b.text.replace(/^Lab:\s*/, '') }); continue; }
+      slide.body.push(b);
+    }
+    week.slides.push(slide);
+  }
+
+  for (const s of sections(top.after || [], 3)) {
+    const bs = blocks(s.lines);
+    if (/^Recap:/.test(s.title)) week.after.recap.push({ title: s.title.replace(/^Recap:\s*/, ''), blocks: bs });
+    else if (/^Practice/i.test(s.title)) {
+      for (let i = 0; i < bs.length; i++) {
+        const got = takeQuestion(bs, i);
+        if (got) { week.after.practice.push(got.q); i += got.used - 1; }
+      }
+    } else if (/^Labs?/i.test(s.title)) week.after.labs = bs.flatMap(b => b.type === 'ul' ? b.items : []);
+  }
+  if (!week.slides.length) throw new Error(`${label}: no slides found under "## During".`);
+  return week;
+}
+
+/* ---------- renderers ---------- */
+
+const pad = n => String(n).padStart(2, '0');
+
+function renderBlock(b) {
+  switch (b.type) {
+    case 'p': return `<p>${inline(b.text)}</p>`;
+    case 'ul': return `<ul>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ul>`;
+    case 'ol': return `<ol>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ol>`;
+    case 'table': return `<div class="table-wrap"><table><thead><tr>${b.head.map(h => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'steps': return `<ol class="steps">${b.items.map(t => `<li class="step">${inline(t)}</li>`).join('')}</ol>`;
+    case 'lab': return `<p class="lab-link">${inline(b.text).replace('<a ', '<a class="btn-lab" ')}</p>`;
+    case 'poll': return renderQuestion(b, 'poll');
+    default: return '';
+  }
+}
+
+let qid = 0;
+function renderQuestion(q, kind) {
+  const id = `q${++qid}`;
+  const letters = 'ABCDEFGH';
+  return `<div class="question ${kind}" data-kind="${kind}" id="${id}">
+  <p class="q-prompt">${inline(q.prompt)}</p>
+  <ol class="q-options" role="list">${q.options.map((o, i) => `<li><button type="button" class="q-opt"${o.correct ? ' data-correct' : ''}><span class="q-letter">${letters[i]}</span><span class="q-text">${inline(o.text)}</span><span class="q-mark" aria-hidden="true"></span></button></li>`).join('')}</ol>
+  ${q.explanation ? `<p class="q-explain" hidden><strong>Why:</strong> ${inline(q.explanation)}</p>` : ''}
+  <p class="q-status visually-hidden" aria-live="polite"></p>
+</div>`;
+}
+
+function page({ title, description, depth, body, bodyClass = '', scripts = [] }) {
+  const up = '../'.repeat(depth);
+  if (BASE !== (up || './')) throw new Error('Internal: page rendered with the wrong link base.');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)} | MAN 3504</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="stylesheet" href="${up}styles/course.css">
+${scripts.map(s => `  <script src="${up}js/${s}" defer></script>`).join('\n')}
+</head>
+<body class="${bodyClass}">
+<!-- Generated by tools/build-weeks.mjs from content/. Edit the Notion page, then rebuild; do not edit this file by hand. -->
+${body}
+</body>
+</html>
+`;
+}
+
+function weekHeader(w, depth, here) {
+  const up = '../'.repeat(depth);
+  const n = pad(w.number);
+  const m = w.meta;
+  const links = [['Week hub', `${up}weeks/w${n}/`], ['Class deck', `${up}weeks/w${n}/present/`], ['Recap', `${up}weeks/w${n}/recap/`]];
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="${up}weeks/">All weeks</a></nav>
+  <p class="kicker">Week ${w.number}${m.dates ? ` · ${esc(m.dates)}` : ''}</p>
+  <h1>${inline(m.title)}</h1>
+  ${m.subsidiaries ? `<p class="sub">${esc(m.subsidiaries)}</p>` : ''}
+  <nav class="week-nav" aria-label="Week ${w.number} pages">${links.map(([t, h]) => `<a href="${h}"${t === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+</header>`;
+}
+
+export function renderHub(w) {
+  qid = 0;
+  BASE = '../../';
+  const b = w.before;
+  const reading = b.reading ? b.reading.map(renderBlock).join('') : '';
+  const think = b['things to think about'] ? b['things to think about'].map(renderBlock).join('') : '';
+  const outline = w.slides.map((s, i) => `<li><a href="present/#s${i + 1}">${inline(s.title)}</a></li>`).join('');
+  const body = `${weekHeader(w, 2, 'Week hub')}
+<nav class="phase-tabs" aria-label="Phases"><a href="#before">Before class</a><a href="#during">During class</a><a href="#after">After class</a></nav>
+<main id="main" class="hub">
+  <section id="before" class="phase" aria-labelledby="before-h">
+    <h2 id="before-h"><span class="phase-num">1</span> Before class</h2>
+    <div class="grid-2">
+      <div class="panel"><h3>Reading</h3>${reading}</div>
+      <div class="panel"><h3>Things to think about</h3>${think}<p class="fine">Bring your answers to class. We start with them.</p></div>
+    </div>
+    ${b.warmup ? `<div class="panel"><h3>Warm-up</h3><p class="fine">Self-check. Ungraded, and nothing is saved or submitted.</p>${renderQuestion(b.warmup, 'selfcheck')}</div>` : ''}
+  </section>
+  <section id="during" class="phase" aria-labelledby="during-h">
+    <h2 id="during-h"><span class="phase-num">2</span> During class</h2>
+    <div class="panel">
+      <p>The class deck works two ways. In class it is projected and advanced with the presenter remote. On your own, read it as a page and reveal each step yourself, which is also how to catch up if you missed class.</p>
+      <p class="actions"><a class="btn" href="present/">Read the class deck</a> <a class="btn ghost" href="present/?present">Present (instructor)</a></p>
+      <details><summary>Slide outline (${w.slides.length} slides)</summary><ol class="outline">${outline}</ol></details>
+    </div>
+  </section>
+  <section id="after" class="phase" aria-labelledby="after-h">
+    <h2 id="after-h"><span class="phase-num">3</span> After class</h2>
+    <div class="grid-2">
+      <div class="panel"><h3>Weekly Recap</h3><p>One page with the big ideas, key terms, formulas, common mistakes, and what you should be able to do. Print it or keep it open while you study.</p><p class="actions"><a class="btn" href="recap/">Open the Week ${w.number} Recap</a></p></div>
+      <div class="panel"><h3>Lab and graded work</h3>${w.after.labs.length ? `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul>` : ''}${w.meta.due ? `<p><strong>Due:</strong> ${inline(w.meta.due)}.</p>` : ''}<p class="fine">Canvas is authoritative for due dates and grades. Nothing on this site counts toward your grade.</p></div>
+    </div>
+    ${w.after.practice.length ? `<div class="panel"><h3>Practice (${w.after.practice.length} questions)</h3><p class="fine">Self-check. Pick an answer to see whether it is right and why. Ungraded; nothing is saved or submitted. These are practice questions only and do not come from your quizzes.</p>${w.after.practice.map((q, i) => `<div class="practice-item"><p class="q-num">Question ${i + 1}</p>${renderQuestion(q, 'selfcheck')}</div>`).join('')}</div>` : ''}
+  </section>
+</main>
+<footer class="site-footer"><p>MAN 3504 Operations Management · Cowford Holdings is a fictional company used for teaching.</p></footer>`;
+  return page({ title: `Week ${w.number}: ${w.meta.title}`, description: `Week ${w.number} of MAN 3504: before, during, and after class.`, depth: 2, body, scripts: ['selfcheck.js'] });
+}
+
+export function renderDeck(w) {
+  qid = 0;
+  BASE = '../../../';
+  const total = w.slides.length;
+  const slides = w.slides.map((s, i) => {
+    const isTitle = i === 0;
+    return `<section class="slide${isTitle ? ' title-slide' : ''}" id="s${i + 1}" aria-label="Slide ${i + 1} of ${total}: ${esc(s.title)}">
+  ${s.tag ? `<p class="tag">${inline(s.tag)}</p>` : ''}
+  <h2>${inline(s.title)}</h2>
+  <div class="slide-body">${s.body.map(renderBlock).join('\n')}</div>
+</section>`;
+  }).join('\n');
+  const body = `${weekHeader(w, 3, 'Class deck')}
+<div class="deck-tools" role="group" aria-label="Deck view">
+  <button type="button" class="btn" id="btnPresent">Present</button>
+  <button type="button" class="btn ghost" id="btnRevealAll">Show every step</button>
+  <a class="btn ghost" href="../../../clicker/">Test the presenter remote</a>
+</div>
+<main id="main" class="deck" tabindex="-1">
+${slides}
+</main>
+<div class="present-ui" hidden>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <p class="counter" aria-live="polite"></p>
+  <div class="present-buttons"><button type="button" data-go="prev" aria-label="Previous">‹</button><button type="button" data-go="next" aria-label="Next">›</button><button type="button" data-go="exit" aria-label="Exit presenting">✕</button></div>
+</div>
+<div class="blackout" hidden></div>`;
+  return page({ title: `Week ${w.number} class deck: ${w.meta.title}`, description: `Week ${w.number} class deck. Present with a remote or read on your own.`, depth: 3, body, bodyClass: 'deck-page', scripts: ['selfcheck.js', 'present.js'] });
+}
+
+export function renderRecap(w) {
+  BASE = '../../../';
+  const sectionsHtml = w.after.recap.map(r => `<section class="recap-block"><h2>${inline(r.title)}</h2>${r.blocks.map(renderBlock).join('')}</section>`).join('\n');
+  const body = `${weekHeader(w, 3, 'Recap')}
+<main id="main" class="recap">
+  <p class="actions no-print"><button type="button" class="btn ghost" onclick="window.print()">Print or save as PDF</button></p>
+  <div class="recap-grid">${sectionsHtml}</div>
+  <p class="fine">Week ${w.number} Recap · MAN 3504 · Canvas is authoritative for due dates and grades.</p>
+</main>`;
+  return page({ title: `Week ${w.number} Recap: ${w.meta.title}`, description: `One-page recap of Week ${w.number} for review and recall.`, depth: 3, body, bodyClass: 'recap-page' });
+}
+
+export function renderIndex(weeks) {
+  BASE = '../';
+  const rows = weeks.map(w => `<li><a href="w${pad(w.number)}/"><span class="wk">Week ${w.number}</span> ${inline(w.meta.title)}</a>${w.meta.dates ? ` <span class="fine">${esc(w.meta.dates)}</span>` : ''}</li>`).join('');
+  const body = `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><p class="kicker">MAN 3504 Operations Management · Spring 2027</p><h1>Weekly class pages</h1><p class="sub">Each week has three parts: before class, during class, and after class, plus a one-page recap.</p></header>
+<main id="main" class="hub"><div class="panel"><ol class="week-list">${rows}</ol></div></main>`;
+  return page({ title: 'Spring 2027 weekly class pages', description: 'MAN 3504 Spring 2027 weekly class pages.', depth: 1, body });
+}
+
+/* ---------- main ---------- */
+
+export function buildAll(contentDir = join(ROOT, 'content'), outRoot = ROOT) {
+  const files = readdirSync(contentDir).filter(f => /^w\d{2}\.md$/.test(f)).sort();
+  const weeks = files.map(f => parseWeek(readFileSync(join(contentDir, f), 'utf8'), f));
+  const written = [];
+  const write = (rel, html) => {
+    publishCheck(html, rel);
+    const p = join(outRoot, rel);
+    mkdirSync(dirname(p), { recursive: true });
+    writeFileSync(p, html);
+    written.push(rel);
+  };
+  for (const w of weeks) {
+    const n = pad(w.number);
+    write(`weeks/w${n}/index.html`, renderHub(w));
+    write(`weeks/w${n}/present/index.html`, renderDeck(w));
+    write(`weeks/w${n}/recap/index.html`, renderRecap(w));
+  }
+  write('weeks/index.html', renderIndex(weeks));
+  return written;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const [contentDir, outRoot] = process.argv.slice(2);
+  try {
+    const written = buildAll(contentDir, outRoot);
+    console.log(`Built ${written.length} pages:\n  ${written.join('\n  ')}`);
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
+}

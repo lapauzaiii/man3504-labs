@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { parseWeek, publishCheck, normalize, buildAll } from '../tools/build-weeks.mjs';
+import { extractContent } from '../tools/import-notion.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const w03 = readFileSync(join(ROOT, 'content/w03.md'), 'utf8');
+
+test('Week 3 parses into a complete week', () => {
+  const w = parseWeek(w03, 'w03.md');
+  assert.equal(w.number, 3);
+  assert.equal(w.slides.length, 20);
+  assert.equal(w.after.practice.length, 9);
+  assert.ok(w.before.warmup, 'warm-up question');
+  assert.equal(w.before['things to think about'][0].items.length, 4);
+  assert.deepEqual(w.after.recap.map(r => r.title), ['Big ideas', 'Key terms', 'Formulas', 'Common mistakes', 'You should be able to']);
+  const polls = w.slides.flatMap(s => s.body.filter(b => b.type === 'poll'));
+  assert.equal(polls.length, 7);
+  polls.forEach(p => assert.equal(p.options.filter(o => o.correct).length, 1));
+  const steps = w.slides.flatMap(s => s.body.filter(b => b.type === 'steps'));
+  assert.equal(steps.length, 6);
+});
+
+test('Notion escapes and tags are undone', () => {
+  assert.equal(normalize('<b>EV</b> = \\$639,000<br />Next'), '**EV** = $639,000\nNext');
+  const w = parseWeek(w03, 'w03.md');
+  const ev = w.slides.find(s => s.title.startsWith('Deciding')).body.find(b => b.type === 'steps');
+  assert.match(ev.items[1], /\*\*\$639,000\*\*$/);
+});
+
+test('publish check blocks instructor material', () => {
+  for (const bad of ['🔒 W03 Instructor Only', 'See the answer key', 'Talk track: slide 3', 'https://app.notion.com/p/abc', 'notion.so/x']) {
+    assert.throws(() => publishCheck(bad, 'sample'), /Publish check failed/);
+  }
+  assert.doesNotThrow(() => publishCheck(w03, 'w03.md'));
+});
+
+test('importing a Notion fetch drops child pages and wrappers', () => {
+  const fetched = `<page url="x">\n<content>\nWeek: 9\n\n<page url="https://app.notion.com/p/123">\n🔒 W09 Instructor Only\n</page>\n</content>\n</page>`;
+  const out = extractContent(fetched);
+  assert.equal(out, 'Week: 9\n');
+});
+
+test('a poll needs exactly one correct option', () => {
+  const bad = 'Week: 1\nTitle: T\n\n## During\n\n### Slide: S\n\nPoll: Q?\n\n- [x] A\n- [x] B\n';
+  assert.throws(() => parseWeek(bad, 'bad'), /exactly one checked option/);
+});
+
+test('built pages carry no instructor material and link only to real files', () => {
+  const out = mkdtempSync(join(tmpdir(), 'weeks-'));
+  for (const d of ['labs/w3-capacity', 'clicker']) mkdirSync(join(out, d), { recursive: true });
+  writeFileSync(join(out, 'labs/w3-capacity/index.html'), '');
+  writeFileSync(join(out, 'clicker/index.html'), '');
+  const written = buildAll(join(ROOT, 'content'), out);
+  assert.ok(written.includes('weeks/w03/present/index.html'));
+  const deck = readFileSync(join(out, 'weeks/w03/present/index.html'), 'utf8');
+  assert.equal((deck.match(/<section class="slide/g) || []).length, 20);
+  assert.match(deck, /id="s20"/);
+  for (const f of written) {
+    const html = readFileSync(join(out, f), 'utf8');
+    publishCheck(html, f);
+    for (const [, href] of html.matchAll(/href="(\.\.?\/[^"#?]*)/g)) {
+      let target = join(out, dirname(f), href);
+      if (href.endsWith('/')) target = join(target, 'index.html');
+      if (/\.css$|\.js$/.test(href)) continue;
+      assert.doesNotThrow(() => readFileSync(target), `${f} links to missing ${href}`);
+    }
+  }
+});
+
+test('committed pages match a fresh build', () => {
+  const out = mkdtempSync(join(tmpdir(), 'weeks-'));
+  buildAll(join(ROOT, 'content'), out);
+  for (const f of ['weeks/w03/index.html', 'weeks/w03/present/index.html', 'weeks/w03/recap/index.html', 'weeks/index.html']) {
+    assert.equal(readFileSync(join(ROOT, f), 'utf8'), readFileSync(join(out, f), 'utf8'), `${f} is out of date; run node tools/build-weeks.mjs`);
+  }
+});

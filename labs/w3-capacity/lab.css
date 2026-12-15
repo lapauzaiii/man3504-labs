@@ -1,0 +1,27 @@
+.lab h2 { margin-top: 0; color: var(--navy-2); }
+.scenario-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.scenario-pick .btn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.process { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 12px 0; }
+.station { position: relative; background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 12px; }
+.station.is-bottleneck { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(233,113,50,.2); }
+.station h3 { margin: 0 0 6px; font-size: 1rem; }
+.station .badge { position: absolute; top: -11px; right: 10px; background: var(--orange); color: #fff; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.station label { display: block; font-size: .85rem; color: var(--muted); }
+.station input { width: 100%; }
+.meter { height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; border: 1px solid var(--line); }
+.meter span { display: block; height: 100%; background: var(--navy-2); }
+.is-bottleneck .meter span { background: var(--orange); }
+.station .stat { font-size: .85rem; margin: 0; }
+.station .plus { margin-top: 8px; padding: 6px 10px; font-size: .9rem; }
+.demand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+input[type="number"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); max-width: 180px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.grid-3 label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.result { margin-top: 12px; background: var(--bg); border-left: 4px solid var(--orange); border-radius: 0 8px 8px 0; padding: 10px 14px; }
+.result p { margin: 4px 0; }
+.result .big { font-size: 1.3rem; font-weight: 700; }
+.result .warn { color: var(--bad); font-weight: 600; }
+.log { font-size: .9rem; }
+.ev-table input { max-width: 140px; }
+.ev-table td { text-align: left; }
+.ev-table tr.best td { background: var(--good-bg); }

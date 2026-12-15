@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presenter remote test | MAN 3504</title>
+  <meta name="description" content="Check which keys a presenter remote sends and what each one does in the class decks.">
+  <link rel="stylesheet" href="../styles/course.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/">All weeks</a></nav>
+  <p class="kicker">Instructor setup</p>
+  <h1>Presenter remote test</h1>
+  <p class="sub">Press each button on the remote. This page shows the key it sends and what that key does in a class deck.</p>
+</header>
+<main id="main" class="clicker">
+  <p>Plug in the receiver, click once anywhere on this page so the browser is listening, then press each button. With a Logitech Spotlight, Logi Options+ must be running, since it is what turns the button presses into keys.</p>
+  <div class="key-readout" id="readout" aria-live="polite">Press a button</div>
+  <p id="meaning" class="fine" aria-live="polite"></p>
+  <div class="table-wrap">
+    <table class="key-table">
+      <thead><tr><th scope="col">Deck action</th><th scope="col">Keys the deck accepts</th><th scope="col">Received</th></tr></thead>
+      <tbody>
+        <tr data-action="next"><th scope="row">Next step or slide</th><td>Page Down, Right arrow, Down arrow, Space</td><td class="got">Not yet</td></tr>
+        <tr data-action="prev"><th scope="row">Back</th><td>Page Up, Left arrow, Up arrow</td><td class="got">Not yet</td></tr>
+        <tr data-action="start"><th scope="row">Start presenting (full screen)</th><td>F5</td><td class="got">Not yet</td></tr>
+        <tr data-action="exit"><th scope="row">Stop presenting</th><td>Esc</td><td class="got">Not yet</td></tr>
+        <tr data-action="black"><th scope="row">Black screen on or off</th><td>Period (.) or B</td><td class="got">Not yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>If a button does nothing</h2>
+  <ul>
+    <li><strong>Logitech Spotlight:</strong> open Logi Options+, select the Spotlight, and set Next and Back to send Right/Left arrow or Page Down/Page Up. Long-press actions such as the timer and pointer effects are handled by Logi Options+ and work over the browser on their own.</li>
+    <li><strong>Logitech R400, R500, R700, R800:</strong> these send Page Down, Page Up, F5/Esc, and period out of the box. No setup is needed.</li>
+    <li>If the browser ignores every key, click once on the page. The browser only listens to the window that has focus.</li>
+    <li>F5 normally reloads a web page. Inside a class deck, F5 starts presenting instead.</li>
+  </ul>
+  <p class="actions"><a class="btn" href="../weeks/w03/present/?present">Try it on the Week 3 deck</a></p>
+</main>
+<script>
+(() => {
+  'use strict';
+  const map = {
+    next: ['PageDown', 'ArrowRight', 'ArrowDown', ' '],
+    prev: ['PageUp', 'ArrowLeft', 'ArrowUp'],
+    start: ['F5'],
+    exit: ['Escape'],
+    black: ['.', 'b', 'B']
+  };
+  const label = { ' ': 'Space', '.': 'Period (.)', Escape: 'Esc' };
+  const meaning = { next: 'Next step or slide', prev: 'Back', start: 'Start presenting', exit: 'Stop presenting', black: 'Black screen on or off' };
+  const readout = document.getElementById('readout');
+  const out = document.getElementById('meaning');
+  document.addEventListener('keydown', e => {
+    const action = Object.keys(map).find(a => map[a].includes(e.key));
+    if (action || e.key === 'F5') e.preventDefault();
+    const name = label[e.key] || e.key;
+    readout.textContent = name;
+    out.textContent = action ? `In a class deck this key means: ${meaning[action]}.` : 'The class deck does not use this key. Change the button in your remote\'s software if you need it.';
+    if (action) {
+      const cell = document.querySelector(`tr[data-action="${action}"] .got`);
+      cell.textContent = `✓ ${name}`;
+      cell.classList.add('ok');
+    }
+  });
+})();
+</script>
+</body>
+</html>
