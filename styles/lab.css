@@ -33,3 +33,6 @@ input[type="number"] { font: inherit; padding: 8px 10px; border: 1px solid var(-
 .station .row { display: flex; gap: 8px; }
 .station .row label { flex: 1; }
 .station.stack label { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+
+/* Narrow number inputs inside lab tables */
+.lab td.num input { width: 5.5em; text-align: right; }

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 14 Project Scheduling Lab | MAN 3504</title>
+  <meta name="description" content="Schedule a Cowford Green Build retrofit with CPM, estimate the odds of finishing on time with PERT, and decide how far to crash it.">
+  <link rel="stylesheet" href="../../styles/course.css">
+  <link rel="stylesheet" href="../../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../../weeks/w14/">Week 14</a></nav>
+  <p class="kicker">Week 14 · Interactive lab · Ungraded</p>
+  <h1>Project Scheduling Lab</h1>
+  <p class="sub">Cowford Green Build is retrofitting a community center to net-zero energy. Find the critical path, estimate the odds of finishing on time, and decide which days are worth buying back. Change any number and watch the plan move. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 14 Recap has the same formulas.</p></noscript>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Critical path (CPM)</h2>
+    <p class="fine">Forward pass: ES = latest EF of the activities before it; EF = ES + days. Backward pass: LF = earliest LS of the activities after it; LS = LF − days. Slack = LS − ES.</p>
+    <div class="table-wrap"><table id="cpmTable"></table></div>
+    <div class="result" id="cpmResult" aria-live="polite"></div>
+  </section>
+  <section class="panel" aria-labelledby="p2">
+    <h2 id="p2">2. Uncertainty (PERT)</h2>
+    <p class="fine">Three time estimates for each activity. The expected times start out equal to the durations in Part 1.</p>
+    <div class="table-wrap"><table id="pertTable"></table></div>
+    <p><label>Target finish (day) <input type="number" min="0" step="1" id="target"></label></p>
+    <div class="result" id="pertResult" aria-live="polite"></div>
+  </section>
+  <section class="panel" aria-labelledby="p3">
+    <h2 id="p3">3. Crashing</h2>
+    <p class="fine">Every day the project runs costs Green Build overhead (site office, equipment rental, supervision). Buy a day back only when it costs less than the overhead it saves.</p>
+    <p><label>Overhead per project day ($) <input type="number" min="0" step="100" id="indirect"></label></p>
+    <div class="table-wrap"><table id="crashTable"></table></div>
+    <div class="table-wrap"><table id="crashSteps"></table></div>
+    <div class="result" id="crashResult" aria-live="polite"></div>
+  </section>
+  <section class="panel" aria-labelledby="p4">
+    <h2 id="p4">4. Predict, then check</h2>
+    <ol>
+      <li>The panels (C) arrive 6 days late, taking 18 days. Does the finish date move? Why or why not?</li>
+      <li>How long can C take before it becomes critical?</li>
+      <li>In Part 2, what target day gives Green Build at least a 99% chance by the critical-path estimate?</li>
+      <li>In Part 3, raise overhead to $2,500 a day. How many more days are worth cutting, and which activity is next?</li>
+      <li>Why does the lab never crash C, even though it is the cheapest day on the list?</li>
+    </ol>
+  </section>
+  <p class="actions"><button type="button" class="btn ghost" id="reset">Reset the lab</button> <a class="btn ghost" href="../../weeks/w14/">Back to Week 14</a> <a class="btn ghost" href="../../weeks/w14/recap/">Week 14 Recap</a></p>
+</main>
+</body>
+</html>
