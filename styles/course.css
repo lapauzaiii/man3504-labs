@@ -98,7 +98,8 @@ code { background: var(--bg-soft); padding: 0 4px; border-radius: 4px; }
 /* ---------- tables ---------- */
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; margin: 8px 0; min-width: 60%; }
-th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: right; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 thead th { background: var(--navy); color: #fff; text-align: center; }
 tbody th { text-align: left; }
 

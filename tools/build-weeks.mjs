@@ -42,6 +42,9 @@ export function publishCheck(text, label = 'content') {
 
 // Drop child-page blocks (the locked instructor subpage shows up as one) and
 // turn Notion's line breaks and escapes back into plain Markdown.
+// A cell is numeric when it is only figures, currency, signs, and units such as % or pts.
+const isNum = c => /^[\s*$€\-−+(]*[\d.,]+[\s%)*]*(pts?|lb|cases|units)?\s*$/.test(String(c ?? '').trim());
+
 export function normalize(raw) {
   return raw
     .replace(/\r\n/g, '\n')
@@ -163,7 +166,7 @@ export function parseWeek(raw, label = 'week') {
   }
   meta.due = meta.dueList ? meta.dueList.join('; ') : '';
   for (const k of ['week', 'title']) if (!meta[k]) throw new Error(`${label}: missing "${k[0].toUpperCase() + k.slice(1)}:" line at the top.`);
-  const week = { meta, number: Number(meta.week), before: {}, beforeTitles: {}, slides: [], after: { recap: [], practice: [], labs: [] } };
+  const week = { meta, number: Number(meta.week), before: {}, beforeTitles: {}, slides: [], after: { recap: [], practice: [], labs: [], extra: [] } };
   const top = Object.fromEntries(sections(lines, 2).map(s => [s.title.toLowerCase(), s.lines]));
 
   for (const s of sections(top.before || [], 3)) {
@@ -202,6 +205,7 @@ export function parseWeek(raw, label = 'week') {
         if (got) { week.after.practice.push(got.q); i += got.used - 1; }
       }
     } else if (/^Labs?/i.test(s.title)) week.after.labs = bs.flatMap(b => b.type === 'ul' ? b.items : []);
+    else week.after.extra.push({ title: s.title.trim(), blocks: bs });
   }
   week.duringNote = blocks((top.during || []).filter((l, i, a) => !a.slice(0, i + 1).some(x => x.startsWith('### ')))).filter(b => b.type === 'p');
   week.label = meta.label || `Week ${week.number}`;
@@ -217,7 +221,7 @@ function renderBlock(b) {
     case 'p': return `<p>${inline(b.text)}</p>`;
     case 'ul': return `<ul>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ul>`;
     case 'ol': return `<ol>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ol>`;
-    case 'table': return `<div class="table-wrap"><table><thead><tr>${b.head.map(h => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'table': return `<div class="table-wrap"><table><thead><tr>${b.head.map((h, i) => `<th scope="col"${i && b.rows.every(r => isNum(r[i])) ? ' class="num"' : ''}>${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${isNum(c) ? ' class="num"' : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'steps': return `<ol class="steps">${b.items.map(t => `<li class="step">${inline(t)}</li>`).join('')}</ol>`;
     case 'lab': return `<p class="lab-link">${inline(b.text).replace('<a ', '<a class="btn-lab" ')}</p>`;
     case 'poll': return renderQuestion(b, 'poll');
@@ -308,6 +312,7 @@ export function renderHub(w) {
     : `<div class="panel">${w.duringNote.length ? w.duringNote.map(renderBlock).join('') : '<p>No class deck this week.</p>'}</div>`;
   const afterParts = [];
   if (w.after.recap.length) afterParts.push(panel(`Weekly Recap`, `<p>One page with the big ideas, key terms, formulas, common mistakes, and what you should be able to do. Print it or keep it open while you study.</p><p class="actions"><a class="btn" href="recap/">Open the ${esc(w.label)} Recap</a></p>`));
+  for (const x of w.after.extra) afterParts.push(panel(x.title, x.blocks.map(renderBlock).join('')));
   if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Nothing is saved or submitted.</p>`));
   const body = `${weekHeader(w, 2, 'Week hub')}
 <nav class="phase-tabs" aria-label="Phases"><a href="#before">Before class</a><a href="#during">During class</a><a href="#after">After class</a></nav>
