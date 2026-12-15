@@ -154,17 +154,21 @@ export function parseWeek(raw, label = 'week') {
   const meta = {};
   for (const l of lines.slice(0, firstH2 < 0 ? lines.length : firstH2)) {
     const m = l.match(/^([A-Za-z ]+):\s*(.+)$/);
-    if (m) meta[m[1].trim().toLowerCase()] = m[2].trim();
+    if (!m) continue;
+    const key = m[1].trim().toLowerCase();
+    if (key === 'due') (meta.dueList ||= []).push(m[2].trim());
+    else meta[key] = m[2].trim();
   }
+  meta.due = meta.dueList ? meta.dueList.join('; ') : '';
   for (const k of ['week', 'title']) if (!meta[k]) throw new Error(`${label}: missing "${k[0].toUpperCase() + k.slice(1)}:" line at the top.`);
-  const week = { meta, number: Number(meta.week), before: {}, slides: [], after: { recap: [], practice: [], labs: [] } };
+  const week = { meta, number: Number(meta.week), before: {}, beforeTitles: {}, slides: [], after: { recap: [], practice: [], labs: [] } };
   const top = Object.fromEntries(sections(lines, 2).map(s => [s.title.toLowerCase(), s.lines]));
 
   for (const s of sections(top.before || [], 3)) {
     const key = s.title.toLowerCase();
     const bs = blocks(s.lines);
     if (key.startsWith('warm')) week.before.warmup = takeQuestion(bs, 0)?.q;
-    else week.before[key] = bs;
+    else { week.before[key] = bs; week.beforeTitles[key] = s.title.trim(); }
   }
 
   for (const s of sections(top.during || [], 3)) {
@@ -181,6 +185,7 @@ export function parseWeek(raw, label = 'week') {
         slide.body.push({ type: 'poll', ...got.q }); i += got.used - 1; continue;
       }
       if (b.type === 'p' && /^Lab:/.test(b.text)) { slide.body.push({ type: 'lab', text: b.text.replace(/^Lab:\s*/, '') }); continue; }
+      if (b.type === 'p' && /^Lola:/.test(b.text)) { slide.body.push({ type: 'lola', text: b.text.replace(/^Lola:\s*/, '') }); continue; }
       slide.body.push(b);
     }
     week.slides.push(slide);
@@ -196,7 +201,8 @@ export function parseWeek(raw, label = 'week') {
       }
     } else if (/^Labs?/i.test(s.title)) week.after.labs = bs.flatMap(b => b.type === 'ul' ? b.items : []);
   }
-  if (!week.slides.length) throw new Error(`${label}: no slides found under "## During".`);
+  week.duringNote = blocks((top.during || []).filter((l, i, a) => !a.slice(0, i + 1).some(x => x.startsWith('### ')))).filter(b => b.type === 'p');
+  week.label = meta.label || `Week ${week.number}`;
   return week;
 }
 
@@ -213,8 +219,15 @@ function renderBlock(b) {
     case 'steps': return `<ol class="steps">${b.items.map(t => `<li class="step">${inline(t)}</li>`).join('')}</ol>`;
     case 'lab': return `<p class="lab-link">${inline(b.text).replace('<a ', '<a class="btn-lab" ')}</p>`;
     case 'poll': return renderQuestion(b, 'poll');
+    case 'lola': return lola(b.text, 'lola-note');
     default: return '';
   }
+}
+
+// Lola June, the course guide. On slides her notes are for students reading
+// on their own; present mode hides them.
+function lola(text, cls) {
+  return `<aside class="lola ${cls}" aria-label="Note from Lola June"><img src="${BASE}assets/lola-june.svg" alt="" width="64" height="83"><div class="bubble"><p class="bubble-name">Lola June</p><p>${inline(text)}</p></div></aside>`;
 }
 
 let qid = 0;
@@ -254,54 +267,69 @@ function weekHeader(w, depth, here) {
   const up = '../'.repeat(depth);
   const n = pad(w.number);
   const m = w.meta;
-  const links = [['Week hub', `${up}weeks/w${n}/`], ['Class deck', `${up}weeks/w${n}/present/`], ['Recap', `${up}weeks/w${n}/recap/`]];
+  const links = [['Week hub', `${up}weeks/w${n}/`]];
+  if (w.slides.length) links.push(['Class deck', `${up}weeks/w${n}/present/`]);
+  if (w.after.recap.length) links.push(['Recap', `${up}weeks/w${n}/recap/`]);
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="crumbs" aria-label="Course"><a href="${up}weeks/">All weeks</a></nav>
-  <p class="kicker">Week ${w.number}${m.dates ? ` · ${esc(m.dates)}` : ''}</p>
+  <p class="kicker">${esc(w.label)}${m.dates ? ` · ${esc(m.dates)}` : ''}</p>
   <h1>${inline(m.title)}</h1>
   ${m.subsidiaries ? `<p class="sub">${esc(m.subsidiaries)}</p>` : ''}
-  <nav class="week-nav" aria-label="Week ${w.number} pages">${links.map(([t, h]) => `<a href="${h}"${t === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  ${links.length > 1 ? `<nav class="week-nav" aria-label="${esc(w.label)} pages">${links.map(([t, h]) => `<a href="${h}"${t === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : ''}
 </header>`;
 }
+
+const KNOWN_BEFORE = new Set(['reading', 'things to think about', 'warmup']);
 
 export function renderHub(w) {
   qid = 0;
   BASE = '../../';
   const b = w.before;
-  const reading = b.reading ? b.reading.map(renderBlock).join('') : '';
-  const think = b['things to think about'] ? b['things to think about'].map(renderBlock).join('') : '';
+  const panel = (title, html, extra = '') => `<div class="panel"><h3>${inline(title)}</h3>${html}${extra}</div>`;
+  const beforeParts = [];
+  if (b.reading) beforeParts.push(panel('Reading', b.reading.map(renderBlock).join('')));
+  if (b['things to think about']) beforeParts.push(panel('Things to think about', b['things to think about'].map(renderBlock).join(''), '<p class="fine">Bring your answers to class. We start with them.</p>'));
+  const extraBefore = Object.entries(b).filter(([k]) => !KNOWN_BEFORE.has(k)).map(([k, bs]) => panel(w.beforeTitles?.[k] || k, bs.map(renderBlock).join('')));
   const outline = w.slides.map((s, i) => `<li><a href="present/#s${i + 1}">${inline(s.title)}</a></li>`).join('');
+  const due = w.meta.dueList || [];
+  const graded = due.length
+    ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul><p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
+    : `<div class="panel graded"><h3>Graded work this week</h3><p>Nothing is due this week.</p></div>`;
+  const during = w.slides.length
+    ? `<div class="panel">
+      <p>The class deck works two ways. In class it is projected and advanced with the presenter remote. On your own, read it as a page and reveal each step yourself, which is also how to catch up if you missed class.</p>
+      ${w.duringNote.map(renderBlock).join('')}
+      <p class="actions"><a class="btn" href="present/">Read the class deck</a> <a class="btn ghost" href="present/?present">Present (instructor)</a></p>
+      <details><summary>Slide outline (${w.slides.length} slides)</summary><ol class="outline">${outline}</ol></details>
+    </div>`
+    : `<div class="panel">${w.duringNote.length ? w.duringNote.map(renderBlock).join('') : '<p>No class deck this week.</p>'}</div>`;
+  const afterParts = [];
+  if (w.after.recap.length) afterParts.push(panel(`Weekly Recap`, `<p>One page with the big ideas, key terms, formulas, common mistakes, and what you should be able to do. Print it or keep it open while you study.</p><p class="actions"><a class="btn" href="recap/">Open the ${esc(w.label)} Recap</a></p>`));
+  if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Nothing is saved or submitted.</p>`));
   const body = `${weekHeader(w, 2, 'Week hub')}
 <nav class="phase-tabs" aria-label="Phases"><a href="#before">Before class</a><a href="#during">During class</a><a href="#after">After class</a></nav>
 <main id="main" class="hub">
+  ${w.meta.guide ? lola(w.meta.guide, 'lola-hub') : ''}
+  ${graded}
   <section id="before" class="phase" aria-labelledby="before-h">
     <h2 id="before-h"><span class="phase-num">1</span> Before class</h2>
-    <div class="grid-2">
-      <div class="panel"><h3>Reading</h3>${reading}</div>
-      <div class="panel"><h3>Things to think about</h3>${think}<p class="fine">Bring your answers to class. We start with them.</p></div>
-    </div>
+    ${beforeParts.length ? `<div class="grid-2">${beforeParts.join('')}</div>` : ''}
+    ${extraBefore.join('')}
     ${b.warmup ? `<div class="panel"><h3>Warm-up</h3><p class="fine">Self-check. Ungraded, and nothing is saved or submitted.</p>${renderQuestion(b.warmup, 'selfcheck')}</div>` : ''}
   </section>
   <section id="during" class="phase" aria-labelledby="during-h">
     <h2 id="during-h"><span class="phase-num">2</span> During class</h2>
-    <div class="panel">
-      <p>The class deck works two ways. In class it is projected and advanced with the presenter remote. On your own, read it as a page and reveal each step yourself, which is also how to catch up if you missed class.</p>
-      <p class="actions"><a class="btn" href="present/">Read the class deck</a> <a class="btn ghost" href="present/?present">Present (instructor)</a></p>
-      <details><summary>Slide outline (${w.slides.length} slides)</summary><ol class="outline">${outline}</ol></details>
-    </div>
+    ${during}
   </section>
   <section id="after" class="phase" aria-labelledby="after-h">
     <h2 id="after-h"><span class="phase-num">3</span> After class</h2>
-    <div class="grid-2">
-      <div class="panel"><h3>Weekly Recap</h3><p>One page with the big ideas, key terms, formulas, common mistakes, and what you should be able to do. Print it or keep it open while you study.</p><p class="actions"><a class="btn" href="recap/">Open the Week ${w.number} Recap</a></p></div>
-      <div class="panel"><h3>Lab and graded work</h3>${w.after.labs.length ? `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul>` : ''}${w.meta.due ? `<p><strong>Due:</strong> ${inline(w.meta.due)}.</p>` : ''}<p class="fine">Canvas is authoritative for due dates and grades. Nothing on this site counts toward your grade.</p></div>
-    </div>
+    ${afterParts.length ? `<div class="grid-2">${afterParts.join('')}</div>` : ''}
     ${w.after.practice.length ? `<div class="panel"><h3>Practice (${w.after.practice.length} questions)</h3><p class="fine">Self-check. Pick an answer to see whether it is right and why. Ungraded; nothing is saved or submitted. These are practice questions only and do not come from your quizzes.</p>${w.after.practice.map((q, i) => `<div class="practice-item"><p class="q-num">Question ${i + 1}</p>${renderQuestion(q, 'selfcheck')}</div>`).join('')}</div>` : ''}
   </section>
 </main>
 <footer class="site-footer"><p>MAN 3504 Operations Management · Cowford Holdings is a fictional company used for teaching.</p></footer>`;
-  return page({ title: `Week ${w.number}: ${w.meta.title}`, description: `Week ${w.number} of MAN 3504: before, during, and after class.`, depth: 2, body, scripts: ['selfcheck.js'] });
+  return page({ title: `${w.label}: ${w.meta.title}`, description: `${w.label} of MAN 3504: before, during, and after class.`, depth: 2, body, scripts: ['selfcheck.js'] });
 }
 
 export function renderDeck(w) {
@@ -331,7 +359,7 @@ ${slides}
   <div class="present-buttons"><button type="button" data-go="prev" aria-label="Previous">‹</button><button type="button" data-go="next" aria-label="Next">›</button><button type="button" data-go="exit" aria-label="Exit presenting">✕</button></div>
 </div>
 <div class="blackout" hidden></div>`;
-  return page({ title: `Week ${w.number} class deck: ${w.meta.title}`, description: `Week ${w.number} class deck. Present with a remote or read on your own.`, depth: 3, body, bodyClass: 'deck-page', scripts: ['selfcheck.js', 'present.js'] });
+  return page({ title: `${w.label} class deck: ${w.meta.title}`, description: `${w.label} class deck. Present with a remote or read on your own.`, depth: 3, body, bodyClass: 'deck-page', scripts: ['selfcheck.js', 'present.js'] });
 }
 
 export function renderRecap(w) {
@@ -341,14 +369,14 @@ export function renderRecap(w) {
 <main id="main" class="recap">
   <p class="actions no-print"><button type="button" class="btn ghost" onclick="window.print()">Print or save as PDF</button></p>
   <div class="recap-grid">${sectionsHtml}</div>
-  <p class="fine">Week ${w.number} Recap · MAN 3504 · Canvas is authoritative for due dates and grades.</p>
+  <p class="fine">${esc(w.label)} Recap · MAN 3504 · Canvas is authoritative for due dates and grades.</p>
 </main>`;
-  return page({ title: `Week ${w.number} Recap: ${w.meta.title}`, description: `One-page recap of Week ${w.number} for review and recall.`, depth: 3, body, bodyClass: 'recap-page' });
+  return page({ title: `${w.label} Recap: ${w.meta.title}`, description: `One-page recap of ${w.label} for review and recall.`, depth: 3, body, bodyClass: 'recap-page' });
 }
 
 export function renderIndex(weeks) {
   BASE = '../';
-  const rows = weeks.map(w => `<li><a href="w${pad(w.number)}/"><span class="wk">Week ${w.number}</span> ${inline(w.meta.title)}</a>${w.meta.dates ? ` <span class="fine">${esc(w.meta.dates)}</span>` : ''}</li>`).join('');
+  const rows = weeks.map(w => `<li><a href="w${pad(w.number)}/"><span class="wk">${esc(w.label)}</span> ${inline(w.meta.title)}</a>${w.meta.dates ? ` <span class="fine">${esc(w.meta.dates)}</span>` : ''}</li>`).join('');
   const body = `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><p class="kicker">MAN 3504 Operations Management · Spring 2027</p><h1>Weekly class pages</h1><p class="sub">Each week has three parts: before class, during class, and after class, plus a one-page recap.</p></header>
 <main id="main" class="hub"><div class="panel"><ol class="week-list">${rows}</ol></div></main>`;
@@ -371,8 +399,8 @@ export function buildAll(contentDir = join(ROOT, 'content'), outRoot = ROOT) {
   for (const w of weeks) {
     const n = pad(w.number);
     write(`weeks/w${n}/index.html`, renderHub(w));
-    write(`weeks/w${n}/present/index.html`, renderDeck(w));
-    write(`weeks/w${n}/recap/index.html`, renderRecap(w));
+    if (w.slides.length) write(`weeks/w${n}/present/index.html`, renderDeck(w));
+    if (w.after.recap.length) write(`weeks/w${n}/recap/index.html`, renderRecap(w));
   }
   write('weeks/index.html', renderIndex(weeks));
   return written;

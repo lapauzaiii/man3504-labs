@@ -183,3 +183,19 @@ body.presenting .btn-lab { font-size: .9em; }
 .key-readout { font-size: clamp(2.5rem, 9vw, 5rem); font-weight: 800; text-align: center; color: var(--navy-2); background: var(--bg-soft); border: 2px dashed var(--line); border-radius: var(--radius); padding: 24px; margin: 12px 0; min-height: 1.6em; }
 .key-table td, .key-table th { text-align: left; }
 .key-table td.ok { color: var(--good); font-weight: 700; }
+
+/* ---------- Lola June guide ---------- */
+.lola { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; }
+.lola img { flex: none; width: 64px; height: auto; }
+.lola .bubble { position: relative; background: #fff4ec; color: #1b2430; border: 1px solid #f3c7a8; border-radius: 12px; padding: 10px 14px; }
+.lola .bubble p { margin: 4px 0; }
+.lola .bubble-name { font-weight: 700; color: var(--orange-dark); font-size: .85rem; margin: 0; }
+.lola-hub { margin-top: 18px; }
+.title-slide .lola .bubble { color: #1b2430; }
+body.presenting .lola-note { display: none; }
+@media (prefers-color-scheme: dark) { .lola .bubble { background: #2a2019; color: var(--text); border-color: #5a3b25; } }
+@media print { .lola { display: none; } }
+
+/* ---------- graded work ---------- */
+.panel.graded { border-left: 5px solid var(--orange); margin-top: 16px; }
+.panel.graded ul { margin: 0; padding-left: 1.2em; }

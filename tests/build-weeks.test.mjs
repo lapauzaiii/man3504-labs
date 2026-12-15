@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseWeek, publishCheck, normalize, buildAll } from '../tools/build-weeks.mjs';
@@ -52,9 +52,6 @@ test('a poll needs exactly one correct option', () => {
 
 test('built pages carry no instructor material and link only to real files', () => {
   const out = mkdtempSync(join(tmpdir(), 'weeks-'));
-  for (const d of ['labs/w3-capacity', 'clicker']) mkdirSync(join(out, d), { recursive: true });
-  writeFileSync(join(out, 'labs/w3-capacity/index.html'), '');
-  writeFileSync(join(out, 'clicker/index.html'), '');
   const written = buildAll(join(ROOT, 'content'), out);
   assert.ok(written.includes('weeks/w03/present/index.html'));
   const deck = readFileSync(join(out, 'weeks/w03/present/index.html'), 'utf8');
@@ -64,9 +61,11 @@ test('built pages carry no instructor material and link only to real files', () 
     const html = readFileSync(join(out, f), 'utf8');
     publishCheck(html, f);
     for (const [, href] of html.matchAll(/href="(\.\.?\/[^"#?]*)/g)) {
-      let target = join(out, dirname(f), href);
-      if (href.endsWith('/')) target = join(target, 'index.html');
-      if (/\.css$|\.js$/.test(href)) continue;
+      // Week pages are checked in the fresh build; labs, clicker, styles, and assets in the repo.
+      let rel = relative(out, join(out, dirname(f), href));
+      if (href.endsWith('/')) rel = join(rel, 'index.html');
+      const target = rel.startsWith('weeks') ? join(out, rel) : join(ROOT, rel);
+      assert.ok(!rel.startsWith('..'), `${f} links outside the site: ${href}`);
       assert.doesNotThrow(() => readFileSync(target), `${f} links to missing ${href}`);
     }
   }
@@ -74,8 +73,9 @@ test('built pages carry no instructor material and link only to real files', () 
 
 test('committed pages match a fresh build', () => {
   const out = mkdtempSync(join(tmpdir(), 'weeks-'));
-  buildAll(join(ROOT, 'content'), out);
-  for (const f of ['weeks/w03/index.html', 'weeks/w03/present/index.html', 'weeks/w03/recap/index.html', 'weeks/index.html']) {
+  const written = buildAll(join(ROOT, 'content'), out);
+  assert.ok(written.length >= 11);
+  for (const f of written) {
     assert.equal(readFileSync(join(ROOT, f), 'utf8'), readFileSync(join(out, f), 'utf8'), `${f} is out of date; run node tools/build-weeks.mjs`);
   }
 });

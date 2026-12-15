@@ -25,3 +25,10 @@ input[type="number"] { font: inherit; padding: 8px 10px; border: 1px solid var(-
 .ev-table input { max-width: 140px; }
 .ev-table td { text-align: left; }
 .ev-table tr.best td { background: var(--good-bg); }
+.chart { width: 100%; height: 280px; display: block; }
+.chart text { font: 12px var(--font); fill: var(--muted); }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 12px 0; }
+.flow .station { flex: 1 1 150px; }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 1.4rem; }
+.station .row { display: flex; gap: 8px; }
+.station .row label { flex: 1; }
