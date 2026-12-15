@@ -79,3 +79,11 @@ test('committed pages match a fresh build', () => {
     assert.equal(readFileSync(join(ROOT, f), 'utf8'), readFileSync(join(out, f), 'utf8'), `${f} is out of date; run node tools/build-weeks.mjs`);
   }
 });
+
+test('Notion-absolutized site links come back as site links; real Notion links still fail', () => {
+  const n = normalize('Lab: [Lab](https://app.notion.com/labs/w1-breakeven/)\n- [Deck](https://www.notion.so/weeks/w03/present/)');
+  assert.match(n, /\]\(\/labs\/w1-breakeven\/\)/);
+  assert.match(n, /\]\(\/weeks\/w03\/present\/\)/);
+  const leak = normalize('[Key](https://app.notion.com/p/437cdc74d4ec8151897eedab11923b8d)');
+  assert.throws(() => publishCheck(leak, 'leak'));
+});

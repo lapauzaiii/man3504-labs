@@ -46,6 +46,8 @@ export function normalize(raw) {
   return raw
     .replace(/\r\n/g, '\n')
     .replace(/<page\b[^>]*>[\s\S]*?<\/page>/g, '')
+    // Notion stores a site link such as /labs/w1-breakeven/ as an absolute Notion URL; turn it back.
+    .replace(/\]\(https:\/\/(?:app\.notion\.com|www\.notion\.so)\/((?:labs|weeks|clicker|archive|assets)\/[^)]*)\)/g, '](/$1)')
     .replace(/<br\s*\/?>/g, '\n')
     .replace(/<\/?(b|strong)>/g, '**')
     .replace(/<\/?(i|em)>/g, '*')
