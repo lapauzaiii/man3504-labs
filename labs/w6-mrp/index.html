@@ -25,10 +25,11 @@
   --red-bg:     #fef2f2;
   --yellow:     #854d0e;
   --yellow-bg:  #fefce8;
-  --purple:     #5b21b6;
-  --purple-bg:  #f5f3ff;
-  --teal:       #0e7490;
-  --teal-bg:    #ecfeff;
+  /* Fall purple and teal accents remapped to the course navy (Spring 2027 branding). */
+  --purple:     #1b3a5c;
+  --purple-bg:  #eef3f9;
+  --teal:       #1b3a5c;
+  --teal-bg:    #eef3f9;
   --shadow-sm:  0 1px 4px rgba(14,40,65,.08);
   --shadow-md:  0 3px 14px rgba(14,40,65,.11);
   --r:          8px;
@@ -42,8 +43,8 @@
     --green: #34d399; --green-bg: #042e1a;
     --red: #f87171; --red-bg: #2d0a0a;
     --yellow: #fbbf24; --yellow-bg: #1a1000;
-    --purple: #a78bfa; --purple-bg: #1e1040;
-    --teal: #22d3ee; --teal-bg: #041c21;
+    --purple: #9cc3e6; --purple-bg: #13243a;
+    --teal: #9cc3e6; --teal-bg: #13243a;
   }
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -545,7 +546,7 @@ select:focus, input[type="number"]:focus {
 
 <!-- ── HEADER ── -->
 <header class="site-header">
-  <a class="home-link" href="../../" aria-label="Return to the MAN3504 lab homepage">&larr; Home</a>
+  <a class="home-link" href="../../weeks/w06/" aria-label="Back to the Week 6 page">&larr; Week 6</a>
   <span class="course-tag">MAN 3504</span>
   <h1>Week 6: Operations Planning</h1>
   <span class="spacer"></span>
@@ -572,7 +573,7 @@ select:focus, input[type="number"]:focus {
     <span class="ph-icon">📊</span>
     <div>
       <h2>Phase 1 — Live Session Explorer</h2>
-      <p>Four interactive tools covering the full Week 6 toolkit. Work through all four.</p>
+      <p>Three tools for this week's toolkit, plus an optional preview of Week 14's project scheduling (CPM). Work through Tools 1 to 3.</p>
     </div>
     <span class="ph-time">30–40 min</span>
   </div>
@@ -580,16 +581,16 @@ select:focus, input[type="number"]:focus {
 
     <!-- ── TOOL 1: Aggregate Planning ── -->
     <div class="card-section">
-      <div class="section-label">Tool 1 of 4 — Aggregate Planning: Cowford Brewery</div>
+      <div class="section-label">Tool 1 of 3 — Aggregate Planning: Cowford Brewery</div>
 
       <div class="thread-strip">
         <span class="thread-tag">W3 Decisions under uncertainty</span>
-        <span class="thread-tag">W5 Demand forecasting</span>
+        <span class="thread-tag">W4 Demand forecasting</span>
         <span class="thread-tag w6">W6 S&OP</span>
       </div>
 
       <div class="prior-week">
-        <strong>Building on W5 Forecasting:</strong> In Week 5 you generated a demand forecast using moving averages and tracked error with MAD and MAPE. This tool takes that forecast as a given and asks the next question — <em>how do you staff and produce against it?</em> The same Brewery demand swings you forecasted are now your planning input.
+        <strong>Building on W4 Forecasting:</strong> In Week 4 you generated a demand forecast using moving averages and tracked error with MAD and MAPE. This tool takes that forecast as a given and asks the next question — <em>how do you staff and produce against it?</em> Brewery's seasonal demand is the kind of forecast you built in Week 4, and it is now your planning input.
       </div>
 
       <p style="font-size:.86rem;margin-bottom:1rem;">Cowford Brewery faces seasonal demand. Adjust the demand pattern and strategy, then calculate the full cost comparison. The math is yours to verify — the tool shows the work.</p>
@@ -650,7 +651,7 @@ select:focus, input[type="number"]:focus {
 
     <!-- ── TOOL 2: Job Sequencing ── -->
     <div class="card-section">
-      <div class="section-label">Tool 2 of 4 — Job Sequencing: Cowford Bakery</div>
+      <div class="section-label">Tool 2 of 3 — Job Sequencing: Cowford Bakery</div>
 
       <div class="thread-strip">
         <span class="thread-tag">W2 Process flow & bottlenecks</span>
@@ -676,7 +677,7 @@ select:focus, input[type="number"]:focus {
 
     <!-- ── TOOL 3: MRP Explorer ── -->
     <div class="card-section">
-      <div class="section-label">Tool 3 of 4 — MRP: Cowford Medical Supply</div>
+      <div class="section-label">Tool 3 of 3 — MRP: Cowford Medical Supply</div>
 
       <div class="thread-strip">
         <span class="thread-tag">W3 Dependent vs. independent demand</span>
@@ -724,7 +725,7 @@ select:focus, input[type="number"]:focus {
 
     <!-- ── TOOL 4: CPM Explorer ── -->
     <div class="card-section">
-      <div class="section-label">Tool 4 of 4 — CPM: Cowford Green Build</div>
+      <div class="section-label">Optional preview of Week 14 — CPM: Cowford Green Build</div>
 
       <div class="thread-strip">
         <span class="thread-tag">W2 Dependency & sequencing</span>

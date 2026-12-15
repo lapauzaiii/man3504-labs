@@ -3,7 +3,7 @@ window.CLASSROOM_CASES = {
   'w4-forecasting': {
     week: 4, title: 'Quantitative Forecasting', company: 'Cowford Coffee',
     intro: 'Plan weekly coffee-bean purchases using a separate classroom dataset. Compare methods on the same evaluation periods before recommending a purchasing forecast.',
-    transfer: 'The Netflix Excel activity and the Cowford Canvas application remain separate activities.',
+    transfer: 'The W4.D Cowford Application in Canvas uses a separate case. Use this lab to practice the methods first.',
     tables: [{title:'Weekly demand',headers:['Week','Demand (lb)'],rows:[[1,120],[2,128],[3,125],[4,136],[5,132],[6,140],[7,146],[8,142]]}],
     plot: {title:'Observed demand (lb)',values:[120,128,125,136,132,140,146,142]},
     sections: [
