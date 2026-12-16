@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Final | MAN 3504</title>
+  <meta name="description" content="A 30-question practice final for MAN 3504, built to the Final's blueprint, with scoring and an explanation for every question.">
+  <link rel="stylesheet" href="../../styles/course.css">
+  <link rel="stylesheet" href="../../styles/lab.css">
+  <style>
+    .pf-q .q-opt input { width: 1.1em; height: 1.1em; accent-color: var(--navy); flex: none; }
+    .pf-match th { text-align: left; font-weight: 500; }
+    .pf-match select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); max-width: 100%; }
+    .pf-match tr.is-right td.q-mark { color: var(--good); font-weight: 700; }
+    .pf-match tr.is-wrong td.q-mark { color: var(--bad); font-weight: 700; }
+    #results { border-left: 6px solid var(--orange); }
+    #results tr.pf-weak th, #results tr.pf-weak td { background: #fff0e6; color: #7a2e06; }
+    @media (prefers-color-scheme: dark) { #results tr.pf-weak th, #results tr.pf-weak td { background: #4a2a17; color: #ffd2b8; } }
+  </style>
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the practice final</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../../weeks/w15/">Week 15</a> · <a href="../final-prep/">Final Exam Prep</a></nav>
+  <p class="kicker">Finals · Practice · Ungraded</p>
+  <h1>Practice Final</h1>
+  <p class="sub">Thirty questions built to the Final's blueprint: about 20% from Weeks 1 to 6 and 80% from Weeks 8 to 14, with the same question types and scoring. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <section class="panel">
+    <h2>How to use it</h2>
+    <ul>
+      <li><strong>Time yourself.</strong> The Final gives you 180 minutes for 60 questions. This is half the length, so aim for 90 minutes.</li>
+      <li><strong>Work it closed-book first.</strong> Then use the explanations and the weekly recaps to fill the gaps.</li>
+      <li><strong>Scoring matches the Final.</strong> Basic items are worth 2 points and higher-level items 6. Select-all, matching and ordering earn partial credit, and wrong selections cost points.</li>
+      <li><strong>None of these questions will appear on the Final.</strong> They practice the same ideas with different situations and numbers.</li>
+    </ul>
+    <p class="fine">The three anchor questions that appear on every Final are in <a href="../final-prep/">Final Exam Prep</a>.</p>
+  </section>
+  <noscript><p class="panel">The practice final needs JavaScript to show and score the questions.</p></noscript>
+  <form id="exam" onsubmit="return false"></form>
+  <p class="actions"><button type="button" class="btn" id="submit">Submit and see my score</button></p>
+  <section class="panel" id="results" tabindex="-1" aria-live="polite" hidden></section>
+  <p class="actions"><a class="btn ghost" href="../../weeks/w15/">Back to Week 15</a> <a class="btn ghost" href="../final-review/">Final Review: Study Guide</a> <a class="btn ghost" href="../../weeks/w16/">Finals Week</a></p>
+</main>
+<footer class="site-footer">Cowford Holdings is fictional. Canvas is the authority for the Final's schedule and rules.</footer>
+</body>
+</html>

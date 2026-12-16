@@ -216,7 +216,7 @@
         read.hidden = false;
         card.classList.add('done');
         s2done.add(i);
-        $(`[data-pin="${i}"] circle`).setAttribute('fill', '#067c86');
+        $(`[data-pin="${i}"] circle`).setAttribute('fill', '#1b3a5c');
         $('#wasteCount').textContent = `Classified ${s2done.size} of ${OBS.length}` + (s2done.size === OBS.length ? '. Nice work! Open Lola\'s take below.' : '');
       });
     });

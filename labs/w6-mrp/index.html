@@ -25,10 +25,11 @@
   --red-bg:     #fef2f2;
   --yellow:     #854d0e;
   --yellow-bg:  #fefce8;
-  --purple:     #5b21b6;
-  --purple-bg:  #f5f3ff;
-  --teal:       #0e7490;
-  --teal-bg:    #ecfeff;
+  /* Fall purple and teal accents remapped to the course navy (Spring 2027 branding). */
+  --purple:     #1b3a5c;
+  --purple-bg:  #eef3f9;
+  --teal:       #1b3a5c;
+  --teal-bg:    #eef3f9;
   --shadow-sm:  0 1px 4px rgba(14,40,65,.08);
   --shadow-md:  0 3px 14px rgba(14,40,65,.11);
   --r:          8px;
@@ -42,8 +43,8 @@
     --green: #34d399; --green-bg: #042e1a;
     --red: #f87171; --red-bg: #2d0a0a;
     --yellow: #fbbf24; --yellow-bg: #1a1000;
-    --purple: #a78bfa; --purple-bg: #1e1040;
-    --teal: #22d3ee; --teal-bg: #041c21;
+    --purple: #9cc3e6; --purple-bg: #13243a;
+    --teal: #9cc3e6; --teal-bg: #13243a;
   }
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -339,41 +340,6 @@ select:focus, input[type="number"]:focus {
 .seq-table .ontime { color: var(--green); }
 .seq-table .highlight td { background: rgba(233,113,50,.1); }
 
-/* ── CPM DIAGRAM ── */
-.cpm-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: .5rem;
-  margin: .9rem 0;
-  align-items: center;
-}
-@media (max-width: 500px) { .cpm-grid { grid-template-columns: repeat(3, 1fr); } }
-
-.cpm-node {
-  background: var(--surface-2);
-  border: 2px solid var(--border);
-  border-radius: var(--r);
-  padding: .55rem;
-  text-align: center;
-  font-size: .76rem;
-  cursor: pointer;
-  transition: all .15s;
-  position: relative;
-}
-.cpm-node:hover { border-color: var(--orange); }
-.cpm-node.critical { border-color: var(--orange); background: var(--orange-bg); }
-.cpm-node .act-name { font-weight: 700; font-size: .9rem; color: var(--navy); }
-.cpm-node .act-dur { color: var(--muted); font-size: .72rem; }
-.cpm-node .act-slack { font-size: .7rem; margin-top: .15rem; }
-.cpm-node .act-slack.zero { color: var(--green); font-weight: 700; }
-.cpm-node .act-slack.pos-slack { color: var(--purple); }
-.cpm-node .es-ef {
-  font-size: .68rem;
-  color: var(--text-mid);
-  margin-top: .15rem;
-}
-.cpm-arrow { text-align: center; color: var(--muted); font-size: 1rem; }
-
 /* ── QUIZ ── */
 .quiz-block { margin-bottom: 1.4rem; }
 .quiz-q {
@@ -545,7 +511,7 @@ select:focus, input[type="number"]:focus {
 
 <!-- ── HEADER ── -->
 <header class="site-header">
-  <a class="home-link" href="../../" aria-label="Return to the MAN3504 lab homepage">&larr; Home</a>
+  <a class="home-link" href="../../weeks/w06/" aria-label="Back to the Week 6 page">&larr; Week 6</a>
   <span class="course-tag">MAN 3504</span>
   <h1>Week 6: Operations Planning</h1>
   <span class="spacer"></span>
@@ -572,7 +538,7 @@ select:focus, input[type="number"]:focus {
     <span class="ph-icon">📊</span>
     <div>
       <h2>Phase 1 — Live Session Explorer</h2>
-      <p>Four interactive tools covering the full Week 6 toolkit. Work through all four.</p>
+      <p>Three tools for this week's toolkit. Work through all three. Project scheduling (CPM) comes in Week 14.</p>
     </div>
     <span class="ph-time">30–40 min</span>
   </div>
@@ -580,16 +546,16 @@ select:focus, input[type="number"]:focus {
 
     <!-- ── TOOL 1: Aggregate Planning ── -->
     <div class="card-section">
-      <div class="section-label">Tool 1 of 4 — Aggregate Planning: Cowford Brewery</div>
+      <div class="section-label">Tool 1 of 3 — Aggregate Planning: Cowford Brewery</div>
 
       <div class="thread-strip">
         <span class="thread-tag">W3 Decisions under uncertainty</span>
-        <span class="thread-tag">W5 Demand forecasting</span>
+        <span class="thread-tag">W4 Demand forecasting</span>
         <span class="thread-tag w6">W6 S&OP</span>
       </div>
 
       <div class="prior-week">
-        <strong>Building on W5 Forecasting:</strong> In Week 5 you generated a demand forecast using moving averages and tracked error with MAD and MAPE. This tool takes that forecast as a given and asks the next question — <em>how do you staff and produce against it?</em> The same Brewery demand swings you forecasted are now your planning input.
+        <strong>Building on W4 Forecasting:</strong> In Week 4 you generated a demand forecast using moving averages and tracked error with MAD and MAPE. This tool takes that forecast as a given and asks the next question — <em>how do you staff and produce against it?</em> Brewery's seasonal demand is the kind of forecast you built in Week 4, and it is now your planning input.
       </div>
 
       <p style="font-size:.86rem;margin-bottom:1rem;">Cowford Brewery faces seasonal demand. Adjust the demand pattern and strategy, then calculate the full cost comparison. The math is yours to verify — the tool shows the work.</p>
@@ -650,7 +616,7 @@ select:focus, input[type="number"]:focus {
 
     <!-- ── TOOL 2: Job Sequencing ── -->
     <div class="card-section">
-      <div class="section-label">Tool 2 of 4 — Job Sequencing: Cowford Bakery</div>
+      <div class="section-label">Tool 2 of 3 — Job Sequencing: Cowford Bakery</div>
 
       <div class="thread-strip">
         <span class="thread-tag">W2 Process flow & bottlenecks</span>
@@ -676,11 +642,10 @@ select:focus, input[type="number"]:focus {
 
     <!-- ── TOOL 3: MRP Explorer ── -->
     <div class="card-section">
-      <div class="section-label">Tool 3 of 4 — MRP: Cowford Medical Supply</div>
+      <div class="section-label">Tool 3 of 3 — MRP: Cowford Medical Supply</div>
 
       <div class="thread-strip">
-        <span class="thread-tag">W3 Dependent vs. independent demand</span>
-        <span class="thread-tag">W5 Lead time & order timing</span>
+        <span class="thread-tag">W4 &amp; W5 Demand forecasts</span>
         <span class="thread-tag w6">W6 MRP explosion</span>
       </div>
 
@@ -722,67 +687,6 @@ select:focus, input[type="number"]:focus {
       <div class="result-banner" id="mrp-result"></div>
     </div>
 
-    <!-- ── TOOL 4: CPM Explorer ── -->
-    <div class="card-section">
-      <div class="section-label">Tool 4 of 4 — CPM: Cowford Green Build</div>
-
-      <div class="thread-strip">
-        <span class="thread-tag">W2 Dependency & sequencing</span>
-        <span class="thread-tag">W3 Bottleneck = critical path</span>
-        <span class="thread-tag w6">W6 CPM / PERT</span>
-      </div>
-
-      <div class="prior-week">
-        <strong>Building on W2 &amp; W3:</strong> In Week 2 you mapped process flows and identified where work had to wait. In Week 3, the Theory of Constraints said the bottleneck determines system throughput. CPM is the project-level version of that same logic: the critical path is the bottleneck of the project — it determines minimum completion time, and any delay on it propagates directly to the project finish date.
-      </div>
-
-      <p style="font-size:.86rem;margin-bottom:.9rem;">Each activity node shows its ES, EF, LS, LF, and slack. Orange nodes are on the critical path. Change a duration and the network recalculates automatically.</p>
-
-      <div id="cpm-inputs" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.75rem;">
-        <div class="control-group" style="flex:0 0 120px;">
-          <label>A — Site Prep (days)</label>
-          <input type="number" id="cpm-A" value="4" min="1" max="10" onchange="runCPM()">
-        </div>
-        <div class="control-group" style="flex:0 0 120px;">
-          <label>B — Foundation</label>
-          <input type="number" id="cpm-B" value="6" min="1" max="12" onchange="runCPM()">
-        </div>
-        <div class="control-group" style="flex:0 0 120px;">
-          <label>C — Module Delivery</label>
-          <input type="number" id="cpm-C" value="3" min="1" max="10" onchange="runCPM()">
-        </div>
-        <div class="control-group" style="flex:0 0 120px;">
-          <label>D — Installation</label>
-          <input type="number" id="cpm-D" value="5" min="1" max="10" onchange="runCPM()">
-        </div>
-        <div class="control-group" style="flex:0 0 120px;">
-          <label>E — Elec & Plumbing</label>
-          <input type="number" id="cpm-E" value="7" min="1" max="14" onchange="runCPM()">
-        </div>
-        <div class="control-group" style="flex:0 0 120px;">
-          <label>F — Interior Finish</label>
-          <input type="number" id="cpm-F" value="4" min="1" max="10" onchange="runCPM()">
-        </div>
-        <div class="control-group" style="flex:0 0 120px;">
-          <label>G — Inspection</label>
-          <input type="number" id="cpm-G" value="2" min="1" max="6" onchange="runCPM()">
-        </div>
-      </div>
-
-      <div id="cpm-diagram"></div>
-      <div class="result-banner show" id="cpm-result" style="margin-top:.75rem;"></div>
-
-      <h3 style="margin-top:1.5rem;">PERT: Installation Uncertainty</h3>
-      <p>For Cowford Green Build activity D, estimate optimistic (a), most likely (m) and pessimistic (b) durations. Expected duration = (a + 4m + b) / 6; variance = ((b − a) / 6)². These are illustrative planning estimates, not a guaranteed completion date.</p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
-        <div class="control-group" style="flex:1 1 150px;"><label for="pert-a">Optimistic a (days)</label><input type="number" id="pert-a" value="3" min="0.1" step="0.1"></div>
-        <div class="control-group" style="flex:1 1 150px;"><label for="pert-m">Most likely m (days)</label><input type="number" id="pert-m" value="5" min="0.1" step="0.1"></div>
-        <div class="control-group" style="flex:1 1 150px;"><label for="pert-b">Pessimistic b (days)</label><input type="number" id="pert-b" value="9" min="0.1" step="0.1"></div>
-      </div>
-      <p id="pert-result" role="status" style="margin-top:.75rem;"></p>
-      <p>Compare the expected installation duration with the CPM activity D estimate. Activity variance alone does not establish project completion probability; dependencies, path changes and duration assumptions still matter.</p>
-    </div>
-
   </div><!-- /card -->
 </div><!-- /phase-0 -->
 
@@ -796,7 +700,7 @@ select:focus, input[type="number"]:focus {
     <span class="ph-icon">🧠</span>
     <div>
       <h2>Phase 2 — Reinforcement Quiz</h2>
-      <p>Eight questions across the four W6 topics, plus four prior-week integration questions. Immediate feedback.</p>
+      <p>Seven questions across the three W6 topics, plus two prior-week integration questions. Immediate feedback.</p>
     </div>
     <span class="ph-time">15–20 min</span>
   </div>
@@ -917,36 +821,6 @@ select:focus, input[type="number"]:focus {
       </div>
     </div>
 
-    <div class="card-section">
-      <div class="section-label">Framework D — CPM Forward & Backward Pass</div>
-      <div class="step-list">
-        <div class="step-item">
-          <div class="step-num">1</div>
-          <div class="step-body"><strong>Forward pass — compute ES and EF for every activity</strong> Start at the beginning: ES of the first activity = 0. EF = ES + Duration. For any activity with multiple predecessors, ES = max(EF of all predecessors).</div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">2</div>
-          <div class="step-body"><strong>Project duration</strong> The project's earliest completion = max(EF of all final activities). This is the critical path length.</div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">3</div>
-          <div class="step-body"><strong>Backward pass — compute LF and LS</strong> Start at the end: LF of the last activity = Project Duration. LS = LF − Duration. For any activity with multiple successors, LF = min(LS of all successors).</div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">4</div>
-          <div class="step-body"><strong>Calculate slack</strong> Slack = LS − ES (equivalently: LF − EF). Zero slack = critical path. Positive slack = the activity can be delayed that many periods without affecting project completion.</div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">5</div>
-          <div class="step-body"><strong>Crashing decision</strong> Only crash critical-path activities — crashing a non-critical activity wastes money without shortening the project. If two paths tie for critical after a crash, both must be crashed simultaneously to compress further.</div>
-        </div>
-      </div>
-      <div class="callout tip">
-        <span class="callout-icon">✅</span>
-        <div><strong>Looking ahead to W11 Quality:</strong> Crashing an activity may introduce quality risk if added resources, handoffs or time pressure are poorly managed. CPM shows the schedule impact; quality risk requires a separate managerial judgment.</div>
-      </div>
-    </div>
-
   </div><!-- /card -->
 </div><!-- /phase-2 -->
 
@@ -979,11 +853,6 @@ select:focus, input[type="number"]:focus {
     <div class="card-section">
       <div class="section-label">MRP</div>
       <div class="checklist" id="cl-mrp"></div>
-    </div>
-
-    <div class="card-section">
-      <div class="section-label">CPM / Project Management</div>
-      <div class="checklist" id="cl-cpm"></div>
     </div>
 
     <div class="card-section">
@@ -1342,91 +1211,6 @@ function runMRP(){
 
 
 /* ══════════════════════════════════════
-   CPM
-══════════════════════════════════════ */
-// Network: A→B→D→E→F→G, A→C→D
-function runCPM(){
-  const dur={
-    A:+document.getElementById('cpm-A').value,
-    B:+document.getElementById('cpm-B').value,
-    C:+document.getElementById('cpm-C').value,
-    D:+document.getElementById('cpm-D').value,
-    E:+document.getElementById('cpm-E').value,
-    F:+document.getElementById('cpm-F').value,
-    G:+document.getElementById('cpm-G').value,
-  };
-
-  // Forward pass
-  const es={A:0};
-  const ef={A:dur.A};
-  es.B=ef.A; ef.B=es.B+dur.B;
-  es.C=ef.A; ef.C=es.C+dur.C;
-  es.D=Math.max(ef.B,ef.C); ef.D=es.D+dur.D;
-  es.E=ef.D; ef.E=es.E+dur.E;
-  es.F=ef.E; ef.F=es.F+dur.F;
-  es.G=ef.F; ef.G=es.G+dur.G;
-
-  const projDur=ef.G;
-
-  // Backward pass
-  const lf={G:projDur};
-  const ls={G:lf.G-dur.G};
-  lf.F=ls.G; ls.F=lf.F-dur.F;
-  lf.E=ls.F; ls.E=lf.E-dur.E;
-  lf.D=ls.E; ls.D=lf.D-dur.D;
-  lf.B=ls.D; ls.B=lf.B-dur.B;
-  lf.C=ls.D; ls.C=lf.C-dur.C;
-  lf.A=Math.min(ls.B,ls.C); ls.A=lf.A-dur.A;
-
-  const slack={};
-  ['A','B','C','D','E','F','G'].forEach(k=>{ slack[k]=ls[k]-es[k]; });
-  const critical=k=>slack[k]===0;
-
-  const LABELS={A:'A — Site Prep',B:'B — Foundation',C:'C — Module Delivery',
-    D:'D — Installation',E:'E — Elec & Plumbing',F:'F — Interior Finish',G:'G — Inspection'};
-
-  // Render as two rows: A | arrows | B+C | arrow | D | ... 
-  // Simplified linear+branch visual
-  const nodes = ['A','B','C','D','E','F','G'];
-  let html='<div style="overflow-x:auto;"><div style="display:flex;flex-direction:column;gap:.5rem;min-width:480px;">';
-
-  // Row 1: A → B → (converge at D)
-  // Row 2: A → C → (converge at D)
-  // Then D → E → F → G
-
-  const nd=(k)=>`<div class="cpm-node${critical(k)?' critical':''}" title="${LABELS[k]}">
-    <div class="act-name">${k}</div>
-    <div class="act-dur">${dur[k]}d</div>
-    <div class="act-slack ${slack[k]===0?'zero':'pos-slack'}">Slack: ${slack[k]}d</div>
-    <div class="es-ef">ES ${es[k]} · EF ${ef[k]}<br>LS ${ls[k]} · LF ${lf[k]}</div>
-  </div>`;
-  const arr=(double=false)=>`<div style="display:flex;align-items:center;justify-content:center;padding:0 .25rem;font-size:1.1rem;color:var(--muted);">${double?'⇣':'→'}</div>`;
-
-  html+=`<div style="display:flex;align-items:center;gap:.2rem;">
-    ${nd('A')} ${arr()} ${nd('B')} ${arr()} <div style="opacity:.3;font-size:.7rem;padding:0 .2rem;">⤵ D</div>
-  </div>`;
-  html+=`<div style="display:flex;align-items:center;gap:.2rem;margin-left:calc(100px + 1.2rem);">
-    ${nd('C')} ${arr()} <div style="opacity:.3;font-size:.7rem;padding:0 .2rem;">⤵ D</div>
-  </div>`;
-  html+=`<div style="display:flex;align-items:center;gap:.2rem;">
-    ${nd('D')} ${arr()} ${nd('E')} ${arr()} ${nd('F')} ${arr()} ${nd('G')}
-  </div>`;
-  html+='</div></div>';
-
-  document.getElementById('cpm-diagram').innerHTML=html;
-
-  const branchPaths=[];
-  if(critical('B')) branchPaths.push('A → B → D → E → F → G');
-  if(critical('C')) branchPaths.push('A → C → D → E → F → G');
-  const critLabel=branchPaths.join(' and ');
-  document.getElementById('cpm-result').innerHTML=
-    `<strong>Project duration: ${projDur} days.</strong>
-    Critical path${branchPaths.length>1?'s':''}: ${critLabel}.
-    Activity B has <strong>${slack.B} day${slack.B!==1?'s':''} of slack</strong>; Activity C has <strong>${slack.C} day${slack.C!==1?'s':''} of slack</strong>.
-    Change either branch duration to see how the critical path and project completion time respond.`;
-}
-
-/* ══════════════════════════════════════
    QUIZ DATA & LOGIC
 ══════════════════════════════════════ */
 const QUESTIONS=[
@@ -1437,7 +1221,7 @@ const QUESTIONS=[
     opts:['Workers are immediately laid off to cut costs',
           'Inventory built in Month 1 absorbs the spike — if the shelf life permits',
           'The MRP system automatically adjusts the workforce',
-          'The critical path is extended by one period'],
+          'The bill of materials changes to absorb the spike'],
     ans:1,
     fb:'Level strategies absorb demand peaks by drawing down inventory built during low-demand periods. The catch for Cowford Brewery is shelf life — if beer expires before Month 2, there is no buffer to draw from.'
   },
@@ -1483,24 +1267,6 @@ const QUESTIONS=[
     ans:1,
     fb:'A planned order release in the past signals that the order should already be in transit. The planner\'s immediate action is to either expedite the supplier (rush order) or revise the MPS to push the requirement out — not to ignore the signal.'
   },
-  // W6 CPM
-  {
-    week:'W6',topic:'CPM',
-    q:'In the default Cowford Green Build network, Activity C (module delivery, 3 days) has 3 days of slack. If Activity C is delayed by 4 days, what happens to the project?',
-    opts:['The project extends by 4 days','The project extends by 1 day',
-          'The project completion date does not change','Activity D must be crashed to compensate'],
-    ans:1,
-    fb:'Activity C can absorb the first 3 days of delay without affecting the project. The fourth day exceeds its slack by 1 day, delays Activity D by 1 day, and extends the project by 1 day.'
-  },
-  {
-    week:'W6',topic:'CPM',
-    q:'Management wants to compress the Green Build project by 2 days. Activities B, D, E, and F are all on the critical path. B can be crashed for $800/day; E for $1,200/day. Which activity should be crashed first, and why?',
-    opts:['E, because it has the longest duration','B, because it is earlier in the project',
-          'B, because it is the cheapest critical-path activity to crash',
-          'D, because it has the most predecessors'],
-    ans:2,
-    fb:'The crashing rule is always: crash the cheapest critical-path activity first. B at $800/day is less expensive than E at $1,200/day. Duration and position in the network are irrelevant to the cost-priority of crashing decisions.'
-  },
   // Cross-week integration
   {
     week:'W3→W6',topic:'Prior-week connection',
@@ -1513,8 +1279,8 @@ const QUESTIONS=[
     fb:'TOC says: protect and subordinate to the bottleneck. Job sequencing is the operational mechanism for doing so — it determines the order in which work enters the constraint. Together, they form a complete capacity-and-priority picture. TOC finds the bottleneck; sequencing optimizes what goes through it.'
   },
   {
-    week:'W5→W6',topic:'Prior-week connection',
-    q:'In Week 5, Cowford Brewery\'s three-month moving-average forecast had a MAPE of 18%. How should that result inform the Week 6 aggregate plan?',
+    week:'W4→W6',topic:'Prior-week connection',
+    q:'In Week 4, Cowford Brewery\'s three-month moving-average forecast had a MAPE of 18%. How should that result inform the Week 6 aggregate plan?',
     opts:['It doesn\'t — aggregate plans use actual demand, not forecasts',
           'It signals meaningful forecast uncertainty, so planners should evaluate inventory, capacity, or supplier-flexibility buffers',
           'Higher MAPE means the chase strategy is always preferable',
@@ -1523,24 +1289,14 @@ const QUESTIONS=[
     fb:'MAPE is the historical average absolute percentage error; it is not a prediction interval and does not mean demand will be exactly 18% above or below the forecast. It signals uncertainty that planners should address through an appropriate mix of inventory, capacity flexibility, supplier responsiveness, and service-level choices.'
   },
   {
-    week:'W4→W6',topic:'Prior-week connection',
-    q:'In Week 4, Cowford Medical Supply measured yield loss from defective sterile kits. How should this affect the Week 6 MRP inputs?',
-    opts:['COPQ is a manufacturing metric with no connection to inventory planning',
+    week:'W6',topic:'MRP',
+    q:'Cowford Medical Supply expects some sterile kits to fail inspection. How should expected yield loss affect the MRP inputs?',
+    opts:['Yield is a quality metric with no connection to inventory planning',
           'Higher defect rates reduce effective yield, meaning gross requirements must be inflated to account for expected scrap — which increases the planned order release quantity',
           'Safety stock should be reduced to offset the cost of poor quality',
           'MRP automatically adjusts for defect rates through the BOM'],
     ans:1,
     fb:'At a 95% yield, the required starts for 100 good kits are 100 ÷ 0.95 = 105.3, which rounds up to 106 whole kits. This expected yield loss belongs in the gross-requirement or yield-adjusted BOM assumptions; it is distinct from safety stock used for demand or supply uncertainty.'
-  },
-  {
-    week:'W2→W6',topic:'Prior-week connection',
-    q:'In Week 2, Cowford Green Build\'s modular construction process was analyzed for flow and bottlenecks. In Week 6, CPM adds schedule calculations to that process view. What makes CPM especially useful for Green Build projects?',
-    opts:['CPM is cheaper to implement than flow diagrams',
-          'Green Build projects are unique, dependency-driven, and time-bounded — unlike repeatable manufacturing flows, they have no interchangeable "jobs" to sequence; every activity is distinct and must be scheduled against its predecessors',
-          'Flow diagrams cannot handle multiple workstations',
-          'CPM eliminates resource constraints entirely'],
-    ans:1,
-    fb:'A process-flow diagram can still help visualize Green Build work, but CPM adds the time calculations needed for a dependency-driven project: earliest and latest times, slack, critical path, and project duration. Priority rules sequence waiting jobs; CPM schedules distinct activities connected by precedence relationships.'
   }
 ];
 
@@ -1628,17 +1384,11 @@ const CL={
     'I can distinguish independent demand (customer-driven) from dependent demand (MPS-driven)',
     'I can calculate net requirements: max(0, Gross + Safety Stock − On-Hand − Scheduled Receipts)',
     'I can determine the planned order release week by subtracting lead time from the requirement week',
-  ],
-  'cl-cpm':[
-    'I can perform a CPM forward pass (ES, EF) for a network with parallel activities',
-    'I can perform a CPM backward pass (LS, LF) and calculate slack for every activity',
-    'I can identify the critical path and explain why a non-critical delay does not affect project duration',
-    'I can explain the crashing rule: crash the cheapest critical-path activity first',
+    'I can explain why expected yield loss inflates MRP gross requirements without treating it as safety stock',
   ],
   'cl-cross':[
-    'I can explain how W5 forecast error (MAPE) informs buffer and flexibility decisions in W6',
+    'I can explain how W4 forecast error (MAPE) informs buffer and flexibility decisions in W6',
     'I can connect W3 TOC bottleneck logic to W6 job sequencing at the constraint workstation',
-    'I can explain why W4 yield loss inflates MRP gross requirements without treating it as safety stock',
   ]
 };
 
@@ -1676,24 +1426,6 @@ function updateReadyProgress(){
 
 buildChecklist();
 
-/* ── init CPM on load ── */
-runCPM();
-</script>
-<script>
-(() => {
-  const inputs = ['a','m','b'].map(id => document.getElementById('pert-' + id));
-  function updatePERT() {
-    const [a,m,b] = inputs.map(input => Number(input.value));
-    const output = document.getElementById('pert-result');
-    if (!inputs.every(input => input.value !== '') || ![a,m,b].every(Number.isFinite) || a <= 0 || a > m || m > b) {
-      output.textContent = 'Enter positive durations with optimistic ≤ most likely ≤ pessimistic.';
-      return;
-    }
-    output.textContent = 'Expected duration: ' + ((a + 4*m + b)/6).toFixed(2) + ' days. Activity variance: ' + (((b-a)/6)**2).toFixed(2) + ' days².';
-  }
-  inputs.forEach(input => input.addEventListener('input', updatePERT));
-  updatePERT();
-})();
 </script>
 </body>
 </html>

@@ -19,7 +19,9 @@
   const fields = lesson.sections.flatMap(s => s.fields);
   document.title = `Week ${lesson.week}: ${lesson.title} | MAN3504`;
   document.getElementById('title').textContent = `Week ${lesson.week}: ${lesson.title}`;
-  document.getElementById('subtitle').textContent = `${lesson.company} | Classroom Lab | Fall 2026`;
+  document.getElementById('subtitle').textContent = `${lesson.company} | Classroom Lab | Ungraded`;
+  const home = document.querySelector('.lab-home-link');
+  if (home) { home.href = `../../weeks/w${String(lesson.week).padStart(2, '0')}/`; home.textContent = `← Week ${lesson.week}`; home.setAttribute('aria-label', `Back to the Week ${lesson.week} page`); }
   const field = ([id,label,type,options]) => {
     const start = `<div class="field ${type === 'textarea' ? 'wide' : ''}"><label for="${id}">${esc(label)}</label>`;
     if (type === 'textarea') return start + `<textarea id="${id}" name="${id}" maxlength="10000"></textarea></div>`;
@@ -30,7 +32,7 @@
     <div class="toolbar" aria-label="Work record tools">${button('data','Case data','download')}${button('export','Export work','download')}${button('import','Import work','upload')}${button('print','Print','print')}${button('reset','Reset','reset')}<span class="status" id="status" role="status"></span><input type="file" id="import-file" accept="application/json,.json" hidden></div>
     <section aria-labelledby="case-data"><h2 id="case-data">Case Data</h2>${lesson.tables.map(t=>`<div class="table-wrap"><table><caption>${esc(t.title)}</caption><thead><tr>${t.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr>${row.map((v,i)=>i===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}${lesson.plot?`<figure><figcaption>${esc(lesson.plot.title)}</figcaption><canvas class="plot" id="plot" role="img" aria-label="${esc(lesson.plot.title)}; exact observations are in the data table above."></canvas></figure>`:''}</section>
     <form id="responses">${lesson.sections.map((s,i)=>`<section aria-labelledby="section-${i}"><h2 id="section-${i}">${i+1}. ${esc(s.title)}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}<div class="fields">${s.fields.map(field).join('')}</div></section>`).join('')}</form>
-    <section><h2>Independent Application</h2><p>${esc(lesson.transfer)}</p></section><footer class="footer">MAN3504 | UNF Operations Management | Cowford Holdings | Fall 2026</footer>`;
+    <section><h2>Independent Application</h2><p>${esc(lesson.transfer)}</p></section><footer class="footer">MAN3504 | UNF Operations Management | Cowford Holdings</footer>`;
   const form = document.getElementById('responses');
   function restore(values) { fields.forEach(([id,,type,options]) => {const val=values[id];document.getElementById(id).value= typeof val === 'string' && (type!=='select'||options.includes(val)) ? val : '';}); }
   function collect() { return Object.fromEntries(fields.map(([id]) => [id,document.getElementById(id).value])); }
@@ -94,8 +96,8 @@
     const x=i=>48+i*(w-66)/Math.max(values.length-1,1),y=v=>h-32-(v-low)/(high-low)*(h-60);
     ctx.strokeStyle='#89939c';ctx.beginPath();ctx.moveTo(48,18);ctx.lineTo(48,h-32);ctx.lineTo(w-18,h-32);ctx.stroke();
     for(let i=0;i<4;i++){const value=low+i*(high-low)/3;ctx.fillText(value.toFixed(1),3,y(value)+4);}
-    ctx.strokeStyle='#067c86';ctx.lineWidth=2;ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke();
-    values.forEach((v,i)=>{ctx.fillStyle='#067c86';ctx.beginPath();ctx.arc(x(i),y(v),3,0,Math.PI*2);ctx.fill();ctx.fillStyle=dark; if(values.length<=8||i%4===0)ctx.fillText(String(i+1),x(i)-3,h-12);});
+    ctx.strokeStyle='#1b3a5c';ctx.lineWidth=2;ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke();
+    values.forEach((v,i)=>{ctx.fillStyle='#1b3a5c';ctx.beginPath();ctx.arc(x(i),y(v),3,0,Math.PI*2);ctx.fill();ctx.fillStyle=dark; if(values.length<=8||i%4===0)ctx.fillText(String(i+1),x(i)-3,h-12);});
   }
   draw();drawWork();window.addEventListener('resize',draw);window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 })();

@@ -56,6 +56,32 @@ Formats vary by topic. A four-phase format is not required for every resource. N
 
 The existing palette is navy `#0E2841` and orange `#E97132`. Preserve course identity, professional language, legible contrast and responsive layouts. These are course design conventions, not a claim of current official university brand-standard compliance.
 
+## Spring 2027 course pages (in progress on the `spring-2027` branch)
+
+Spring 2027 adds a week layer that replaces the lecture slides. Each week has a hub with Before, During, and After, a class deck, and a one-page Weekly Recap. Week 3 is the first complete week.
+
+| Path | What it is |
+| --- | --- |
+| `weeks/` | Week list |
+| `weeks/wNN/` | Week hub: reading, things to think about, warm-up, deck links, recap link, practice |
+| `weeks/wNN/present/` | Class deck. Read mode by default; `?present` or F5 opens present mode |
+| `weeks/wNN/recap/` | Weekly Recap, print-friendly |
+| `clicker/` | Presenter remote test page |
+| `labs/w3-capacity/` | Week 3 Capacity and Bottleneck Lab |
+
+**Source of truth.** Week content is written in Notion, in the instructor's Course Site Source pages, following the convention described on that parent page. `content/wNN.md` holds each week page's text as Notion returns it, with child-page links removed. Generated pages under `weeks/` are rebuilt from it; do not edit them by hand.
+
+```
+node tools/import-notion.mjs fetched-page.txt   # save a Notion fetch as content/wNN.md
+node tools/build-weeks.mjs                      # rebuild weeks/
+```
+
+Links to other site pages are written from the site root in Notion, such as `/labs/w3-capacity/`; the build turns them into relative links. The build stops if content contains a lock marker, the words "Instructor Only", "answer key", or "talk track", or any Notion link. Instructor pages stay in Notion and never reach this repository.
+
+**Presenter keys** (`js/present.js`): Next is Page Down, Right or Down arrow, or Space; Back is Page Up, Left or Up arrow; F5 starts presenting and Esc stops; period or B blanks the screen. These cover Logitech R-series remotes as shipped and a Logitech Spotlight set up in Logi Options+. Each Next press reveals the next step or poll answer before moving on. Slides scale their type to fit the screen.
+
+Tests: `node --test tests/build-weeks.test.mjs tests/w03-capacity.test.cjs`.
+
 ## Validation and Deployment
 
 Run `node --test labs/w8-supply-chain/tests/model.test.js tests/classroom.test.cjs tests/w10-explorer.test.cjs tests/w11-explorer.test.cjs tests/w12-session.test.cjs tests/w13-explorer.test.cjs tests/w14-explorer.test.cjs tests/final-review.test.cjs`. Browser QA covers desktop/mobile, charts, persistence, export/import, reset and dark mode. Preview through a local HTTP server, commit verified changes to main, and check deployed Pages URLs before embedding.

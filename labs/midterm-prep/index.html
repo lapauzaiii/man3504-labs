@@ -117,11 +117,11 @@ footer{text-align:center;font-size:.76rem;color:var(--muted);padding:2rem 1rem 1
 </head>
 <body>
 <header class="hero">
-<a class="home-link" href="../../" aria-label="Return to the MAN3504 lab homepage">&larr; Home</a>
+<a class="home-link" href="../../weeks/w07/" aria-label="Back to the Week 7 page">&larr; Week 7</a>
 <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
 <div class="badge">Week 7 · Midterm Prep</div>
 <h1>MAN3504 Interactive Review</h1>
-<p>Operations Management · Cowford Holdings · Fall 2026</p>
+<p>Operations Management · Cowford Holdings</p>
 </header>
 <div class="container">
 <div class="progress-wrap">
@@ -133,7 +133,7 @@ footer{text-align:center;font-size:.76rem;color:var(--muted);padding:2rem 1rem 1
 <div id="quizArea"></div>
 <div class="hidden" id="scorePanel"></div>
 </div>
-<footer>MAN3504 Operations Management · Coggin College of Business, UNF · Fall 2026</footer>
+<footer>MAN3504 Operations Management · Coggin College of Business, UNF</footer>
 <script>
 const QUESTIONS=[
 {s:"W1: OM Foundations",type:"mcq",q:"Which of the following best defines Operations Management?",opts:["Managing financial records","Managing processes that create goods and services","Managing sales campaigns","Managing employee benefits"],ans:1,exp:"OM is the management of processes that transform inputs into goods and services."},
@@ -153,12 +153,12 @@ const QUESTIONS=[
 {s:"W2: Process Design",type:"multi",q:"Which of the following are characteristics of a line process? (Select all that apply)",opts:["High volume","Standardized products","Low flexibility","High customization","High cost per unit"],ans:[0,1,2],exp:"Line processes = high volume, standardized, low flexibility, LOW cost per unit. High customization describes job/project processes."},
 {s:"W2: Process Design",type:"tf",q:"A batch process has higher variety and lower volume compared to a line process.",ans:true,exp:"Batch sits between job shop and line on the process matrix."},
 {s:"W2: Process Design",type:"mcq",q:"A bottleneck is:",opts:["The step with the most labor","The step with the least effective capacity","The fastest step in the process","The average of all steps"],ans:1,exp:"The bottleneck constrains the entire system's output — always the step with the least effective capacity."},
-{s:"W2: Process Design",type:"match",q:"Match each term to its definition:",terms:["Bottleneck","Cycle time","Throughput"],defs:["Slowest step — caps system output","Time to complete one unit","Actual output rate of the system"],ans:[0,1,2],exp:"Bottleneck = slowest step. Cycle time = time per unit. Throughput = actual output rate."},
+{s:"W2: Process Design",type:"match",q:"Match each term to its definition:",terms:["Bottleneck","Cycle time","Throughput time"],defs:["Slowest step — caps system output","Time between finished units, set by the bottleneck","Total time for one unit to go from start to finish"],ans:[0,1,2],exp:"Bottleneck = slowest step. Cycle time = the time between finished units, which equals the bottleneck's time per unit. Throughput time = start-to-finish time for one unit, including waiting."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"Cowford Logistics can process 60 shipments/hour at receiving, 40 at sorting and 55 at dispatch. What limits system capacity?",opts:["Receiving","Sorting","Dispatch","The average of the three rates"],ans:1,exp:"Sorting is the bottleneck at 40 shipments/hour. Faster non-bottleneck work alone cannot increase system capacity."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"What happens when a non-bottleneck produces faster than the bottleneck can process?",opts:["System throughput necessarily rises","Work-in-process can accumulate","The bottleneck disappears","Capacity cushion becomes zero"],ans:1,exp:"Excess work queues at the constraint. Local output gains do not necessarily improve system throughput."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"Which of the following is NOT a step in the Theory of Constraints?",opts:["Identify the bottleneck","Exploit the bottleneck","Subordinate other decisions","Maximize local efficiency"],ans:3,exp:"TOC explicitly rejects local optimization. Maximizing non-bottleneck output builds inventory without increasing throughput."},
 {s:"W3: Capacity & Bottlenecks",type:"tf",q:"Theory of Constraints assumes bottlenecks are permanently eliminated once elevated.",ans:false,exp:"Once you elevate a constraint, a new bottleneck emerges. TOC is a continuous cycle."},
-{s:"W3: Capacity & Bottlenecks",type:"tf",q:"Increasing cycle time always increases throughput.",ans:false,exp:"Longer cycle time = each unit takes longer = throughput decreases, not increases."},
+{s:"W3: Capacity & Bottlenecks",type:"tf",q:"Increasing cycle time always increases throughput.",ans:false,exp:"Longer cycle time = more time between finished units = a lower output rate, not a higher one."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"A machine can produce 200 units/day but averages 150. What is utilization?",opts:["50%","65%","75%","80%"],ans:2,exp:"Utilization = Actual ÷ Design Capacity = 150 ÷ 200 = 75%."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"Design capacity = 1,000 units/week, effective capacity = 850, actual output = 700. Utilization is:",opts:["70%","82%","85%","100%"],ans:0,exp:"Utilization = Actual ÷ DESIGN Capacity = 700 ÷ 1,000 = 70%. (Efficiency would use effective capacity.)"},
 {s:"W3: Capacity & Bottlenecks",type:"tf",q:"A negative capacity cushion means demand exceeds capacity.",ans:true,exp:"Cushion = 100% − Utilization. Negative means utilization > 100% — demand outstrips capacity."},

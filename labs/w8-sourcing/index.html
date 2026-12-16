@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 8 Sourcing Lab | MAN 3504</title>
+  <meta name="description" content="Compare suppliers on total acquisition cost and with a weighted preference matrix. Cowford Brewery, Fitness, and Coffee.">
+  <link rel="stylesheet" href="../../styles/course.css">
+  <link rel="stylesheet" href="../../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../../weeks/w08/">Week 8</a></nav>
+  <p class="kicker">Week 8 · Interactive lab · Ungraded</p>
+  <h1>Sourcing Lab</h1>
+  <p class="sub">The lowest unit price is not always the lowest cost, and the "best" supplier depends on what you weight. Change the inputs and watch the answer move. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 8 Recap has the same formulas.</p></noscript>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Total acquisition cost</h2>
+    <div class="scenario-pick" role="group" aria-label="Scenario">
+      <button type="button" class="btn ghost" data-tac="cans">Cowford Brewery cans</button>
+      <button type="button" class="btn ghost" data-tac="wipes">Cowford Fitness wipes</button>
+    </div>
+    <p id="tacNote" class="fine"></p>
+    <div class="grid-3" id="shared"></div>
+    <div class="flow" id="suppliers"></div>
+    <div class="table-wrap"><table id="tacTable"></table></div>
+    <div class="result" id="tacResult" aria-live="polite"></div>
+    <p class="actions"><button type="button" class="btn ghost" id="resetTac">Reset this scenario</button></p>
+  </section>
+  <section class="panel" aria-labelledby="p2">
+    <h2 id="p2">2. Preference matrix: Cowford Coffee roasters</h2>
+    <p class="fine">Weights must add to 1.00. Scores are out of 100. Weighted total = sum of weight × score.</p>
+    <div class="table-wrap"><table id="pmTable" class="ev-table"></table></div>
+    <div class="result" id="pmResult" aria-live="polite"></div>
+    <p class="actions"><button type="button" class="btn ghost" id="resetPm">Reset the matrix</button></p>
+  </section>
+  <section class="panel" aria-labelledby="p3">
+    <h2 id="p3">3. Predict, then check</h2>
+    <ol>
+      <li>Cans: Pacific Can cuts its lead time from 30 days to 10. Does it now win? Which cost line moved?</li>
+      <li>Cans: what unit price would Pacific Can need to tie CanCo Regional?</li>
+      <li>Wipes: the online seller's freight doubles. Which supplier wins now?</li>
+      <li>Roasters: Cowford Coffee moves 0.10 of weight from quality to delivery reliability. Does the ranking change?</li>
+      <li>Roasters: set the weights to 0.6, 0.2, 0.2. Then try 0.5, 0.3, 0.3. What does the lab tell you, and why?</li>
+    </ol>
+    <p class="fine">The Cowford Medical Supply disruption simulator is part of W8.D. Open it from that assignment in Canvas, not from here.</p>
+  </section>
+  <p class="actions"><a class="btn ghost" href="../../weeks/w08/">Back to Week 8</a> <a class="btn ghost" href="../../weeks/w08/recap/">Week 8 Recap</a></p>
+</main>
+</body>
+</html>

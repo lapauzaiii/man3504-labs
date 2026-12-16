@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 1 Break-Even Lab | MAN 3504</title>
+  <meta name="description" content="Change price, variable cost, and fixed costs and watch the break-even point move. Cowford Coffee, Tech Services, and Bakery.">
+  <link rel="stylesheet" href="../../styles/course.css">
+  <link rel="stylesheet" href="../../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../../weeks/w01/">Week 1</a></nav>
+  <p class="kicker">Week 1 · Interactive lab · Ungraded</p>
+  <h1>Break-Even Lab</h1>
+  <p class="sub">Change one number at a time and watch where revenue catches up with total cost. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 1 Recap has the same formulas.</p></noscript>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Set up the decision</h2>
+    <div class="scenario-pick" role="group" aria-label="Scenario">
+      <button type="button" class="btn ghost" data-scenario="coffee">Cowford Coffee cold brew line</button>
+      <button type="button" class="btn ghost" data-scenario="tech">Cowford Tech Services remote support</button>
+      <button type="button" class="btn ghost" data-scenario="bakery">Cowford Bakery new oven</button>
+    </div>
+    <p id="scenarioNote" class="fine"></p>
+    <div class="grid-3">
+      <label>Fixed costs per month ($)<input id="fixed" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Variable cost per <span class="unit"></span> ($)<input id="variable" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Price per <span class="unit"></span> ($)<input id="price" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Volume to test (<span class="units"></span> per month)<input id="volume" type="number" min="0" step="any" inputmode="decimal"></label>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+  </section>
+  <section class="panel" aria-labelledby="p2">
+    <h2 id="p2">2. See it</h2>
+    <p>Revenue (orange) starts at zero. Total cost (navy) starts at the fixed costs. They cross at the break-even point.</p>
+    <svg class="chart" id="chart" role="img" aria-label="Revenue and total cost lines with the break-even point"></svg>
+    <p class="fine" id="chartNote"></p>
+  </section>
+  <section class="panel" aria-labelledby="p3">
+    <h2 id="p3">3. Predict, then check</h2>
+    <ol>
+      <li>Raise the price by $0.50. Does break-even go up or down? By about how much?</li>
+      <li>Return the price, then raise the variable cost by $0.50. Which change moved break-even more?</li>
+      <li>Double the fixed costs. Does break-even double too? Why?</li>
+      <li>Set the variable cost equal to the price. What does the lab say, and why?</li>
+    </ol>
+  </section>
+  <p class="actions"><a class="btn ghost" href="../../weeks/w01/">Back to Week 1</a> <a class="btn ghost" href="../../weeks/w01/recap/">Week 1 Recap</a></p>
+</main>
+</body>
+</html>

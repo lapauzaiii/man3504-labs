@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 2 Process Flow Lab | MAN 3504</title>
+  <meta name="description" content="Map a process, find its bottleneck, and see what changes throughput time versus output rate. Cowford Bakery, Coffee, and Tech Services.">
+  <link rel="stylesheet" href="../../styles/course.css">
+  <link rel="stylesheet" href="../../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../../weeks/w02/">Week 2</a></nav>
+  <p class="kicker">Week 2 · Interactive lab · Ungraded</p>
+  <h1>Process Flow Lab</h1>
+  <p class="sub">Change a step time or add a person or machine, and watch which measure moves: the time for one unit, or how many units the process finishes per hour. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 2 Recap has the same formulas.</p></noscript>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Map the process</h2>
+    <div class="scenario-pick" role="group" aria-label="Scenario">
+      <button type="button" class="btn ghost" data-scenario="bakery">Cowford Bakery orders</button>
+      <button type="button" class="btn ghost" data-scenario="drive">Cowford Coffee drive-thru</button>
+      <button type="button" class="btn ghost" data-scenario="help">Cowford Tech Services help desk</button>
+    </div>
+    <p id="scenarioNote" class="fine"></p>
+    <div class="flow" id="flow"></div>
+    <div class="result" id="flowResult" aria-live="polite"></div>
+    <details class="log-wrap"><summary>What you changed</summary><ol id="log" class="log"></ol></details>
+    <p class="actions"><button type="button" class="btn ghost" id="resetFlow">Reset this scenario</button></p>
+  </section>
+  <section class="panel" aria-labelledby="p2">
+    <h2 id="p2">2. Predict, then check</h2>
+    <ol>
+      <li>Bakery: cut prep from 8 to 4 minutes. Which measure moves, and which stays the same?</li>
+      <li>Bakery: add a second oven. Where does the bottleneck go next?</li>
+      <li>Bakery: with two ovens, add a second packer. Does output move? Why or why not?</li>
+      <li>Drive-thru: add a second barista. Why does the lab now name two bottlenecks?</li>
+      <li>Help desk: add a second diagnostician. Check your answer to practice question 4.</li>
+    </ol>
+  </section>
+  <p class="actions"><a class="btn ghost" href="../../weeks/w02/">Back to Week 2</a> <a class="btn ghost" href="../../weeks/w02/recap/">Week 2 Recap</a></p>
+</main>
+</body>
+</html>
