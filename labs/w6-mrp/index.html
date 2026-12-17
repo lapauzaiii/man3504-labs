@@ -506,6 +506,8 @@ select:focus, input[type="number"]:focus {
   .card { padding: 1rem; }
 }
 </style>
+  <link rel="stylesheet" href="../../styles/labframe.css">
+  <script src="../../js/labframe.js" defer></script>
 </head>
 <body>
 
@@ -527,6 +529,13 @@ select:focus, input[type="number"]:focus {
 </nav>
 
 <main class="lab-shell">
+
+  <section class="lf business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Cowford Medical Supply faces 6,000 to 12,000 cases a month. Should it hire for the peak or build inventory early?</p>
+    <p>Real world first: UPS planned about 100,000 seasonal hires for the 2026 holidays, because a delivery cannot be made ahead of time. Medical Supply can pack ahead. Your job is to decide which strategy costs less.</p>
+    <details class="example"><summary>Show me an example</summary><ol class="example-steps"><li>Class example: demand 6,000, 8,000, 12,000, 10,000 cases; one worker packs 500 a month; 18 workers now.</li><li>Chase: 12, 16, 24, 20 workers, so 12 hires at $2,000 and 10 layoffs at $3,000 = $54,000.</li><li>Level: 36,000 ÷ 4 = 9,000 a month = 18 workers, no hiring or layoffs.</li><li>Ending inventory 3,000, 4,000, 1,000, 0, so holding = 8,000 × $2 = $16,000. Level is cheaper here.</li></ol><p class="fine">These are the class deck's numbers. Work the lab's own numbers yourself.</p></details>
+  </section>
 
 <!-- ════════════════════════════════════════════
      PHASE 1 — LIVE SESSION
@@ -884,6 +893,12 @@ select:focus, input[type="number"]:focus {
   </div><!-- /card -->
 </div><!-- /phase-3 -->
 
+
+  <section class="lf recommend discuss" aria-labelledby="rec-h">
+    <h2 id="rec-h">Be ready to answer in class</h2>
+    <p>Bring your answer to the business question, with the number that supports it. Nothing to type or submit here: you will be asked to defend it out loud in class.</p>
+    <p class="fine starter">Sentence starter: “Cowford Medical Supply should use a (chase / level / mixed) plan because ___. The risk to watch is ___.”</p>
+  </section>
 </main>
 
 <!-- ════════════ JAVASCRIPT ════════════ -->

@@ -16,19 +16,25 @@
     reset:'<path d="M3 12a9 9 0 1 0 3-7M3 3v6h6"/>'
   };
   const button = (id,label,icon) => `<button class="tool" id="${id}" type="button" title="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[icon]}</svg>${label}</button>`;
-  const fields = lesson.sections.flatMap(s => s.fields);
+  // Written-response prompts are posed for class discussion, not typed in:
+  // only numbers, short data entries, and choices are kept as inputs.
+  const fields = lesson.sections.flatMap(s => s.fields).filter(f => f[2] !== 'textarea');
   document.title = `Week ${lesson.week}: ${lesson.title} | MAN3504`;
   document.getElementById('title').textContent = `Week ${lesson.week}: ${lesson.title}`;
   document.getElementById('subtitle').textContent = `${lesson.company} | Classroom Lab | Ungraded`;
   const home = document.querySelector('.lab-home-link');
   if (home) { home.href = `../../weeks/w${String(lesson.week).padStart(2, '0')}/`; home.textContent = `← Week ${lesson.week}`; home.setAttribute('aria-label', `Back to the Week ${lesson.week} page`); }
   const field = ([id,label,type,options]) => {
-    const start = `<div class="field ${type === 'textarea' ? 'wide' : ''}"><label for="${id}">${esc(label)}</label>`;
-    if (type === 'textarea') return start + `<textarea id="${id}" name="${id}" maxlength="10000"></textarea></div>`;
+    if (type === 'textarea') return `<div class="field wide discuss"><p class="discuss-q"><span class="discuss-tag">Discuss in class</span> ${esc(label)}</p></div>`;
+    const start = `<div class="field"><label for="${id}">${esc(label)}</label>`;
     if (type === 'select') return start + `<select id="${id}" name="${id}"><option value="">Select a decision</option>${options.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
     return start + `<input id="${id}" name="${id}" type="${type}" ${type === 'number' ? 'step="any"' : 'maxlength="1000"'}></div>`;
   };
-  root.innerHTML = `<p class="notice">Ungraded classroom practice. The independent Canvas application uses a separate case.</p><p>${esc(lesson.intro)}</p>
+  const frame = (window.CLASSROOM_FRAMES || {})[slug];
+  const frameHtml = frame ? `<section class="business-q" aria-labelledby="bq"><h2 id="bq">The business question</h2><p class="q-big">${esc(frame.question)}</p><p>${esc(frame.real)}</p></section>
+    <section class="predict" role="group" aria-labelledby="predictQ"><p id="predictQ"><strong>Predict first.</strong> ${esc(frame.predict.q)}</p><div class="choices">${frame.predict.options.map(([t,fb,ok])=>`<button type="button" class="tool" data-feedback="${esc(fb)}"${ok?' data-correct':''}>${esc(t)}</button>`).join('')}</div><p class="predict-feedback" hidden aria-live="polite"></p></section>
+    <section class="example"><details><summary>Show me an example</summary><ol class="example-steps">${frame.example.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="summary">These are the class deck's numbers, not this lab's answers.</p></details></section>` : '';
+  root.innerHTML = frameHtml + `<p class="notice">Ungraded classroom practice. The independent Canvas application uses a separate case.</p><p>${esc(lesson.intro)}</p>
     <div class="toolbar" aria-label="Work record tools">${button('data','Case data','download')}${button('export','Export work','download')}${button('import','Import work','upload')}${button('print','Print','print')}${button('reset','Reset','reset')}<span class="status" id="status" role="status"></span><input type="file" id="import-file" accept="application/json,.json" hidden></div>
     <section aria-labelledby="case-data"><h2 id="case-data">Case Data</h2>${lesson.tables.map(t=>`<div class="table-wrap"><table><caption>${esc(t.title)}</caption><thead><tr>${t.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr>${row.map((v,i)=>i===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}${lesson.plot?`<figure><figcaption>${esc(lesson.plot.title)}</figcaption><canvas class="plot" id="plot" role="img" aria-label="${esc(lesson.plot.title)}; exact observations are in the data table above."></canvas></figure>`:''}</section>
     <form id="responses">${lesson.sections.map((s,i)=>`<section aria-labelledby="section-${i}"><h2 id="section-${i}">${i+1}. ${esc(s.title)}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}<div class="fields">${s.fields.map(field).join('')}</div></section>`).join('')}</form>

@@ -25,12 +25,12 @@
   <a class="btn ghost" href="../../../clicker/">Test the presenter remote</a>
 </div>
 <main id="main" class="deck" tabindex="-1">
-<section class="slide title-slide" id="s1" aria-label="Slide 1 of 17: Forecasting: judgment and regression">
+<section class="slide title-slide" id="s1" aria-label="Slide 1 of 20: Forecasting: judgment and regression">
   <p class="tag">Week 5 · 75 minutes</p>
   <h2>Forecasting: judgment and regression</h2>
   <div class="slide-body"><ol><li>When there is no history: judgment methods</li><li>The Delphi method</li><li>Causal forecasting with linear regression</li><li>Reading a regression: slope, intercept, r, and R²</li><li>Choosing a method</li><li>Lab and exit question</li></ol></div>
 </section>
-<section class="slide" id="s2" aria-label="Slide 2 of 17: Warm-up debrief">
+<section class="slide" id="s2" aria-label="Slide 2 of 20: Warm-up debrief">
   <p class="tag">Before class · Cowford Green Build</p>
   <h2>Warm-up debrief</h2>
   <div class="slide-body"><div class="question poll" data-kind="poll" id="q1">
@@ -40,105 +40,127 @@
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s3" aria-label="Slide 3 of 17: When the past is not enough">
+<section class="slide" id="s3" aria-label="Slide 3 of 20: Real world: Zillow Offers">
+  <p class="tag">Real-world case · Zillow</p>
+  <h2>Real world: Zillow Offers</h2>
+  <div class="slide-body"><ul><li>Zillow used a pricing model to buy homes, fix them up, and resell them.</li><li>In November 2021 it shut the business down, took a $304 million writedown, and cut about 25% of its staff.</li><li>Its CEO said forecasting home prices was far less predictable than the company had expected.</li></ul>
+<div class="question poll" data-kind="poll" id="q2">
+  <p class="q-prompt">What is the operations lesson from Zillow Offers?</p>
+  <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Never use a forecasting model</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">A model built on the past can miss when conditions change, so set limits on how much you bet on it</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">More data always fixes a forecast</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
+  <p class="q-explain" hidden><strong>Why:</strong> Models are useful, but they learn from the past. When conditions shift, a company needs judgment and limits on how much it commits to one forecast.</p>
+  <p class="q-status visually-hidden" aria-live="polite"></p>
+</div></div>
+</section>
+<section class="slide" id="s4" aria-label="Slide 4 of 20: When the past is not enough">
   <p class="tag">Hook · Cowford Green Build and Cowford Coffee</p>
   <h2>When the past is not enough</h2>
   <div class="slide-body"><ul><li><strong>Green Build</strong>: a new product with no sales history. The past cannot be averaged because there is no past.</li><li><strong>Coffee</strong>: cold brew sales track the weather more than last week&#39;s sales. A model that ignores temperature will always be a step behind.</li><li>Week 4&#39;s methods assume the future looks like the recent past. This week covers what to do when it won&#39;t.</li></ul></div>
 </section>
-<section class="slide" id="s4" aria-label="Slide 4 of 17: Judgment methods">
+<section class="slide" id="s5" aria-label="Slide 5 of 20: Judgment methods">
   <p class="tag">Concept · qualitative forecasting</p>
   <h2>Judgment methods</h2>
   <div class="slide-body"><ul><li><strong>Sales force composite</strong>: salespeople estimate demand for their own accounts. Close to customers, but can be biased toward easy targets.</li><li><strong>Executive opinion</strong>: a group of managers agrees on a forecast. Fast, but one strong voice can dominate.</li><li><strong>Market research</strong>: surveys or tests with likely customers. Good for new products; slower and more costly.</li><li><strong>Delphi method</strong>: an expert panel answers anonymously over several rounds.</li><li>Judgment is also used to <strong>adjust</strong> a statistical forecast for things the data cannot see, such as a promotion or a new competitor.</li></ul></div>
 </section>
-<section class="slide" id="s5" aria-label="Slide 5 of 17: The Delphi method">
+<section class="slide" id="s6" aria-label="Slide 6 of 20: The Delphi method">
   <p class="tag">Concept</p>
   <h2>The Delphi method</h2>
   <div class="slide-body"><ol class="steps"><li class="step">A coordinator sends the same question to each expert separately.</li><li class="step">Experts answer anonymously, with their reasoning.</li><li class="step">The coordinator shares a summary of all answers and reasons.</li><li class="step">Experts revise their answers. Rounds repeat until the answers converge.</li><li class="step">Anonymity keeps one senior voice from steering the group, which is the main weakness of executive opinion.</li></ol></div>
 </section>
-<section class="slide" id="s6" aria-label="Slide 6 of 17: Pick the method">
+<section class="slide" id="s7" aria-label="Slide 7 of 20: Pick the method">
   <p class="tag">Poll · Cowford Medical Supply</p>
   <h2>Pick the method</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q2">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
   <p class="q-prompt">Cowford Medical Supply&#39;s account managers talk with each hospital buyer every month and know which contracts are growing. Which judgment method uses that knowledge most directly?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Delphi method</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Sales force composite</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Executive opinion</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Market research</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> A sales force composite builds the forecast from the people closest to each customer. The risk to watch is sandbagging: forecasting low so targets are easy to beat.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s7" aria-label="Slide 7 of 17: Pick the method, part two">
+<section class="slide" id="s8" aria-label="Slide 8 of 20: Pick the method, part two">
   <p class="tag">Poll · Cowford Green Build</p>
   <h2>Pick the method, part two</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
   <p class="q-prompt">Green Build wants a ten-year forecast of demand for modular housing in Northeast Florida. It can reach eight industry experts in different cities who have never met. Which method fits?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Sales force composite</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">B</span><span class="q-text">Executive opinion</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">C</span><span class="q-text">Delphi method</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Moving average</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> A long horizon, high uncertainty, and a small, scattered expert panel are the conditions Delphi was designed for. Anonymous rounds also keep any one expert from dominating.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s8" aria-label="Slide 8 of 17: Causal forecasting: linear regression">
+<section class="slide" id="s9" aria-label="Slide 9 of 20: Causal forecasting: linear regression">
   <p class="tag">Concept</p>
   <h2>Causal forecasting: linear regression</h2>
   <div class="slide-body"><ul><li>A <strong>causal method</strong> forecasts demand from a factor that drives it, such as price, advertising, or temperature.</li><li><strong>Linear regression</strong> fits a straight line: Y = a + bX.</li><li><strong>Y</strong> is the dependent variable (demand). <strong>X</strong> is the independent variable (the driver).</li><li><strong>b</strong> (slope): the change in Y for each one-unit change in X. <strong>a</strong> (intercept): the value of Y when X = 0.</li><li>You still need a forecast of X. To forecast cold brew from temperature, you need the weather forecast.</li></ul></div>
 </section>
-<section class="slide" id="s9" aria-label="Slide 9 of 17: Worked example: cold brew and temperature">
+<section class="slide" id="s10" aria-label="Slide 10 of 20: Worked example: cold brew and temperature">
   <p class="tag">Worked problem · Cowford Coffee</p>
   <h2>Worked example: cold brew and temperature</h2>
   <div class="slide-body"><p>Five weeks of data. Average daily high (°F): 70, 75, 80, 85, 90. Cold brews sold per day: 300, 330, 350, 390, 410.</p>
 <ol class="steps"><li class="step">Means: X̄ = 80°F, Ȳ = 356 cold brews</li><li class="step">b = (ΣXY − nX̄Ȳ) ÷ (ΣX² − nX̄²) = (143,800 − 142,400) ÷ (32,250 − 32,000) = 1,400 ÷ 250 = <strong>5.6</strong></li><li class="step">a = Ȳ − bX̄ = 356 − 5.6 × 80 = <strong>−92</strong></li><li class="step">Line: cold brews = −92 + 5.6 × temperature</li><li class="step">Forecast for an 88°F week: −92 + 5.6 × 88 ≈ <strong>401 cold brews per day</strong></li></ol></div>
 </section>
-<section class="slide" id="s10" aria-label="Slide 10 of 17: Reading the line">
+<section class="slide" id="s11" aria-label="Slide 11 of 20: Reading the line">
   <p class="tag">Concept · Cowford Coffee</p>
   <h2>Reading the line</h2>
   <div class="slide-body"><ul><li><strong>Slope 5.6</strong>: each extra degree adds about 5.6 cold brews a day.</li><li><strong>Intercept −92</strong>: at 0°F the line predicts −92 cold brews. That is not a real forecast. The data run from 70°F to 90°F, so the line only holds near that range.</li><li><strong>r (correlation)</strong> = 0.99: a strong positive relationship. r runs from −1 to +1.</li><li><strong>R² (coefficient of determination)</strong> = 0.99: temperature explains about 99% of the week-to-week variation in sales in this sample.</li><li>Five data points is a small sample. A real model would use many more weeks.</li></ul></div>
 </section>
-<section class="slide" id="s11" aria-label="Slide 11 of 17: What does R² say?">
+<section class="slide" id="s12" aria-label="Slide 12 of 20: What does R² say?">
   <p class="tag">Poll · Cowford Logistics</p>
   <h2>What does R² say?</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
   <p class="q-prompt">Cowford Logistics regresses monthly parcel volume on regional online sales and finds R² = 0.79. What does that mean?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Online sales cause 79% of parcel volume</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Online sales explain about 79% of the variation in parcel volume in this data</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">The forecast will be within 79% of actual volume</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">79% of parcels are online orders</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> R² measures how much of the variation in Y the line explains. It does not prove cause and effect, and it is not an accuracy percentage for future forecasts.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s12" aria-label="Slide 12 of 17: Correlation is not causation">
+<section class="slide" id="s13" aria-label="Slide 13 of 20: Correlation is not causation">
   <p class="tag">Concept</p>
   <h2>Correlation is not causation</h2>
   <div class="slide-body"><ul><li>Two variables can move together because a third factor drives both. Ice cream sales and sunburns both follow summer.</li><li>A strong R² from the past does not guarantee the relationship holds in the future.</li><li>Ask whether there is a business reason for X to drive Y. Temperature driving cold brew demand passes that test.</li><li>Do not forecast far outside the range of X in your data.</li></ul></div>
 </section>
-<section class="slide" id="s13" aria-label="Slide 13 of 17: Too far from the data">
+<section class="slide" id="s14" aria-label="Slide 14 of 20: Too far from the data">
   <p class="tag">Poll · Cowford Coffee</p>
   <h2>Too far from the data</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q6">
   <p class="q-prompt">Using cold brews = −92 + 5.6 × temperature, a manager forecasts sales for a 40°F January week and gets 132. What is the main problem?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">The slope is too small</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">40°F is far outside the 70°F to 90°F range the line was built on</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">The intercept should be positive</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Nothing; the arithmetic is correct</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> The arithmetic is right, but the line was fitted to warm weeks. In January, cold brew demand may follow a completely different pattern.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s14" aria-label="Slide 14 of 17: Choosing a forecasting method">
+<section class="slide" id="s15" aria-label="Slide 15 of 20: Choosing a forecasting method">
   <p class="tag">Concept · Weeks 4 and 5</p>
   <h2>Choosing a forecasting method</h2>
   <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Situation</th><th scope="col">Starting method</th></tr></thead><tbody><tr><th scope="row">No history, new product</th><td>Market research, Delphi</td></tr><tr><th scope="row">Short term, stable history</th><td>Moving average, exponential smoothing</td></tr><tr><th scope="row">History with a trend</th><td>Trend projection (regression on time)</td></tr><tr><th scope="row">A measurable driver</th><td>Causal regression</td></tr><tr><th scope="row">Known upcoming event</th><td>Statistical forecast plus judgment adjustment</td></tr></tbody></table></div>
 <ul><li>Whatever the method, measure its error with Week 4&#39;s tools: MAD, MAPE, and the tracking signal.</li></ul></div>
 </section>
-<section class="slide" id="s15" aria-label="Slide 15 of 17: Lab: Forecasting Methods Lab">
+<section class="slide" id="s16" aria-label="Slide 16 of 20: Real world vs. Cowford">
+  <p class="tag">Compare</p>
+  <h2>Real world vs. Cowford</h2>
+  <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Zillow</th><th scope="col">Cowford Coffee</th></tr></thead><tbody><tr><th scope="row">The model</th><td>Home prices from market data</td><td>Cold brews = −92 + 5.6 × temperature</td></tr><tr><th scope="row">Where it breaks</th><td>Prices moved in ways the model had not seen</td><td>Far outside the 70 to 90°F data</td></tr><tr><th scope="row">The guardrail</th><td>Limit what you bet on one forecast</td><td>Check R² and stay near the data</td></tr></tbody></table></div></div>
+</section>
+<section class="slide" id="s17" aria-label="Slide 17 of 20: Season thread: Cowford Bakery">
+  <p class="tag">Follows Cowford Bakery all semester</p>
+  <h2>Season thread: Cowford Bakery</h2>
+  <div class="slide-body"><ul><li>Week 4 measured how far off the bakery&#39;s loaf forecasts run.</li><li>Can a cause explain the misses? Practice question 6 tests a regression of bread sales on rainfall with a weak R².</li><li>Week 6 question: December demand doubles. Bake ahead, or hire for the rush?</li></ul></div>
+</section>
+<section class="slide" id="s18" aria-label="Slide 18 of 20: Lab: Forecasting Methods Lab">
   <p class="tag">Lab · about 15 minutes</p>
   <h2>Lab: Forecasting Methods Lab</h2>
-  <div class="slide-body"><p>Open the Forecasting Methods Lab. Run the cold brew regression, change the trend strength and the number of months, and watch the slope, R², and forecast change. Then work through the method-selection scenarios.</p>
+  <div class="slide-body"><p>Business question: Cowford Coffee wants to set each day&#39;s cold brew batch from the weather forecast. How far should it trust the temperature line?</p>
+<p>Open the Forecasting Methods Lab. Run the cold brew regression, change the trend strength and the number of months, and watch the slope, R², and forecast change. Then work through the method-selection scenarios.</p>
 <p class="lab-link"><a class="btn-lab" href="../../../labs/w5-forecasting/">Open the Forecasting Methods Lab</a></p></div>
 </section>
-<section class="slide" id="s16" aria-label="Slide 16 of 17: Exit question">
+<section class="slide" id="s19" aria-label="Slide 19 of 20: Exit question">
   <p class="tag">Exit question · Cowford Fitness</p>
   <h2>Exit question</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q6">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q7">
   <p class="q-prompt">Cowford Fitness fits new members = 20 + 4.8 × ad spend (in $100s). How many new members does it forecast for $500 of advertising?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">24.8</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">44</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">2,420</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">2,400</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> $500 is 5 hundreds, so X = 5. 20 + 4.8 × 5 = 44. Using X = 500 instead of 5 gives 2,420, the classic units mistake.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s17" aria-label="Slide 17 of 17: Before you go">
+<section class="slide" id="s20" aria-label="Slide 20 of 20: Before you go">
   <p class="tag">This week</p>
   <h2>Before you go</h2>
   <div class="slide-body"><ul><li>Due Sun, Feb 7, 11:59 PM ET: <strong>W5.C Concept Check</strong> and <strong>W5.D Cowford Application</strong>. Canvas has the current due dates.</li><li><strong>Quiz 1 (Weeks 1 to 3)</strong> is open Mon, Feb 1 to Sun, Feb 7. Review with the Week 1, 2, and 3 Recaps.</li><li>Next week: aggregate planning and MRP.</li></ul></div>

@@ -25,12 +25,12 @@
   <a class="btn ghost" href="../../../clicker/">Test the presenter remote</a>
 </div>
 <main id="main" class="deck" tabindex="-1">
-<section class="slide title-slide" id="s1" aria-label="Slide 1 of 17: Lean systems and vendor relationships">
+<section class="slide title-slide" id="s1" aria-label="Slide 1 of 20: Lean systems and vendor relationships">
   <p class="tag">Week 10 · 75 minutes</p>
   <h2>Lean systems and vendor relationships</h2>
   <div class="slide-body"><ol><li>What lean is, and why inventory hides problems</li><li>The eight wastes</li><li>Pull, takt time, and leveling</li><li>Tools: 5S, poka-yoke, jidoka</li><li>Value stream mapping and process cycle efficiency</li><li>Kanban</li><li>Lean vendor relationships</li><li>Lab and exit question</li></ol></div>
 </section>
-<section class="slide" id="s2" aria-label="Slide 2 of 17: Warm-up debrief">
+<section class="slide" id="s2" aria-label="Slide 2 of 20: Warm-up debrief">
   <p class="tag">Before class · Cowford Coffee</p>
   <h2>Warm-up debrief</h2>
   <div class="slide-body"><div class="question poll" data-kind="poll" id="q1">
@@ -40,101 +40,123 @@
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s3" aria-label="Slide 3 of 17: What is a lean system?">
+<section class="slide" id="s3" aria-label="Slide 3 of 20: Real world: the Toyota Production System">
+  <p class="tag">Real-world case · Toyota</p>
+  <h2>Real world: the Toyota Production System</h2>
+  <div class="slide-body"><ul><li><strong>Just-in-time</strong>: make only what is needed, when it is needed, in the amount needed.</li><li><strong>Jidoka</strong>: when something goes wrong, the line stops. A worker pulls a cord, and the andon board lights up.</li><li>The next process takes parts from the one before, so nothing is made that is not wanted.</li></ul>
+<div class="question poll" data-kind="poll" id="q2">
+  <p class="q-prompt">A Toyota worker finds a part that does not fit and pulls the cord. What happens?</p>
+  <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Nothing; the part is fixed at the end of the line</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">The line stops so the problem is fixed where it started</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">The worker is written up</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
+  <p class="q-explain" hidden><strong>Why:</strong> Stopping the line feels costly, but it keeps a defect from being built into every car after it. Fixing problems at the source is the heart of lean.</p>
+  <p class="q-status visually-hidden" aria-live="polite"></p>
+</div></div>
+</section>
+<section class="slide" id="s4" aria-label="Slide 4 of 20: What is a lean system?">
   <p class="tag">Concept · Chapter 4</p>
   <h2>What is a lean system?</h2>
   <div class="slide-body"><ul><li>Maximize the value each activity adds by removing waste and delay. If it adds nothing the customer values, try to eliminate it, not just speed it up.</li><li>Roots in the Toyota Production System and <strong>just-in-time</strong>: make what is needed, when it is needed, in the amount needed.</li><li><strong>Inventory hides problems</strong>, like water over rocks in a river. Lower the water on purpose, find the rocks, remove them.</li><li>That cycle of exposing and fixing is <strong>kaizen</strong>: continuous improvement.</li></ul></div>
 </section>
-<section class="slide" id="s4" aria-label="Slide 4 of 17: The eight wastes: DOWNTIME">
+<section class="slide" id="s5" aria-label="Slide 5 of 20: The eight wastes: DOWNTIME">
   <p class="tag">Concept</p>
   <h2>The eight wastes: DOWNTIME</h2>
   <div class="slide-body"><ul><li><strong>D</strong>efects: rework and scrap</li><li><strong>O</strong>verproduction: making more than is needed now</li><li><strong>W</strong>aiting: idle product or people</li><li><strong>N</strong>on-utilized talent: ignoring what employees know</li><li><strong>T</strong>ransportation: moving materials for no reason</li><li><strong>I</strong>nventory: excess stock that hides problems</li><li><strong>M</strong>otion: needless walking, reaching, searching</li><li><strong>E</strong>xtra processing: more work than the customer wants</li></ul></div>
 </section>
-<section class="slide" id="s5" aria-label="Slide 5 of 17: Name the waste">
+<section class="slide" id="s6" aria-label="Slide 6 of 20: Name the waste">
   <p class="tag">Poll · Cowford Tech Services</p>
   <h2>Name the waste</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q2">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
   <p class="q-prompt">Cowford Tech Services technicians type every customer&#39;s details into the ticket system and then again into the billing system. Which waste is this?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Defects</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">B</span><span class="q-text">Motion</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">C</span><span class="q-text">Extra processing</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Overproduction</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> The second entry adds work the customer does not value. Integrating the two systems removes it.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s6" aria-label="Slide 6 of 17: Pull, takt time, and leveling">
+<section class="slide" id="s7" aria-label="Slide 7 of 20: Pull, takt time, and leveling">
   <p class="tag">Concept</p>
   <h2>Pull, takt time, and leveling</h2>
   <div class="slide-body"><ul><li><strong>Pull</strong>: nothing is made until the next step signals a need. Push makes to a schedule and builds inventory between steps.</li><li><strong>Takt time</strong> = available time ÷ customer demand. It is how much time you have per unit.</li><li>Any step slower than takt time cannot keep up. Week 2 called that step the bottleneck.</li><li><strong>Heijunka</strong> levels volume and mix across the day instead of making big batches of one item at a time. Small lots need quick changeovers.</li></ul></div>
 </section>
-<section class="slide" id="s7" aria-label="Slide 7 of 17: Worked example: takt time at the bar">
+<section class="slide" id="s8" aria-label="Slide 8 of 20: Worked example: takt time at the bar">
   <p class="tag">Worked problem · Cowford Coffee</p>
   <h2>Worked example: takt time at the bar</h2>
   <div class="slide-body"><p>The morning rush runs 120 minutes, and Cowford Coffee expects 300 drink orders.</p>
 <ol class="steps"><li class="step">Takt time = 120 minutes ÷ 300 drinks = <strong>0.4 minutes = 24 seconds per drink</strong></li><li class="step">The espresso station needs 30 seconds per drink: slower than takt, so the queue grows.</li><li class="step">Options: a second espresso machine, moving milk steaming to another person, or leveling orders so simple drinks do not wait behind complex ones.</li><li class="step">After the change, every station must finish within 24 seconds.</li></ol></div>
 </section>
-<section class="slide" id="s8" aria-label="Slide 8 of 17: Build quality into the process">
+<section class="slide" id="s9" aria-label="Slide 9 of 20: Build quality into the process">
   <p class="tag">Concept · tools</p>
   <h2>Build quality into the process</h2>
   <div class="slide-body"><ul><li><strong>5S</strong>: Sort, Set in order, Shine, Standardize, Sustain. Visual order makes problems visible.</li><li><strong>Poka-yoke</strong>: design so the mistake cannot happen, or is caught at once. A fuel nozzle that only fits one tank.</li><li><strong>Jidoka</strong>: give people and machines the authority to stop when something is wrong. An <strong>andon</strong> light signals the stop.</li><li><strong>Flexible workforce</strong>: cross-trained people move to where the work is.</li></ul></div>
 </section>
-<section class="slide" id="s9" aria-label="Slide 9 of 17: Mistake-proofing">
+<section class="slide" id="s10" aria-label="Slide 10 of 20: Mistake-proofing">
   <p class="tag">Poll · Cowford Fitness</p>
   <h2>Mistake-proofing</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
   <p class="q-prompt">Which change at Cowford Fitness is poka-yoke?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Posting a sign reminding staff to wipe down machines</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">A check-in system that will not book a class once it is full</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Retraining staff every quarter</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Adding a second front desk</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> The system makes overbooking impossible. A sign or training relies on people remembering.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s10" aria-label="Slide 10 of 17: Value stream mapping">
+<section class="slide" id="s11" aria-label="Slide 11 of 20: Value stream mapping">
   <p class="tag">Concept · seeing the whole flow</p>
   <h2>Value stream mapping</h2>
   <div class="slide-body"><ul><li>A value stream map follows one product or service from start to customer, with both material and information flows.</li><li>It shows two timelines: <strong>value-adding time</strong> and <strong>total lead time</strong>. The gap is waste.</li><li><strong>Process cycle efficiency (PCE)</strong> = value-adding time ÷ total lead time × 100%.</li><li>Service processes often start at 1% to 5%.</li><li>Watch the classification: counting a 20-hour steep as value-adding raises PCE without removing any waste.</li></ul></div>
 </section>
-<section class="slide" id="s11" aria-label="Slide 11 of 17: Worked example: a permit packet">
+<section class="slide" id="s12" aria-label="Slide 12 of 20: Worked example: a permit packet">
   <p class="tag">Worked problem · Cowford Green Build</p>
   <h2>Worked example: a permit packet</h2>
   <div class="slide-body"><p>A Cowford Green Build permit packet takes 60 hours from request to submission. Someone is actually working on it for 3 of those hours.</p>
 <ol class="steps"><li class="step">PCE = 3 ÷ 60 × 100% = <strong>5%</strong></li><li class="step">57 hours are waiting in inboxes, for signatures, or for the next scheduled review.</li><li class="step">Cutting the wait to 27 hours makes lead time 30 hours: PCE = 3 ÷ 30 = <strong>10%</strong>, with no change to the work itself.</li><li class="step">Lean attacks the waiting first.</li></ol></div>
 </section>
-<section class="slide" id="s12" aria-label="Slide 12 of 17: Kanban">
+<section class="slide" id="s13" aria-label="Slide 13 of 20: Kanban">
   <p class="tag">Worked problem · Chapter 4</p>
   <h2>Kanban</h2>
   <div class="slide-body"><p>Number of containers: k = d(v + r)(1 + a) ÷ c, rounded up. d = demand per day, v = waiting time, r = processing time, a = safety policy, c = units per container.</p>
 <ol class="steps"><li class="step">Demand 3,000 units a day, wait 0.8 day, processing 0.2 day, 270 per container, policy 10%</li><li class="step">k = 3,000 × (0.8 + 0.2) × 1.10 ÷ 270 = 3,300 ÷ 270 = 12.2, so <strong>13 containers</strong></li><li class="step">Drop the policy to 0: 3,000 ÷ 270 = 11.1, so <strong>12</strong></li><li class="step">Fewer containers means less inventory allowed in the system, which exposes the next problem.</li></ol></div>
 </section>
-<section class="slide" id="s13" aria-label="Slide 13 of 17: Lean vendor relationships">
+<section class="slide" id="s14" aria-label="Slide 14 of 20: Lean vendor relationships">
   <p class="tag">Concept</p>
   <h2>Lean vendor relationships</h2>
   <div class="slide-body"><ul><li>Low inventory only works if supply is reliable, so lean buyers use <strong>fewer suppliers</strong>, <strong>long-term partnerships</strong>, <strong>frequent small deliveries</strong>, and <strong>shared schedules</strong>.</li><li><strong>Vendor-managed inventory (VMI)</strong>: the supplier watches the buyer&#39;s stock through shared data and decides when to replenish.</li><li><strong>JIT II</strong>: the supplier&#39;s planner works inside the buyer&#39;s facility and places orders for it.</li><li>The risk moves: with less on the shelf, one missed delivery can stop the line.</li></ul></div>
 </section>
-<section class="slide" id="s14" aria-label="Slide 14 of 17: Which arrangement?">
+<section class="slide" id="s15" aria-label="Slide 15 of 20: Which arrangement?">
   <p class="tag">Poll · Cowford Brewery</p>
   <h2>Which arrangement?</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
   <p class="q-prompt">Cowford Brewery&#39;s hop supplier gets a live view of the Brewery&#39;s hop inventory and ships whenever stock drops to an agreed level. No one from the supplier works on site. What is this?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">JIT II</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Vendor-managed inventory</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Kanban</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Single-digit setup</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> The supplier decides replenishment from shared data. It would be JIT II if the supplier&#39;s planner were embedded at the Brewery.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s15" aria-label="Slide 15 of 17: Labs: lean in practice">
+<section class="slide" id="s16" aria-label="Slide 16 of 20: Real world vs. Cowford">
+  <p class="tag">Compare</p>
+  <h2>Real world vs. Cowford</h2>
+  <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Toyota</th><th scope="col">Cowford Coffee</th></tr></thead><tbody><tr><th scope="row">Pace</th><td>Make only what is needed, when needed</td><td>Takt time: 24 seconds per drink</td></tr><tr><th scope="row">Stop and fix</th><td>The andon cord stops the line</td><td>Espresso at 30 seconds is slower than takt: fix that station</td></tr><tr><th scope="row">Pull</th><td>The next process takes from the one before</td><td>Drinks are made to the order queue</td></tr></tbody></table></div></div>
+</section>
+<section class="slide" id="s17" aria-label="Slide 17 of 20: Season thread: Cowford Bakery">
+  <p class="tag">Follows Cowford Bakery all semester</p>
+  <h2>Season thread: Cowford Bakery</h2>
+  <div class="slide-body"><ul><li>Week 9 set a reorder point for butter that spoils.</li><li>Pastries have the same problem: the bakery bakes one big morning batch and throws out what does not sell.</li><li>A pull signal would bake to what the case is selling. Week 11 asks whether every loaf hits its weight.</li></ul></div>
+</section>
+<section class="slide" id="s18" aria-label="Slide 18 of 20: Labs: lean in practice">
   <p class="tag">Lab · about 15 minutes</p>
   <h2>Labs: lean in practice</h2>
-  <div class="slide-body"><p>Open the Lean Lab for Cowford Coffee. Classify the morning sample, calculate PCE, and plan one countermeasure without moving the queue somewhere else. The Lean Explorer is a self-paced Brewery walk-through for after class.</p>
+  <div class="slide-body"><p>Business question: Cowford Coffee&#39;s morning line keeps growing. Which waste should it remove first, without just moving the queue somewhere else?</p>
+<p>Open the Lean Lab for Cowford Coffee. Classify the morning sample, calculate PCE, and plan one countermeasure without moving the queue somewhere else. The Lean Explorer is a self-paced Brewery walk-through for after class.</p>
 <p class="lab-link"><a class="btn-lab" href="../../../labs/w10-lean/">Open the Lean Lab</a></p></div>
 </section>
-<section class="slide" id="s16" aria-label="Slide 16 of 17: Exit question">
+<section class="slide" id="s19" aria-label="Slide 19 of 20: Exit question">
   <p class="tag">Exit question · Cowford Logistics</p>
   <h2>Exit question</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q6">
   <p class="q-prompt">Cowford Logistics&#39; dock has 480 minutes a shift and must load 96 trucks. The slowest step takes 6 minutes per truck. What follows?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Takt is 6 minutes, so the dock keeps pace</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Takt is 5 minutes, so the 6-minute step falls behind</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Takt is 0.2 minutes</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Takt time does not apply to services</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> 480 ÷ 96 = 5 minutes per truck. A 6-minute step cannot keep up, so trucks queue.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s17" aria-label="Slide 17 of 17: Before you go">
+<section class="slide" id="s20" aria-label="Slide 20 of 20: Before you go">
   <p class="tag">This week</p>
   <h2>Before you go</h2>
   <div class="slide-body"><ul><li>Due Sun, Mar 14, 11:59 PM ET: <strong>W10.C Concept Check</strong>, <strong>W10.D Cowford Application</strong>, and <strong>Video Discussion 3</strong> (centered on Weeks 8 and 9). Canvas has the current due dates.</li><li>Spring Break is Mar 15 to 20. Nothing is due.</li><li>After the break: quality, and <strong>Quiz 2 (Weeks 8 to 10)</strong> opens Mon, Mar 22.</li></ul></div>

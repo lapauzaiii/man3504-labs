@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../styles/lab.css">
   <script src="model.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="../../js/labframe.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lab</a>
@@ -21,9 +22,26 @@
 <main id="main" class="hub lab">
   <noscript><p class="panel">This lab needs JavaScript. The Week 3 Recap has the same formulas.</p></noscript>
 
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Should Cowford Logistics buy a second sorter, or can it reach 1,200 parcels a day with the one it has?</p>
+    <p>Real world first: Chick-fil-A found that one speaker box and one window held its drive-thru line back, so it added tablet order-takers, lanes, and outside delivery right at that step. Your job is the same move at Cowford: find the step that holds everything back, try the cheap fix, then decide whether to spend money.</p>
+    <p class="fine">About 15 minutes. Works on a phone. At the end you write a one-sentence recommendation.</p>
+  </section>
+
   <section class="panel" aria-labelledby="p1">
     <h2 id="p1">1. Find the bottleneck</h2>
-    <p>Pick a scenario, then change any capacity or the demand. Use <strong>+10%</strong> on a step to see whether output moves, and where the bottleneck goes next.</p>
+    <div class="predict" role="group" aria-labelledby="predictQ">
+      <p id="predictQ"><strong>Predict first.</strong> Receiving unloads 1,400 parcels a day, sorting handles 1,050, and loading handles 1,300. Which step sets the pace?</p>
+      <div class="choices">
+        <button type="button" class="btn ghost" data-feedback="Receiving is the fastest step, not the slowest. Parcels arrive faster than sorting can handle them, so they pile up in front of sorting.">Receiving</button>
+        <button type="button" class="btn ghost" data-correct data-feedback="Sorting is the slowest step at 1,050 a day, so the whole center can ship no more than 1,050 a day, even though demand is 1,200.">Sorting</button>
+        <button type="button" class="btn ghost" data-feedback="Loading is closest to the customer, but closeness does not matter. Loading can handle 1,300 a day, more than sorting sends it, so it waits on sorting.">Loading</button>
+        <button type="button" class="btn ghost" data-feedback="Averaging the steps gives about 1,250, but a process never runs at its average. It runs at the speed of its slowest step.">The average of the three</button>
+      </div>
+      <p class="predict-feedback" hidden aria-live="polite"></p>
+    </div>
+    <p>Now check it. Pick a scenario, then change any capacity or the demand. Use <strong>+10%</strong> on a step to see whether output moves, and where the bottleneck goes next.</p>
     <div class="scenario-pick" role="group" aria-label="Scenario">
       <button type="button" class="btn ghost" data-scenario="logistics">Cowford Logistics sort center</button>
       <button type="button" class="btn ghost" data-scenario="coffee">Cowford Coffee morning rush</button>
@@ -37,7 +55,8 @@
     </div>
     <div class="result" id="processResult" aria-live="polite"></div>
     <details class="log-wrap"><summary>What you changed</summary><ol id="log" class="log"></ol></details>
-    <p class="actions"><button type="button" class="btn ghost" id="resetProcess">Reset this scenario</button></p>
+    <p class="actions"><button type="button" class="btn ghost" id="showExample">Show me an example</button> <button type="button" class="btn ghost" id="resetProcess">Reset this scenario</button></p>
+    <div id="exampleOut" class="result" hidden aria-live="polite"></div>
   </section>
 
   <section class="panel" aria-labelledby="p2">
@@ -62,6 +81,12 @@
     </div>
     <div class="result" id="evResult" aria-live="polite"></div>
     <p class="fine">Expected value is a long-run average. Ask what happens to the company in the worst row before you trust it.</p>
+  </section>
+
+  <section class="panel recommend discuss" aria-labelledby="p4">
+    <h2 id="p4">Be ready to answer in class</h2>
+    <p>Bring your answer to the business question, with the number that supports it. Nothing to type or submit here: you will be asked to defend it out loud in class.</p>
+    <p class="fine starter">Sentence starter: "Sorting is the bottleneck at ___ a day. Before buying a second sorter, Cowford Logistics should ___, because ___."</p>
   </section>
 
   <p class="actions"><a class="btn ghost" href="../../weeks/w03/">Back to Week 3</a> <a class="btn ghost" href="../../weeks/w03/recap/">Week 3 Recap</a></p>

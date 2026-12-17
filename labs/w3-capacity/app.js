@@ -106,6 +106,26 @@
     logEl.append(li);
   }
 
+  // "Show me an example": a scripted walk through the Logistics scenario
+  // that shows why only a change at the bottleneck moves output.
+  $('#showExample').addEventListener('click', () => {
+    load('logistics');
+    const out = $('#exampleOut');
+    const base = M.analyzeProcess(steps, 1200).output;
+    const recv = M.analyzeProcess(steps.map(s => s.name === 'Receiving' ? { ...s, capacity: s.capacity * 1.1 } : s), 1200).output;
+    const sortUp = steps.map(s => s.name === 'Sorting' ? { ...s, capacity: s.capacity * 1.1 } : s);
+    const sort = M.analyzeProcess(sortUp, 1200);
+    out.hidden = false;
+    out.innerHTML = `<p><strong>Worked example: Cowford Logistics</strong></p>
+      <ol class="example-steps">
+        <li>Start: output is <strong>${fmt(base)}</strong> parcels a day, set by sorting. Demand is 1,200.</li>
+        <li>Raise receiving by 10%: output is still <strong>${fmt(recv)}</strong>. Receiving was never the problem.</li>
+        <li>Raise sorting by 10% instead: output rises to <strong>${fmt(sort.output, 2)}</strong>. Only the bottleneck moves output.</li>
+        <li>Sorting is still the bottleneck and still short of 1,200, so keep going: try the +10% buttons yourself until output reaches 1,200, and watch which step takes over.</li>
+      </ol>`;
+    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
   demandEl.addEventListener('input', update);
   document.querySelectorAll('[data-scenario]').forEach(b => b.addEventListener('click', () => load(b.dataset.scenario)));
   $('#resetProcess').addEventListener('click', () => load(scenarioKey));

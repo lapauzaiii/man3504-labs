@@ -163,9 +163,8 @@ tr.flag td { background: rgba(180, 35, 24, .10); }
 @media (prefers-color-scheme: dark) { .fit-pill { color: #111; } }
 
 /* Ticket */
-.ticket { display: grid; gap: 12px; }
-.ticket label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-.ticket textarea { font: inherit; padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--ink); resize: vertical; }
+.ticket { display: grid; gap: 10px; padding-left: 1.4em; }
+.ticket li { font-weight: 600; font-size: 1.05em; }
 
 .ss-foot { max-width: 1040px; margin: 0 auto; padding: 16px 24px 40px; font-size: 12px; color: var(--text-secondary); }
 
