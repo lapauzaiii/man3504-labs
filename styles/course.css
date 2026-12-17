@@ -200,3 +200,10 @@ body.presenting .lola-note { display: none; }
 /* ---------- graded work ---------- */
 .panel.graded { border-left: 5px solid var(--orange); margin-top: 16px; }
 .panel.graded ul { margin: 0; padding-left: 1.2em; }
+
+/* Same six-step path on every week hub */
+.week-path ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; counter-reset: path; }
+.week-path li { counter-increment: path; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: .92rem; }
+.week-path .path-k { display: block; font-weight: 700; color: var(--navy-2); }
+.week-path .path-k::before { content: counter(path) ". "; color: var(--orange); }
+.panel.real-case { border-left: 5px solid var(--navy-2); }

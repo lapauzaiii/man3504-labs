@@ -13,16 +13,31 @@ const w03 = readFileSync(join(ROOT, 'content/w03.md'), 'utf8');
 test('Week 3 parses into a complete week', () => {
   const w = parseWeek(w03, 'w03.md');
   assert.equal(w.number, 3);
-  assert.equal(w.slides.length, 22);
+  assert.equal(w.slides.length, 25);
   assert.equal(w.after.practice.length, 10);
   assert.ok(w.before.warmup, 'warm-up question');
   assert.equal(w.before['things to think about'][0].items.length, 4);
-  assert.deepEqual(w.after.recap.map(r => r.title), ['Big ideas', 'Key terms', 'Formulas', 'Common mistakes', 'You should be able to']);
+  assert.deepEqual(w.after.recap.map(r => r.title), ['Big ideas', 'Real world vs. Cowford', 'Key terms', 'Formulas', 'Common mistakes', 'You should be able to']);
   const polls = w.slides.flatMap(s => s.body.filter(b => b.type === 'poll'));
-  assert.equal(polls.length, 8);
+  assert.equal(polls.length, 9);
   polls.forEach(p => assert.equal(p.options.filter(o => o.correct).length, 1));
   const steps = w.slides.flatMap(s => s.body.filter(b => b.type === 'steps'));
   assert.equal(steps.length, 6);
+});
+
+test('Week 3 pairs a real-world case with Cowford and shows the weekly path', () => {
+  const w = parseWeek(w03, 'w03.md');
+  assert.ok(w.before['real-world case'], 'Before has a real-world case');
+  assert.ok(w.slides.some(s => /^Real world:/.test(s.title)), 'deck has a real-world case slide');
+  assert.ok(w.slides.some(s => s.title === 'Real world vs. Cowford'), 'deck has a comparison slide');
+  const out = mkdtempSync(join(tmpdir(), 'weeks-'));
+  buildAll(join(ROOT, 'content'), out);
+  const hub = readFileSync(join(out, 'weeks/w03/index.html'), 'utf8');
+  assert.match(hub, /class="panel week-path"/);
+  assert.match(hub, /class="panel real-case"/);
+  assert.ok(hub.indexOf('real-case') < hub.indexOf('Things to think about'), 'real-world case comes first in Before');
+  const w00 = readFileSync(join(out, 'weeks/w00/index.html'), 'utf8');
+  assert.doesNotMatch(w00, /week-path/, 'no path on weeks without a class deck');
 });
 
 test('Notion escapes and tags are undone', () => {
@@ -55,7 +70,7 @@ test('built pages carry no instructor material and link only to real files', () 
   const written = buildAll(join(ROOT, 'content'), out);
   assert.ok(written.includes('weeks/w03/present/index.html'));
   const deck = readFileSync(join(out, 'weeks/w03/present/index.html'), 'utf8');
-  assert.equal((deck.match(/<section class="slide/g) || []).length, 22);
+  assert.equal((deck.match(/<section class="slide/g) || []).length, 25);
   assert.match(deck, /id="s20"/);
   for (const f of written) {
     const html = readFileSync(join(out, f), 'utf8');

@@ -286,7 +286,25 @@ function weekHeader(w, depth, here) {
 </header>`;
 }
 
-const KNOWN_BEFORE = new Set(['reading', 'things to think about', 'warmup']);
+const KNOWN_BEFORE = new Set(['reading', 'things to think about', 'warmup', 'real-world case']);
+
+// The same six-step path on every teaching week, so students always know
+// what comes next: Canvas reading, Before, class, lab, After, graded work.
+// Weeks without a class deck or a reading (Week 0, review weeks, Finals) skip it.
+export function weekPath(w) {
+  if (!w.slides.length || !w.before.reading) return '';
+  const n = w.number;
+  const labLink = w.meta.lab ? inline(w.meta.lab) : '';
+  const items = [
+    ['Read', `W${n}.A Reading in Canvas`],
+    ['Prepare', `<a href="#before">Before class</a>: ${w.before['real-world case'] ? 'the real-world case, ' : ''}things to think about, and the warm-up`],
+    ['Class', `<a href="present/">Class deck</a>, in the room or on your own`],
+    labLink ? ['Lab', labLink] : null,
+    ['Review', `<a href="#after">After class</a>: the Weekly Recap and practice questions`],
+    ['Submit', 'Graded work in Canvas, listed below'],
+  ].filter(Boolean);
+  return `<nav class="panel week-path" aria-label="Your path this week"><h3>Your path this week</h3><ol>${items.map(([k, v]) => `<li><span class="path-k">${k}</span> <span class="path-v">${v}</span></li>`).join('')}</ol></nav>`;
+}
 
 export function renderHub(w) {
   qid = 0;
@@ -314,13 +332,16 @@ export function renderHub(w) {
   if (w.after.recap.length) afterParts.push(panel(`Weekly Recap`, `<p>One page with the big ideas, key terms, formulas, common mistakes, and what you should be able to do. Print it or keep it open while you study.</p><p class="actions"><a class="btn" href="recap/">Open the ${esc(w.label)} Recap</a></p>`));
   for (const x of w.after.extra) afterParts.push(panel(x.title, x.blocks.map(renderBlock).join('')));
   if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Nothing is saved or submitted.</p>`));
+  const path = weekPath(w);
   const body = `${weekHeader(w, 2, 'Week hub')}
 <nav class="phase-tabs" aria-label="Phases"><a href="#before">Before class</a><a href="#during">During class</a><a href="#after">After class</a></nav>
 <main id="main" class="hub">
   ${w.meta.guide ? lola(w.meta.guide, 'lola-hub') : ''}
+  ${path}
   ${graded}
   <section id="before" class="phase" aria-labelledby="before-h">
     <h2 id="before-h"><span class="phase-num">1</span> Before class</h2>
+    ${b['real-world case'] ? `<div class="panel real-case"><h3>Real-world case</h3>${b['real-world case'].map(renderBlock).join('')}</div>` : ''}
     ${beforeParts.length ? `<div class="grid-2">${beforeParts.join('')}</div>` : ''}
     ${extraBefore.join('')}
     ${b.warmup ? `<div class="panel"><h3>Warm-up</h3><p class="fine">Self-check. Ungraded, and nothing is saved or submitted.</p>${renderQuestion(b.warmup, 'selfcheck')}</div>` : ''}
