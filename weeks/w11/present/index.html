@@ -25,12 +25,12 @@
   <a class="btn ghost" href="../../../clicker/">Test the presenter remote</a>
 </div>
 <main id="main" class="deck" tabindex="-1">
-<section class="slide title-slide" id="s1" aria-label="Slide 1 of 16: Quality and performance management">
+<section class="slide title-slide" id="s1" aria-label="Slide 1 of 19: Quality and performance management">
   <p class="tag">Week 11 · 75 minutes</p>
   <h2>Quality and performance management</h2>
   <div class="slide-body"><ol><li>What quality means</li><li>The cost of quality</li><li>Total quality management and its tools</li><li>Six Sigma: DPMO and DMAIC</li><li>Service quality: SERVQUAL</li><li>Process capability: Cp and Cpk</li><li>Lab and exit question</li></ol></div>
 </section>
-<section class="slide" id="s2" aria-label="Slide 2 of 16: Warm-up debrief">
+<section class="slide" id="s2" aria-label="Slide 2 of 19: Warm-up debrief">
   <p class="tag">Before class · Cowford Medical Supply</p>
   <h2>Warm-up debrief</h2>
   <div class="slide-body"><div class="question poll" data-kind="poll" id="q1">
@@ -40,90 +40,112 @@
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s3" aria-label="Slide 3 of 16: What is quality?">
+<section class="slide" id="s3" aria-label="Slide 3 of 19: Real world: Boeing&#39;s door plug">
+  <p class="tag">Real-world case · Boeing</p>
+  <h2>Real world: Boeing&#39;s door plug</h2>
+  <div class="slide-body"><ul><li>January 2024: a door plug blew off an Alaska Airlines 737 MAX 9 in flight. Bolts were likely missing.</li><li>An FAA audit then failed Boeing on 33 of 89 product audits, citing process control, parts handling, and product control.</li><li>One missed step in the factory became a failure in the air.</li></ul>
+<div class="question poll" data-kind="poll" id="q2">
+  <p class="q-prompt">In cost-of-quality terms, what is a defect the customer finds?</p>
+  <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Prevention</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">B</span><span class="q-text">Appraisal</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Internal failure</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">D</span><span class="q-text">External failure</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
+  <p class="q-explain" hidden><strong>Why:</strong> A defect found after delivery is an external failure, the most expensive category: recalls, groundings, and lost trust.</p>
+  <p class="q-status visually-hidden" aria-live="polite"></p>
+</div></div>
+</section>
+<section class="slide" id="s4" aria-label="Slide 4 of 19: What is quality?">
   <p class="tag">Concept · three dimensions</p>
   <h2>What is quality?</h2>
   <div class="slide-body"><ul><li><strong>Conformance quality</strong>: does it meet its specification? This is operations&#39; main job.</li><li><strong>Performance quality</strong>: how well does it do what it is for?</li><li><strong>Perceived quality</strong>: what does the customer believe about it?</li><li>Deming: about <strong>85% of quality problems are management problems</strong>. People work inside systems that management designs, so fix the system, not the person.</li></ul></div>
 </section>
-<section class="slide" id="s4" aria-label="Slide 4 of 16: The cost of quality">
+<section class="slide" id="s5" aria-label="Slide 5 of 19: The cost of quality">
   <p class="tag">Concept · four categories</p>
   <h2>The cost of quality</h2>
   <div class="slide-body"><ul><li><strong>Prevention</strong>: stop defects from happening. Training, process design, supplier quality development.</li><li><strong>Appraisal</strong>: find defects before the customer does. Inspection, testing, audits.</li><li><strong>Internal failure</strong>: defects found before delivery. Scrap, rework, downtime.</li><li><strong>External failure</strong>: defects the customer finds. Returns, warranty claims, recalls, lost customers.</li><li>Spending on prevention should drive failure costs down. The 13th edition also names <strong>ethical failure costs</strong>: knowingly passing along a defect.</li></ul></div>
 </section>
-<section class="slide" id="s5" aria-label="Slide 5 of 16: Worked example: an allergen recall">
+<section class="slide" id="s6" aria-label="Slide 6 of 19: Worked example: an allergen recall">
   <p class="tag">Worked problem · Cowford Bakery (illustrative)</p>
   <h2>Worked example: an allergen recall</h2>
   <div class="slide-body"><p>Sesame cross-contacts a batch of plain rolls that ships to grocery partners. A documented changeover checklist with line-clearance sign-off would cost about $12,000 a year.</p>
 <ol class="steps"><li class="step">Recall cost: about <strong>$46,000</strong> (external failure)</li><li class="step">Lost grocery orders during corrective action: about <strong>$71,000</strong> (external failure)</li><li class="step">One event: about <strong>$117,000</strong></li><li class="step">The $12,000 checklist is <strong>prevention</strong>: a certain cost that is small next to a probable, much larger failure.</li></ol></div>
 </section>
-<section class="slide" id="s6" aria-label="Slide 6 of 16: Classify the cost">
+<section class="slide" id="s7" aria-label="Slide 7 of 19: Classify the cost">
   <p class="tag">Poll · Cowford Coffee</p>
   <h2>Classify the cost</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q2">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
   <p class="q-prompt">Cowford Coffee pays a mystery-shopper service to visit each café monthly and score drink accuracy. Which category is this?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Prevention</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Appraisal</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Internal failure</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">External failure</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> The visits measure and find problems; they do not prevent them on their own. Training baristas on the recipes would be prevention.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s7" aria-label="Slide 7 of 16: Total quality management">
+<section class="slide" id="s8" aria-label="Slide 8 of 19: Total quality management">
   <p class="tag">Concept · philosophy and tools</p>
   <h2>Total quality management</h2>
   <div class="slide-body"><ul><li>TQM is a philosophy: quality is everyone&#39;s job, and improvement never stops.</li><li>Principles: customer focus, continuous improvement, employee involvement, fact-based decisions, process thinking.</li><li>Tools: <strong>fishbone</strong> (cause-and-effect) diagram, <strong>Pareto chart</strong> (the few causes behind most defects), check sheets, histograms, scatter diagrams, flowcharts, and control charts (Week 12).</li><li><strong>ISO 9001</strong> certifies that your quality management process is documented and audited, not that your products are good.</li></ul></div>
 </section>
-<section class="slide" id="s8" aria-label="Slide 8 of 16: Six Sigma and DPMO">
+<section class="slide" id="s9" aria-label="Slide 9 of 19: Six Sigma and DPMO">
   <p class="tag">Concept · Six Sigma</p>
   <h2>Six Sigma and DPMO</h2>
   <div class="slide-body"><ul><li>Six Sigma quality means no more than <strong>3.4 defects per million opportunities</strong>.</li><li>DPMO = defects ÷ (units × opportunities per unit) × 1,000,000.</li><li>Rough scale: 3σ ≈ 66,807 DPMO; 4σ ≈ 6,210; 5σ ≈ 233; 6σ ≈ 3.4.</li><li>Cowford Logistics ships 2,000 orders with 5 chances each to go wrong (address, item, quantity, timing, damage) and records 30 defects: 30 ÷ 10,000 × 1,000,000 = <strong>3,000 DPMO</strong>, better than 4σ but short of 5σ.</li></ul></div>
 </section>
-<section class="slide" id="s9" aria-label="Slide 9 of 16: DMAIC">
+<section class="slide" id="s10" aria-label="Slide 10 of 19: DMAIC">
   <p class="tag">Concept · the Six Sigma project</p>
   <h2>DMAIC</h2>
   <div class="slide-body"><ul><li><strong>Define</strong>: the problem, the customer, and the scope.</li><li><strong>Measure</strong>: baseline data on current performance.</li><li><strong>Analyze</strong>: confirm the root cause with data; do not assume it.</li><li><strong>Improve</strong>: design and pilot the fix.</li><li><strong>Control</strong>: monitor so the process does not slide back, often with control charts.</li><li>TQM is the culture; a DMAIC project is how that culture delivers a measurable result.</li></ul></div>
 </section>
-<section class="slide" id="s10" aria-label="Slide 10 of 16: Which phase?">
+<section class="slide" id="s11" aria-label="Slide 11 of 19: Which phase?">
   <p class="tag">Poll · Cowford Fitness</p>
   <h2>Which phase?</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
   <p class="q-prompt">A Cowford Fitness team has survey data showing class cancellations drive complaints. It now compares cancellation logs with instructor schedules to test whether last-minute sick calls are the real cause. Which DMAIC phase is this?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Define</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">B</span><span class="q-text">Measure</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">C</span><span class="q-text">Analyze</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Control</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> Testing a suspected cause against data is Analyze. Measure collected the baseline; Improve comes after the cause is confirmed.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s11" aria-label="Slide 11 of 16: Service quality: SERVQUAL">
+<section class="slide" id="s12" aria-label="Slide 12 of 19: Service quality: SERVQUAL">
   <p class="tag">Concept · five dimensions</p>
   <h2>Service quality: SERVQUAL</h2>
   <div class="slide-body"><ul><li><strong>Reliability</strong>: doing what was promised, dependably.</li><li><strong>Responsiveness</strong>: willing and quick to help.</li><li><strong>Assurance</strong>: knowledge and courtesy that build trust.</li><li><strong>Empathy</strong>: individual attention.</li><li><strong>Tangibles</strong>: facilities, equipment, appearance.</li><li>Measured as the <strong>gap</strong> between what customers expect and what they perceive. The biggest negative gap is the first target.</li></ul></div>
 </section>
-<section class="slide" id="s12" aria-label="Slide 12 of 16: Process capability: Cp and Cpk">
+<section class="slide" id="s13" aria-label="Slide 13 of 19: Process capability: Cp and Cpk">
   <p class="tag">Concept · capability</p>
   <h2>Process capability: Cp and Cpk</h2>
   <div class="slide-body"><ul><li>A process can be stable and still make defects if its spread is too wide for the specification.</li><li><strong>Cp</strong> = (USL − LSL) ÷ 6σ: does the spread fit? Width only.</li><li><strong>Cpk</strong> = the smaller of (USL − mean) ÷ 3σ and (mean − LSL) ÷ 3σ: does it fit where it is actually centered?</li><li>Cpk ≤ Cp always. They are equal only when the process is centered.</li><li>Test: compare Cpk to the target (1.00 for 3σ, 1.33 for 4σ). If Cpk fails but Cp passes, recenter. If both fail, reduce variation.</li></ul></div>
 </section>
-<section class="slide" id="s13" aria-label="Slide 13 of 16: Worked example: espresso shots">
+<section class="slide" id="s14" aria-label="Slide 14 of 19: Worked example: espresso shots">
   <p class="tag">Worked problem · Cowford Coffee</p>
   <h2>Worked example: espresso shots</h2>
   <div class="slide-body"><p>Specification: 1.95 to 2.10 oz. Process mean 2.012 oz, σ = 0.028 oz.</p>
 <ol class="steps"><li class="step">Cp = (2.10 − 1.95) ÷ (6 × 0.028) = 0.15 ÷ 0.168 = <strong>0.893</strong></li><li class="step">Upper side: (2.10 − 2.012) ÷ 0.084 = 1.048. Lower side: (2.012 − 1.95) ÷ 0.084 = 0.738</li><li class="step">Cpk = the smaller = <strong>0.738</strong></li><li class="step">Both are below 1.00. Cp fails too, so recentering alone will not fix it; the variation itself must shrink.</li></ol></div>
 </section>
-<section class="slide" id="s14" aria-label="Slide 14 of 16: Labs: quality in practice">
+<section class="slide" id="s15" aria-label="Slide 15 of 19: Real world vs. Cowford">
+  <p class="tag">Compare</p>
+  <h2>Real world vs. Cowford</h2>
+  <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Boeing</th><th scope="col">Cowford Bakery</th></tr></thead><tbody><tr><th scope="row">Failure</th><td>Door plug blowout in flight</td><td>Sesame in plain rolls sent to grocers</td></tr><tr><th scope="row">Category</th><td>External failure</td><td>External failure: about $117,000</td></tr><tr><th scope="row">Prevention</th><td>Control of the process on the line</td><td>A $12,000 changeover checklist</td></tr></tbody></table></div></div>
+</section>
+<section class="slide" id="s16" aria-label="Slide 16 of 19: Season thread: Cowford Bakery">
+  <p class="tag">Follows Cowford Bakery all semester</p>
+  <h2>Season thread: Cowford Bakery</h2>
+  <div class="slide-body"><ul><li>Week 10 baked pastries to a pull signal.</li><li>Now quality: loaves must weigh 790 to 810 grams. Practice questions 4 and 5 ask whether the process can hold that, using Cp and Cpk.</li><li>Week 12 question: is the process staying in control hour by hour?</li></ul></div>
+</section>
+<section class="slide" id="s17" aria-label="Slide 17 of 19: Labs: quality in practice">
   <p class="tag">Lab · about 20 minutes</p>
   <h2>Labs: quality in practice</h2>
-  <div class="slide-body"><p>Open the Quality Lab for Cowford Medical Supply. Classify a quarter of quality spending, find the failure share, and choose an intervention you can defend on cost and patient safety. The Quality Explorer walks through the same ideas at Cowford Logistics, at your own pace.</p>
+  <div class="slide-body"><p>Business question: Cowford Medical Supply has one quality budget. Should it spend on prevention or on more inspection?</p>
+<p>Open the Quality Lab for Cowford Medical Supply. Classify a quarter of quality spending, find the failure share, and choose an intervention you can defend on cost and patient safety. The Quality Explorer walks through the same ideas at Cowford Logistics, at your own pace.</p>
 <p class="lab-link"><a class="btn-lab" href="../../../labs/w11-quality/">Open the Quality Lab</a></p></div>
 </section>
-<section class="slide" id="s15" aria-label="Slide 15 of 16: Exit question">
+<section class="slide" id="s18" aria-label="Slide 18 of 19: Exit question">
   <p class="tag">Exit question · Cowford Logistics</p>
   <h2>Exit question</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
   <p class="q-prompt">A cold-chain process has Cp = 1.50 and Cpk = 0.90. The target is 1.33. What should Cowford Logistics do first?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Nothing; Cp passes</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Recenter the process; its spread fits, but it is running too close to one limit</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Reduce variation; the spread is too wide</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Widen the specification</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> Cp passes, so the width is fine. Cpk fails, so the problem is centering.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s16" aria-label="Slide 16 of 16: Before you go">
+<section class="slide" id="s19" aria-label="Slide 19 of 19: Before you go">
   <p class="tag">This week</p>
   <h2>Before you go</h2>
   <div class="slide-body"><ul><li>Due <strong>Mon, Mar 29</strong>, 11:59 PM ET (moved for Easter): <strong>W11.C Concept Check</strong>, <strong>W11.D Cowford Application</strong>, and <strong>Quiz 2 (Weeks 8 to 10)</strong>. Canvas has the current due dates.</li><li>Next week: statistical process control, where control charts tell you when a process has changed.</li></ul></div>

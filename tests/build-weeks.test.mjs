@@ -102,3 +102,38 @@ test('Notion-absolutized site links come back as site links; real Notion links s
   const leak = normalize('[Key](https://app.notion.com/p/437cdc74d4ec8151897eedab11923b8d)');
   assert.throws(() => publishCheck(leak, 'leak'));
 });
+
+test('every teaching week pairs a real-world case with Cowford, and every lab opens with a business question', () => {
+  const teaching = ['01', '02', '03', '04', '05', '06', '08', '09', '10', '11', '12', '13', '14'];
+  for (const n of teaching) {
+    const w = parseWeek(readFileSync(join(ROOT, `content/w${n}.md`), 'utf8'), `w${n}.md`);
+    assert.ok(w.before['real-world case'], `w${n}: Before needs a real-world case`);
+    assert.ok(w.slides.some(s => /^Real world: /.test(s.title)), `w${n}: deck needs a real-world slide`);
+    const cmp = w.slides.find(s => s.title === 'Real world vs. Cowford');
+    assert.ok(cmp && cmp.body.some(b => b.type === 'table'), `w${n}: deck needs a comparison table`);
+    assert.ok(w.after.recap.some(r => r.title === 'Real world vs. Cowford'), `w${n}: recap needs a Real world vs. Cowford section`);
+    const lab = w.slides.find(s => /^Labs?\b/.test(s.title));
+    assert.ok(lab.body.some(b => b.type === 'p' && /^Business question:/.test(b.text)), `w${n}: lab slide needs a business question`);
+  }
+  for (const n of ['07', '15']) {
+    const w = parseWeek(readFileSync(join(ROOT, `content/w${n}.md`), 'utf8'), `w${n}.md`);
+    assert.ok(w.slides.some(s => s.title.startsWith('Real world vs. Cowford:')), `w${n}: review deck needs the grid`);
+  }
+  const labs = ['w1-breakeven', 'w2-process', 'w3-capacity', 'w4-forecasting', 'w5-forecasting', 'w6-mrp', 'w8-sourcing', 'w9-inventory', 'w10-lean', 'w11-quality', 'w12-spc', 'w13-sourcing', 'w14-projects', 'w14-performance'];
+  globalThis.window = {};
+  const frames = (await_ => { const src = readFileSync(join(ROOT, 'js/classroom-frames.js'), 'utf8'); new Function('window', src)(globalThis.window); return globalThis.window.CLASSROOM_FRAMES; })();
+  for (const l of labs) {
+    const html = readFileSync(join(ROOT, `labs/${l}/index.html`), 'utf8');
+    const slug = (html.match(/data-case="([^"]+)"/) || [])[1];
+    if (slug) {
+      const f = frames[slug];
+      assert.ok(f && f.question && f.real && f.example.length, `${l}: classroom frame missing`);
+      assert.equal(f.predict.options.filter(o => o[2]).length, 1, `${l}: predict needs exactly one right answer`);
+      assert.match(html, /classroom-frames\.js[\s\S]*classroom\.js[\s\S]*labframe\.js/, `${l}: script order`);
+    } else {
+      assert.match(html, /class="[^"]*business-q/, `${l}: business question panel`);
+      assert.match(html, /class="[^"]*recommend/, `${l}: recommendation box`);
+      assert.match(html, /labframe\.js/, `${l}: labframe script`);
+    }
+  }
+});

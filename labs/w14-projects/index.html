@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../styles/lab.css">
   <script src="model.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="../../js/labframe.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lab</a>
@@ -20,6 +21,13 @@
 </header>
 <main id="main" class="hub lab">
   <noscript><p class="panel">This lab needs JavaScript. The Week 14 Recap has the same formulas.</p></noscript>
+
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Cowford Green Build pays $1,600 a day in overhead. How many days should it buy back by crashing the retrofit?</p>
+    <p>Real world first: Berlin&#x27;s new airport was due in 2011 and opened in 2020 at about three times its planned cost. Knowing which activities set the finish date is the first defense. Your job is to find them for the Green Build retrofit.</p>
+    <details class="example"><summary>Show me an example</summary><ol class="example-steps"><li>Class example, the Green Build retrofit: critical path A → B → D → E → G → H, 32 days.</li><li>Cut G twice at $900 a day: 32 → 30. The path through F now ties at 30.</li><li>Cut E twice at $1,200 (it sits on both critical paths): 30 → 28. Cut B once at $1,500: 28 → 27.</li><li>D costs $2,000, more than the $1,600 overhead, so stop. Spend $5,700 to save $8,000: a net $2,300 at 27 days.</li></ol><p class="fine">These are the class deck's numbers. Work the lab's own numbers yourself.</p></details>
+  </section>
   <section class="panel" aria-labelledby="p1">
     <h2 id="p1">1. Critical path (CPM)</h2>
     <p class="fine">Forward pass: ES = latest EF of the activities before it; EF = ES + days. Backward pass: LF = earliest LS of the activities after it; LS = LF − days. Slack = LS − ES.</p>
@@ -51,6 +59,17 @@
       <li>Why does the lab never crash C, even though it is the cheapest day on the list?</li>
     </ol>
   </section>
+
+  <section class="panel recommend" aria-labelledby="rec-h">
+    <h2 id="rec-h">Your recommendation</h2>
+    <p>Answer the business question in one or two sentences, with the number that supports it.</p>
+    <p class="fine starter">Sentence starter: “Green Build should crash to ___ days by cutting ___, because each day costs less than the $1,600 overhead it saves until ___.”</p>
+    <label for="rec" class="visually-hidden">Your recommendation</label>
+    <textarea id="rec" placeholder="Write your recommendation here"></textarea>
+    <p class="actions"><button type="button" class="btn ghost copy-rec">Copy my recommendation</button></p>
+    <p class="fine copy-note" aria-live="polite">Not saved. Copy it before you leave the page.</p>
+  </section>
+
   <p class="actions"><button type="button" class="btn ghost" id="reset">Reset the lab</button> <a class="btn ghost" href="../../weeks/w14/">Back to Week 14</a> <a class="btn ghost" href="../../weeks/w14/recap/">Week 14 Recap</a></p>
 </main>
 </body>

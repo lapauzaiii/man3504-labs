@@ -25,12 +25,12 @@
   <a class="btn ghost" href="../../../clicker/">Test the presenter remote</a>
 </div>
 <main id="main" class="deck" tabindex="-1">
-<section class="slide title-slide" id="s1" aria-label="Slide 1 of 15: Aggregate planning and MRP">
+<section class="slide title-slide" id="s1" aria-label="Slide 1 of 18: Aggregate planning and MRP">
   <p class="tag">Week 6 · 75 minutes</p>
   <h2>Aggregate planning and MRP</h2>
   <div class="slide-body"><ol><li>Where aggregate planning fits</li><li>Chase and level strategies</li><li>Comparing plan costs</li><li>Material requirements planning: from a bill of materials to an order</li><li>Lot sizing</li><li>Lab and exit question</li></ol></div>
 </section>
-<section class="slide" id="s2" aria-label="Slide 2 of 15: Warm-up debrief">
+<section class="slide" id="s2" aria-label="Slide 2 of 18: Warm-up debrief">
   <p class="tag">Before class · Cowford Bakery</p>
   <h2>Warm-up debrief</h2>
   <div class="slide-body"><div class="question poll" data-kind="poll" id="q1">
@@ -40,95 +40,117 @@
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s3" aria-label="Slide 3 of 15: From forecast to plan">
+<section class="slide" id="s3" aria-label="Slide 3 of 18: Real world: UPS at peak season">
+  <p class="tag">Real-world case · UPS</p>
+  <h2>Real world: UPS at peak season</h2>
+  <div class="slide-body"><ul><li>UPS planned to hire about 100,000 seasonal workers for the 2026 holiday peak.</li><li>A delivery cannot be made before the package ships, so UPS cannot build ahead of the rush.</li><li>It matches people to demand instead.</li></ul>
+<div class="question poll" data-kind="poll" id="q2">
+  <p class="q-prompt">Which aggregate planning strategy is UPS using?</p>
+  <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Level</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Chase</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Backorders</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
+  <p class="q-explain" hidden><strong>Why:</strong> Adding workers to match each period&#39;s demand is a chase strategy. Services that cannot store their output lean on it.</p>
+  <p class="q-status visually-hidden" aria-live="polite"></p>
+</div></div>
+</section>
+<section class="slide" id="s4" aria-label="Slide 4 of 18: From forecast to plan">
   <p class="tag">Concept · the planning hierarchy</p>
   <h2>From forecast to plan</h2>
   <div class="slide-body"><ul><li><strong>Sales and operations planning (aggregate planning)</strong>: months ahead, in total units such as cases, labor hours, or workers. How much to make and how many people to have.</li><li><strong>Master production schedule</strong>: weeks ahead, for each end product.</li><li><strong>Material requirements planning (MRP)</strong>: the parts and materials each end product needs, and when to order them.</li><li>Each level takes the one above it as its input. Weeks 4 and 5&#39;s forecasts feed the top.</li></ul></div>
 </section>
-<section class="slide" id="s4" aria-label="Slide 4 of 15: Chase and level strategies">
+<section class="slide" id="s5" aria-label="Slide 5 of 18: Chase and level strategies">
   <p class="tag">Concept</p>
   <h2>Chase and level strategies</h2>
   <div class="slide-body"><ul><li><strong>Chase</strong>: change the workforce or output every period to match demand. Little inventory; hiring and layoff costs and the strain on staff.</li><li><strong>Level</strong>: keep the workforce and output steady. Inventory builds when demand is low and is used up when demand is high; holding costs and the risk of shortages.</li><li><strong>Mixed</strong>: combine the two, often with overtime, part-time staff, subcontracting, or <strong>backorders</strong> (taking the order now and filling it when capacity catches up).</li><li>Services cannot build inventory, so they lean on chase options: scheduling, part-time staff, or reservations.</li></ul></div>
 </section>
-<section class="slide" id="s5" aria-label="Slide 5 of 15: Worked example: Medical Supply&#39;s four-month plan">
+<section class="slide" id="s6" aria-label="Slide 6 of 18: Worked example: Medical Supply&#39;s four-month plan">
   <p class="tag">Worked problem · Cowford Medical Supply</p>
   <h2>Worked example: Medical Supply&#39;s four-month plan</h2>
   <div class="slide-body"><p>Demand for the next four months (cases): 6,000, 8,000, 12,000, 10,000. One worker packs 500 cases a month. Medical Supply has 18 workers now. Hiring costs $2,000 per worker, a layoff costs $3,000, and holding a case costs $2 per month.</p>
 <ol class="steps"><li class="step"><strong>Chase</strong> workers needed = demand ÷ 500: 12, 16, 24, 20</li><li class="step">From 18: lay off 6, hire 4, hire 8, lay off 4. <strong>12 hires and 10 layoffs</strong></li><li class="step">Chase cost = 12 × $2,000 + 10 × $3,000 = <strong>$54,000</strong></li><li class="step"><strong>Level</strong>: 36,000 cases ÷ 4 months = 9,000 a month, which is 18 workers, so no hiring or layoffs</li><li class="step">Ending inventory each month: 3,000, 4,000, 1,000, 0. Holding cost = 8,000 × $2 = <strong>$16,000</strong></li></ol></div>
 </section>
-<section class="slide" id="s6" aria-label="Slide 6 of 15: Which plan?">
+<section class="slide" id="s7" aria-label="Slide 7 of 18: Which plan?">
   <p class="tag">Poll · Cowford Medical Supply</p>
   <h2>Which plan?</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q2">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
   <p class="q-prompt">On cost alone, level beats chase by $38,000 here. What else should Medical Supply weigh before choosing?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Nothing; the cheaper plan always wins</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Whether the forecast is reliable, since a level plan builds inventory on the forecast</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Whether the products are services</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">The bill of materials</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> A level plan makes 9,000 cases a month whether or not demand shows up. If the forecast is wrong, inventory piles up or runs short. Layoffs also carry costs the table does not show, such as morale and lost skills.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s7" aria-label="Slide 7 of 15: Services cannot store capacity">
+<section class="slide" id="s8" aria-label="Slide 8 of 18: Services cannot store capacity">
   <p class="tag">Poll · Cowford Fitness</p>
   <h2>Services cannot store capacity</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
   <p class="q-prompt">Cowford Fitness gets twice as many members in January as in July. Which approach can it actually use?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">A level plan that builds inventory of classes in the fall</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Chase options, such as more part-time instructors and extra classes in January</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">MRP for spin bikes</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">A larger lot size</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> An empty 6 AM class cannot be saved for January. Services match capacity to demand with staffing and scheduling instead of inventory.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s8" aria-label="Slide 8 of 15: Material requirements planning">
+<section class="slide" id="s9" aria-label="Slide 9 of 18: Material requirements planning">
   <p class="tag">Concept · MRP</p>
   <h2>Material requirements planning</h2>
   <div class="slide-body"><ul><li><strong>Dependent demand</strong>: demand for a part comes from the plan for the product that uses it. Kits drive pouches; you do not forecast pouches separately.</li><li><strong>Bill of materials (BOM)</strong>: what goes into one unit and how many of each.</li><li>MRP inputs: the master production schedule, the BOM, and inventory records (on hand, scheduled receipts, lead times).</li><li><strong>Gross requirement</strong> = what the parent&#39;s plan needs. <strong>Net requirement</strong> = gross requirement − on hand − scheduled receipts, but never below zero.</li><li><strong>Planned order release</strong> = when to order so the part arrives on time: requirement week − lead time.</li></ul></div>
 </section>
-<section class="slide" id="s9" aria-label="Slide 9 of 15: Worked example: a sterile kit">
+<section class="slide" id="s10" aria-label="Slide 10 of 18: Worked example: a sterile kit">
   <p class="tag">Worked problem · Cowford Medical Supply</p>
   <h2>Worked example: a sterile kit</h2>
   <div class="slide-body"><p>A sterile kit needs 2 pouches and 1 tray. Assembly of 400 kits must start in week 4. Pouches: 300 on hand, lead time 1 week. Trays: 100 on hand, 150 arriving in week 4, lead time 2 weeks. Order lot-for-lot.</p>
 <ol class="steps"><li class="step">Pouch gross requirement in week 4 = 400 × 2 = <strong>800</strong></li><li class="step">Pouch net requirement = 800 − 300 = <strong>500</strong>, released in week 4 − 1 = <strong>week 3</strong></li><li class="step">Tray gross requirement in week 4 = 400 × 1 = <strong>400</strong></li><li class="step">Tray net requirement = 400 − 100 − 150 = <strong>150</strong>, released in week 4 − 2 = <strong>week 2</strong></li><li class="step">The tray order goes out first even though both are needed in the same week, because its lead time is longer.</li></ol></div>
 </section>
-<section class="slide" id="s10" aria-label="Slide 10 of 15: Find the release week">
+<section class="slide" id="s11" aria-label="Slide 11 of 18: Find the release week">
   <p class="tag">Poll · Cowford Medical Supply</p>
   <h2>Find the release week</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
   <p class="q-prompt">Labels are needed in week 6 and have a lead time of 3 weeks. When must the order be released?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Week 6</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Week 3</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Week 9</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Week 2</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> Release = requirement week − lead time = 6 − 3 = week 3. Week 9 adds the lead time instead of subtracting it.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s11" aria-label="Slide 11 of 15: Lot sizing">
+<section class="slide" id="s12" aria-label="Slide 12 of 18: Lot sizing">
   <p class="tag">Concept</p>
   <h2>Lot sizing</h2>
   <div class="slide-body"><ul><li><strong>Lot-for-lot (L4L)</strong>: order exactly the net requirement each period. No leftover inventory; more orders.</li><li><strong>Fixed order quantity (FOQ)</strong>: order a set amount, such as a full pallet, whenever there is a net requirement. Fewer orders; leftover inventory carries into later weeks.</li><li><strong>Periodic order quantity (POQ)</strong>: order enough to cover several periods at once.</li><li>The choice trades ordering cost against holding cost, the same trade-off Week 9 measures with EOQ.</li></ul></div>
 </section>
-<section class="slide" id="s12" aria-label="Slide 12 of 15: Lot size in practice">
+<section class="slide" id="s13" aria-label="Slide 13 of 18: Lot size in practice">
   <p class="tag">Poll · Cowford Medical Supply</p>
   <h2>Lot size in practice</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q6">
   <p class="q-prompt">Pouches have a net requirement of 500, but the supplier ships only in fixed lots of 600. What happens?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Medical Supply orders 500 and the supplier adjusts</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">It orders 600, and 100 pouches carry into later weeks as on-hand inventory</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">It orders 1,200 to be safe</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">The net requirement changes to 600</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> With a fixed order quantity, the order is 600. The extra 100 become on-hand inventory and reduce the next week&#39;s net requirement.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s13" aria-label="Slide 13 of 15: Lab: Operations Planning Lab">
+<section class="slide" id="s14" aria-label="Slide 14 of 18: Real world vs. Cowford">
+  <p class="tag">Compare</p>
+  <h2>Real world vs. Cowford</h2>
+  <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">UPS</th><th scope="col">Cowford Medical Supply</th></tr></thead><tbody><tr><th scope="row">Strategy</th><td>Chase: hire for the peak</td><td>Level: 18 workers, pack ahead</td></tr><tr><th scope="row">Why</th><td>A delivery cannot be stored</td><td>Cases can be packed early</td></tr><tr><th scope="row">Cost to watch</th><td>Hiring and training at scale</td><td>$16,000 holding vs. $54,000 to chase</td></tr></tbody></table></div></div>
+</section>
+<section class="slide" id="s15" aria-label="Slide 15 of 18: Season thread: Cowford Bakery">
+  <p class="tag">Follows Cowford Bakery all semester</p>
+  <h2>Season thread: Cowford Bakery</h2>
+  <div class="slide-body"><ul><li>Week 5 showed the weather barely explains bread sales.</li><li>Now December demand doubles. The warm-up&#39;s level plan bakes ahead in October and November with the same staff.</li><li>Bread goes stale, so how far ahead can it bake? Week 9 asks how much butter to keep on hand.</li></ul></div>
+</section>
+<section class="slide" id="s16" aria-label="Slide 16 of 18: Lab: Operations Planning Lab">
   <p class="tag">Lab · about 15 minutes</p>
   <h2>Lab: Operations Planning Lab</h2>
-  <div class="slide-body"><p>Open the Operations Planning Lab. Compare chase and level plans on the same demand, and watch hiring, layoff, and holding costs trade off. Then work through the MRP record and find the planned order release.</p>
+  <div class="slide-body"><p>Business question: Cowford Medical Supply faces 6,000 to 12,000 cases a month. Should it hire for the peak or build inventory early?</p>
+<p>Open the Operations Planning Lab. Compare chase and level plans on the same demand, and watch hiring, layoff, and holding costs trade off. Then work through the MRP record and find the planned order release.</p>
 <p class="lab-link"><a class="btn-lab" href="../../../labs/w6-mrp/">Open the Operations Planning Lab</a></p></div>
 </section>
-<section class="slide" id="s14" aria-label="Slide 14 of 15: Exit question">
+<section class="slide" id="s17" aria-label="Slide 17 of 18: Exit question">
   <p class="tag">Exit question · Cowford Medical Supply</p>
   <h2>Exit question</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q6">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q7">
   <p class="q-prompt">A kit needs 3 wipes. 200 kits must start assembly in week 5. Wipes: 250 on hand, no scheduled receipts, lead time 2 weeks, lot-for-lot. What is the planned order release?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">600 wipes in week 5</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">350 wipes in week 3</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">350 wipes in week 7</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">200 wipes in week 3</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> Gross = 200 × 3 = 600. Net = 600 − 250 = 350. Release = week 5 − 2 = week 3.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s15" aria-label="Slide 15 of 15: Before you go">
+<section class="slide" id="s18" aria-label="Slide 18 of 18: Before you go">
   <p class="tag">This week</p>
   <h2>Before you go</h2>
   <div class="slide-body"><ul><li>Due Sun, Feb 14, 11:59 PM ET: <strong>W6.C Concept Check</strong>, <strong>W6.D Cowford Application</strong>, and <strong>AI Lab Phase 1: Proposal</strong>. Canvas has the current due dates.</li><li>Next week: the <strong>Midterm (Weeks 1 to 6)</strong>, window Mon, Feb 15 to Sun, Feb 21. There is no class content that week.</li><li>Review with the Week 1 to 6 Recaps and the Midterm Prep lab.</li></ul></div>

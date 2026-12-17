@@ -25,12 +25,12 @@
   <a class="btn ghost" href="../../../clicker/">Test the presenter remote</a>
 </div>
 <main id="main" class="deck" tabindex="-1">
-<section class="slide title-slide" id="s1" aria-label="Slide 1 of 18: Forecasting: quantitative methods">
+<section class="slide title-slide" id="s1" aria-label="Slide 1 of 21: Forecasting: quantitative methods">
   <p class="tag">Week 4 · 75 minutes</p>
   <h2>Forecasting: quantitative methods</h2>
   <div class="slide-body"><ol><li>Why operations forecasts demand</li><li>Demand patterns</li><li>Moving averages and exponential smoothing</li><li>Measuring forecast error: MAD, MSE, MAPE</li><li>Tracking signal: is the forecast biased?</li><li>Lab and exit question</li></ol></div>
 </section>
-<section class="slide" id="s2" aria-label="Slide 2 of 18: Warm-up debrief">
+<section class="slide" id="s2" aria-label="Slide 2 of 21: Warm-up debrief">
   <p class="tag">Before class · Cowford Coffee</p>
   <h2>Warm-up debrief</h2>
   <div class="slide-body"><div class="question poll" data-kind="poll" id="q1">
@@ -40,107 +40,129 @@
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s3" aria-label="Slide 3 of 18: Every plan starts with a forecast">
+<section class="slide" id="s3" aria-label="Slide 3 of 21: Real world: Walmart before Hurricane Frances">
+  <p class="tag">Real-world case · Walmart</p>
+  <h2>Real world: Walmart before Hurricane Frances</h2>
+  <div class="slide-body"><ul><li>2004: Hurricane Frances is heading for Florida&#39;s Atlantic coast, including Jacksonville.</li><li>Walmart forecast from store sales during Hurricane Charley, weeks earlier. Strawberry Pop-Tarts sold at about seven times their normal rate; beer was the top seller.</li><li>Trucks loaded with both went down I-95 before the storm. Most of the stock sold quickly.</li></ul>
+<div class="question poll" data-kind="poll" id="q2">
+  <p class="q-prompt">What kind of forecast did Walmart make?</p>
+  <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">A judgment forecast from one executive&#39;s hunch</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">A quantitative forecast from past sales in similar storms</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">A Delphi panel of outside experts</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
+  <p class="q-explain" hidden><strong>Why:</strong> Walmart used recorded sales from a similar event to predict demand. That is a quantitative forecast built on data, the subject of today&#39;s class.</p>
+  <p class="q-status visually-hidden" aria-live="polite"></p>
+</div></div>
+</section>
+<section class="slide" id="s4" aria-label="Slide 4 of 21: Every plan starts with a forecast">
   <p class="tag">Hook · Cowford Coffee and Cowford Medical Supply</p>
   <h2>Every plan starts with a forecast</h2>
   <div class="slide-body"><ul><li><strong>Cowford Coffee</strong> orders beans, milk, and cups every week. Too much spoils; too little means lost sales at 7:45 AM.</li><li><strong>Cowford Medical Supply</strong> plans production for hospital orders a month ahead. A short month means a hospital waits for sterile packaging.</li><li>Capacity (Week 3), inventory (Week 9), and scheduling all start from a demand forecast.</li><li>Every forecast is wrong. The useful question is how wrong, and in which direction.</li></ul></div>
 </section>
-<section class="slide" id="s4" aria-label="Slide 4 of 18: Demand patterns">
+<section class="slide" id="s5" aria-label="Slide 5 of 21: Demand patterns">
   <p class="tag">Concept</p>
   <h2>Demand patterns</h2>
   <div class="slide-body"><ul><li><strong>Level</strong> (horizontal): demand moves around a steady average.</li><li><strong>Trend</strong>: a steady rise or fall over time.</li><li><strong>Seasonal</strong>: a pattern that repeats by time of day, week, or year. Hot drinks in January, cold brew in July.</li><li><strong>Cyclical</strong>: longer, less predictable swings tied to the economy.</li><li><strong>Random</strong>: what is left over. No method can forecast it.</li></ul></div>
 </section>
-<section class="slide" id="s5" aria-label="Slide 5 of 18: Moving averages">
+<section class="slide" id="s6" aria-label="Slide 6 of 21: Moving averages">
   <p class="tag">Concept · time-series methods</p>
   <h2>Moving averages</h2>
   <div class="slide-body"><ul><li><strong>Naive forecast</strong>: next period = this period&#39;s actual.</li><li><strong>Simple moving average</strong>: the average of the last n periods. A larger n is smoother but slower to react.</li><li><strong>Weighted moving average</strong>: recent periods count more. The weights add up to 1.</li><li>All three use only past demand. They assume the future looks like the recent past.</li></ul></div>
 </section>
-<section class="slide" id="s6" aria-label="Slide 6 of 18: Worked example: cold brew moving average">
+<section class="slide" id="s7" aria-label="Slide 7 of 21: Worked example: cold brew moving average">
   <p class="tag">Worked problem · Cowford Coffee</p>
   <h2>Worked example: cold brew moving average</h2>
   <div class="slide-body"><p>Weekly cold brew sales, weeks 1 to 6: 400, 420, 410, 440, 460, 450.</p>
 <ol class="steps"><li class="step">Three-week moving average for week 7 = (440 + 460 + 450) ÷ 3 = <strong>450 cold brews</strong></li><li class="step">Weighted moving average, weights 0.5, 0.3, 0.2 from newest to oldest: 0.5 × 450 + 0.3 × 460 + 0.2 × 440</li><li class="step">= 225 + 138 + 88 = <strong>451 cold brews</strong></li><li class="step">The two methods are close here because the last three weeks were stable. After a sudden jump, the weighted average reacts faster.</li></ol></div>
 </section>
-<section class="slide" id="s7" aria-label="Slide 7 of 18: Pick the weights">
+<section class="slide" id="s8" aria-label="Slide 8 of 21: Pick the weights">
   <p class="tag">Poll · Cowford Coffee</p>
   <h2>Pick the weights</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q2">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
   <p class="q-prompt">Which set of weights is valid for a three-week weighted moving average, listed from newest to oldest?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">0.5, 0.4, 0.3</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">0.6, 0.3, 0.1</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">0.2, 0.3, 0.5, if recent weeks matter most</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">1, 1, 1</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> The weights must add up to 1, and when recent weeks matter more, the newest gets the largest weight. 0.5, 0.4, 0.3 adds to 1.2. 0.2, 0.3, 0.5 puts the most weight on the oldest week.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s8" aria-label="Slide 8 of 18: Exponential smoothing">
+<section class="slide" id="s9" aria-label="Slide 9 of 21: Exponential smoothing">
   <p class="tag">Concept</p>
   <h2>Exponential smoothing</h2>
   <div class="slide-body"><ul><li>New forecast = old forecast + α × (actual − old forecast).</li><li><strong>α (alpha)</strong>, between 0 and 1, sets how much of the last miss the forecast corrects.</li><li>A high α reacts quickly to change but also chases random noise. A low α is steady but slow.</li><li>It needs only last period&#39;s forecast and actual, which is why it is widely used in software.</li></ul></div>
 </section>
-<section class="slide" id="s9" aria-label="Slide 9 of 18: Worked example: exponential smoothing">
+<section class="slide" id="s10" aria-label="Slide 10 of 21: Worked example: exponential smoothing">
   <p class="tag">Worked problem · Cowford Coffee</p>
   <h2>Worked example: exponential smoothing</h2>
   <div class="slide-body"><p>The forecast for week 6 was 430 cold brews. Actual sales were 450.</p>
 <ol class="steps"><li class="step">Error = actual − forecast = 450 − 430 = <strong>20</strong></li><li class="step">With α = 0.3: forecast for week 7 = 430 + 0.3 × 20 = <strong>436</strong></li><li class="step">With α = 0.6: forecast for week 7 = 430 + 0.6 × 20 = <strong>442</strong></li><li class="step">The higher α moved the forecast further toward the latest actual.</li></ol></div>
 </section>
-<section class="slide" id="s10" aria-label="Slide 10 of 18: Choose alpha">
+<section class="slide" id="s11" aria-label="Slide 11 of 21: Choose alpha">
   <p class="tag">Poll · Cowford Coffee</p>
   <h2>Choose alpha</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
   <p class="q-prompt">Cold brew demand jumps every time the weather turns warm, and the café wants its forecast to catch up quickly. Which α fits best?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">0.1</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">B</span><span class="q-text">0.2</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">C</span><span class="q-text">0.6</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">α does not affect how fast the forecast reacts</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> A higher α gives more weight to the latest actual, so the forecast catches up with a shift faster. The cost is that it also reacts to one-off random weeks.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s11" aria-label="Slide 11 of 18: Measuring forecast error">
+<section class="slide" id="s12" aria-label="Slide 12 of 21: Measuring forecast error">
   <p class="tag">Concept</p>
   <h2>Measuring forecast error</h2>
   <div class="slide-body"><ul><li><strong>Error</strong> = actual − forecast. A positive error means demand came in above the forecast.</li><li><strong>MAD</strong> (mean absolute deviation) = average of the absolute errors. The typical size of a miss, in units.</li><li><strong>MSE</strong> (mean squared error) = average of the squared errors. Punishes large misses more.</li><li><strong>MAPE</strong> (mean absolute percentage error) = average of |error| ÷ actual × 100. Lets you compare products of different sizes.</li><li>Compare methods over the same periods, or the comparison is not fair.</li></ul></div>
 </section>
-<section class="slide" id="s12" aria-label="Slide 12 of 18: Worked example: how accurate was the moving average?">
+<section class="slide" id="s13" aria-label="Slide 13 of 21: Worked example: how accurate was the moving average?">
   <p class="tag">Worked problem · Cowford Coffee</p>
   <h2>Worked example: how accurate was the moving average?</h2>
   <div class="slide-body"><p>Three-week moving average forecasts for weeks 4 to 6 were 410, 423.3, and 436.7. Actual sales were 440, 460, and 450.</p>
 <ol class="steps"><li class="step">Errors: 440 − 410 = 30; 460 − 423.3 = 36.7; 450 − 436.7 = 13.3</li><li class="step">MAD = (30 + 36.7 + 13.3) ÷ 3 = <strong>26.7 cold brews</strong></li><li class="step">MSE = (900 + 1,344.4 + 177.8) ÷ 3 ≈ <strong>807.4</strong></li><li class="step">MAPE = (6.8% + 8.0% + 3.0%) ÷ 3 ≈ <strong>5.9%</strong></li><li class="step">Every error is positive: the moving average ran low all three weeks while demand was rising.</li></ol></div>
 </section>
-<section class="slide" id="s13" aria-label="Slide 13 of 18: Tracking signal">
+<section class="slide" id="s14" aria-label="Slide 14 of 21: Tracking signal">
   <p class="tag">Concept · is the forecast biased?</p>
   <h2>Tracking signal</h2>
   <div class="slide-body"><ul><li><strong>CFE</strong> (cumulative sum of forecast errors) adds the errors with their signs. Misses in both directions cancel out.</li><li><strong>Tracking signal</strong> = CFE ÷ MAD.</li><li>Near zero: misses balance out. Far from zero: the forecast is consistently high or low.</li><li>A common rule of thumb is to investigate when the tracking signal moves outside ±4.</li></ul></div>
 </section>
-<section class="slide" id="s14" aria-label="Slide 14 of 18: Worked example: Medical Supply orders">
+<section class="slide" id="s15" aria-label="Slide 15 of 21: Worked example: Medical Supply orders">
   <p class="tag">Worked problem · Cowford Medical Supply</p>
   <h2>Worked example: Medical Supply orders</h2>
   <div class="slide-body"><p>Medical Supply forecast 1,000 cases a month for six months. Actual orders were 1,020, 1,050, 1,010, 1,060, 1,040, and 1,070.</p>
 <ol class="steps"><li class="step">Errors: 20, 50, 10, 60, 40, 70. All positive.</li><li class="step">CFE = 20 + 50 + 10 + 60 + 40 + 70 = <strong>250</strong></li><li class="step">MAD = 250 ÷ 6 ≈ <strong>41.7 cases</strong></li><li class="step">Tracking signal = 250 ÷ 41.7 = <strong>6.0</strong>, outside ±4</li><li class="step">The forecast is biased low. Hospitals are ordering more than planned, so the plan needs a trend, not just a new average.</li></ol></div>
 </section>
-<section class="slide" id="s15" aria-label="Slide 15 of 18: Same MAD, different problem">
+<section class="slide" id="s16" aria-label="Slide 16 of 21: Same MAD, different problem">
   <p class="tag">Poll · Cowford Medical Supply</p>
   <h2>Same MAD, different problem</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
   <p class="q-prompt">Two forecasts both have a MAD of 40 cases. Forecast A has a tracking signal of 0.5. Forecast B has a tracking signal of −5.2. What does B tell you?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">B is more accurate than A</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">B is consistently too high: actual demand keeps coming in below it</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">B is consistently too low</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Nothing, since both have the same MAD</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> A negative CFE means actual minus forecast is negative overall, so the forecast keeps running above demand. MAD measures the size of misses; the tracking signal shows their direction.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s16" aria-label="Slide 16 of 18: Lab: Forecasting Lab">
+<section class="slide" id="s17" aria-label="Slide 17 of 21: Real world vs. Cowford">
+  <p class="tag">Compare</p>
+  <h2>Real world vs. Cowford</h2>
+  <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Walmart</th><th scope="col">Cowford Coffee</th></tr></thead><tbody><tr><th scope="row">Data</th><td>Sales during the last hurricane</td><td>Six weeks of cold brew sales</td></tr><tr><th scope="row">Method</th><td>Find the pattern before a storm</td><td>Three-week moving average: 450 cold brews</td></tr><tr><th scope="row">How you know it worked</th><td>The storm stock sold</td><td>MAD and the tracking signal</td></tr></tbody></table></div></div>
+</section>
+<section class="slide" id="s18" aria-label="Slide 18 of 21: Season thread: Cowford Bakery">
+  <p class="tag">Follows Cowford Bakery all semester</p>
+  <h2>Season thread: Cowford Bakery</h2>
+  <div class="slide-body"><ul><li>Week 3 left the bakery at 4.8 orders per hour with two ovens.</li><li>Whether that is enough depends on demand, so the bakery needs a forecast of its busiest mornings, and a measure of how far off that forecast runs.</li><li>Practice question 7 measures the error in the bakery&#39;s loaf forecasts. Week 5 asks whether the weather explains the misses.</li></ul></div>
+</section>
+<section class="slide" id="s19" aria-label="Slide 19 of 21: Lab: Forecasting Lab">
   <p class="tag">Lab · about 15 minutes</p>
   <h2>Lab: Forecasting Lab</h2>
-  <div class="slide-body"><p>Open the Forecasting Lab. Compare a moving average, a weighted moving average, and exponential smoothing on the same weeks of bean demand, then decide which method you would use to buy beans.</p>
+  <div class="slide-body"><p>Business question: Cowford Coffee orders beans a month ahead. Which forecasting method should it trust to set next month&#39;s order?</p>
+<p>Open the Forecasting Lab. Compare a moving average, a weighted moving average, and exponential smoothing on the same weeks of bean demand, then decide which method you would use to buy beans.</p>
 <p class="lab-link"><a class="btn-lab" href="../../../labs/w4-forecasting/">Open the Forecasting Lab</a></p></div>
 </section>
-<section class="slide" id="s17" aria-label="Slide 17 of 18: Exit question">
+<section class="slide" id="s20" aria-label="Slide 20 of 21: Exit question">
   <p class="tag">Exit question</p>
   <h2>Exit question</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q6">
   <p class="q-prompt">Over six months, a forecast has CFE = 90 and MAD = 15. What should the planner conclude?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">The forecast is unbiased because MAD is small</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">The tracking signal is 6, so demand is running consistently above the forecast</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">The tracking signal is 6, so demand is running consistently below the forecast</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">The tracking signal is 1.35, which is acceptable</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> 90 ÷ 15 = 6, outside ±4. A positive CFE means actual demand keeps exceeding the forecast.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s18" aria-label="Slide 18 of 18: Before you go">
+<section class="slide" id="s21" aria-label="Slide 21 of 21: Before you go">
   <p class="tag">This week</p>
   <h2>Before you go</h2>
   <div class="slide-body"><ul><li>Due Sun, Jan 31, 11:59 PM ET: <strong>W4.C Concept Check</strong>, <strong>W4.D Cowford Application</strong>, and <strong>Video Discussion 1</strong> (Weeks 1 to 3). Canvas has the current due dates.</li><li>After class: the Week 4 Recap and practice questions are on the After tab.</li><li>Next week: qualitative forecasting and regression. Quiz 1 (Weeks 1 to 3) opens Mon, Feb 1.</li></ul></div>

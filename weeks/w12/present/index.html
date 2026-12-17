@@ -25,12 +25,12 @@
   <a class="btn ghost" href="../../../clicker/">Test the presenter remote</a>
 </div>
 <main id="main" class="deck" tabindex="-1">
-<section class="slide title-slide" id="s1" aria-label="Slide 1 of 18: Statistical process control">
+<section class="slide title-slide" id="s1" aria-label="Slide 1 of 21: Statistical process control">
   <p class="tag">Week 12 · 75 minutes</p>
   <h2>Statistical process control</h2>
   <div class="slide-body"><ol><li>Two kinds of variation</li><li>Tampering: why &quot;fixing&quot; a stable process makes it worse</li><li>X-bar and R charts, step by step</li><li>Reading the chart: the Western Electric rules</li><li>Control limits vs. specification limits</li><li>Attribute charts: p and c</li><li>Live challenge, lab, and exit question</li></ol></div>
 </section>
-<section class="slide" id="s2" aria-label="Slide 2 of 18: Warm-up debrief">
+<section class="slide" id="s2" aria-label="Slide 2 of 21: Warm-up debrief">
   <p class="tag">Before class · Cowford Bakery</p>
   <h2>Warm-up debrief</h2>
   <div class="slide-body"><div class="question poll" data-kind="poll" id="q1">
@@ -40,110 +40,132 @@
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s3" aria-label="Slide 3 of 18: Two kinds of variation">
+<section class="slide" id="s3" aria-label="Slide 3 of 21: Real world: the first control chart">
+  <p class="tag">Real-world case · Western Electric</p>
+  <h2>Real world: the first control chart</h2>
+  <div class="slide-body"><ul><li>May 1924: Walter Shewhart, at Western Electric&#39;s telephone equipment factory, sends his manager a memo with the first control chart.</li><li>The problem: inspectors needed a quick way to see whether a process had a real problem.</li><li>The chart separates routine noise from a real problem, so people know when to act.</li></ul>
+<div class="question poll" data-kind="poll" id="q2">
+  <p class="q-prompt">One hour runs a little high but stays inside the control limits. What would Shewhart advise?</p>
+  <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Adjust the machine right away</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Leave it alone; that is common cause variation</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">Shut the line down</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
+  <p class="q-explain" hidden><strong>Why:</strong> A point inside the limits with no pattern is routine noise. Adjusting for it is tampering, which adds variation.</p>
+  <p class="q-status visually-hidden" aria-live="polite"></p>
+</div></div>
+</section>
+<section class="slide" id="s4" aria-label="Slide 4 of 21: Two kinds of variation">
   <p class="tag">Concept · the core idea</p>
   <h2>Two kinds of variation</h2>
   <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col"></th><th scope="col">Common cause</th><th scope="col">Special cause</th></tr></thead><tbody><tr><th scope="row">Source</th><td>Many small, built-in sources of noise</td><td>One identifiable event</td></tr><tr><th scope="row">Cowford example</th><td>Humidity changes how dough proofs</td><td>A failed oven thermostat</td></tr><tr><th scope="row">Pattern</th><td>Random, inside the limits</td><td>A point outside, or a non-random pattern</td></tr><tr><th scope="row">Right response</th><td>Leave it alone, or redesign the process</td><td>Find the cause and remove it</td></tr><tr><th scope="row">Who acts</th><td>Management, because it owns the system</td><td>The people closest to the process, who can trace the event</td></tr></tbody></table></div>
 <ul><li>A process with only common cause variation is <strong>in statistical control</strong>. That does not mean it is good, only predictable.</li></ul></div>
 </section>
-<section class="slide" id="s4" aria-label="Slide 4 of 18: Tampering">
+<section class="slide" id="s5" aria-label="Slide 5 of 21: Tampering">
   <p class="tag">Concept · Deming&#39;s funnel</p>
   <h2>Tampering</h2>
   <div class="slide-body"><ul><li>Tampering is adjusting a process that is in control, reacting to noise as if it were a signal.</li><li>Each adjustment adds its own variation on top of the natural variation.</li><li>In Deming&#39;s funnel experiment, moving the funnel to make up for each miss leaves roughly <strong>40% more spread</strong> than leaving it alone.</li><li>Over-reacting costs money and wears people out. Under-reacting ships defects. The control chart is how you tell which situation you are in.</li></ul></div>
 </section>
-<section class="slide" id="s5" aria-label="Slide 5 of 18: Should she adjust?">
+<section class="slide" id="s6" aria-label="Slide 6 of 21: Should she adjust?">
   <p class="tag">Poll · Cowford Coffee</p>
   <h2>Should she adjust?</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q2">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
   <p class="q-prompt">A Cowford Coffee barista sees one shot run a little long, still well inside the chart&#39;s limits, and tightens the grind. Then the next shot runs short, so she loosens it. What is happening?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Good continuous improvement</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">Tampering; she is reacting to common cause noise and adding variation</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">A Rule 1 signal</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">A specification problem</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> Both shots were inside the limits, so there was no signal to act on. Every adjustment adds variation.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s6" aria-label="Slide 6 of 18: X-bar and R charts">
+<section class="slide" id="s7" aria-label="Slide 7 of 21: X-bar and R charts">
   <p class="tag">Concept · variable data</p>
   <h2>X-bar and R charts</h2>
   <div class="slide-body"><ul><li><strong>X-bar chart</strong>: is the process average moving? <strong>R chart</strong>: is the spread changing?</li><li>Read the R chart first. If the spread is out of control, the X-bar limits cannot be trusted.</li></ul>
 <ol class="steps"><li class="step">Every hour, pull a subgroup of n items and measure each one.</li><li class="step">For each subgroup: X̄ = average of the n items; R = largest − smallest.</li><li class="step">Across k subgroups: grand mean X̿ = average of the X̄s; R̄ = average of the Rs.</li><li class="step">X-bar limits = X̿ ± A₂R̄. R limits: lower = D₃R̄, upper = D₄R̄.</li></ol>
 <div class="table-wrap"><table><thead><tr><th scope="col">n</th><th scope="col" class="num">A₂</th><th scope="col" class="num">D₃</th><th scope="col" class="num">D₄</th></tr></thead><tbody><tr><th scope="row">4</th><td class="num">0.729</td><td class="num">0</td><td class="num">2.282</td></tr><tr><th scope="row">5</th><td class="num">0.577</td><td class="num">0</td><td class="num">2.114</td></tr></tbody></table></div></div>
 </section>
-<section class="slide" id="s7" aria-label="Slide 7 of 18: Worked example: cold brew fill">
+<section class="slide" id="s8" aria-label="Slide 8 of 21: Worked example: cold brew fill">
   <p class="tag">Worked problem · Cowford Coffee</p>
   <h2>Worked example: cold brew fill</h2>
   <div class="slide-body"><p>Cowford Coffee checks four 12-oz cold brews every hour. Hour 1 pours 11.97, 12.04, 12.07, and 12.00 oz. Five hours of means: 12.02, 11.98, 12.00, 12.06, 11.99. Ranges: 0.10, 0.08, 0.12, 0.10, 0.10.</p>
 <ol class="steps"><li class="step">Hour 1: X̄ = 48.08 ÷ 4 = <strong>12.02</strong>; R = 12.07 − 11.97 = <strong>0.10</strong></li><li class="step">X̿ = 60.05 ÷ 5 = <strong>12.01</strong>; R̄ = 0.50 ÷ 5 = <strong>0.10</strong></li><li class="step">R chart: lower 0, upper 2.282 × 0.10 = <strong>0.228</strong>. Every range is inside.</li><li class="step">X-bar chart: 12.01 ± 0.729 × 0.10 = <strong>11.937 to 12.083</strong>. Every mean is inside.</li><li class="step">Both charts are in control. The 12.06 hour looks high, but it is noise. Leave the process alone.</li></ol></div>
 </section>
-<section class="slide" id="s8" aria-label="Slide 8 of 18: Hour six">
+<section class="slide" id="s9" aria-label="Slide 9 of 21: Hour six">
   <p class="tag">Poll · Cowford Coffee</p>
   <h2>Hour six</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
   <p class="q-prompt">Hour six at the same café: X̄ = 12.10 oz, R = 0.09 oz. Limits are 11.937 to 12.083 for X-bar and 0 to 0.228 for R. What do you conclude?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Both charts are in control</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">The average has shifted up, but the spread has not changed; look for what moved the center</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">The spread is out of control</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Recalculate the limits so hour six fits</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> 12.10 is above the X-bar UCL of 12.083, while 0.09 is well under 0.228. Something moved the center, such as a dispenser setting or a new cup, without making pours less consistent.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s9" aria-label="Slide 9 of 18: Reading the chart: Western Electric rules">
+<section class="slide" id="s10" aria-label="Slide 10 of 21: Reading the chart: Western Electric rules">
   <p class="tag">Concept · signals inside the limits</p>
   <h2>Reading the chart: Western Electric rules</h2>
   <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Rule</th><th scope="col">Pattern</th><th scope="col">Likely meaning</th></tr></thead><tbody><tr><th scope="row">1</th><td>One point beyond a control limit</td><td>Something happened; investigate now</td></tr><tr><th scope="row">2</th><td>8 or more in a row on one side of the center line</td><td>The mean has shifted and stayed shifted</td></tr><tr><th scope="row">3</th><td>6 or more in a row rising or falling</td><td>Gradual drift: wear, temperature, fatigue</td></tr><tr><th scope="row">4</th><td>2 of 3 in a row in the outer third, same side</td><td>Early warning near a limit</td></tr></tbody></table></div>
 <ul><li>Suspiciously <strong>little</strong> variation can be a signal too, often of data being written down rather than measured.</li></ul></div>
 </section>
-<section class="slide" id="s10" aria-label="Slide 10 of 18: Control limits vs. specification limits">
+<section class="slide" id="s11" aria-label="Slide 11 of 21: Control limits vs. specification limits">
   <p class="tag">Concept · the most common mix-up</p>
   <h2>Control limits vs. specification limits</h2>
   <div class="slide-body"><ul><li><strong>Control limits</strong> come from the data. They describe what the process actually does.</li><li><strong>Specification limits</strong> come from the customer or the design. They describe what is required.</li><li>A process can be in control and still make defects, if its natural spread is wider than the specification.</li><li>In-control answers &quot;Is it stable?&quot; Capability (Cp and Cpk, Week 11) answers &quot;Is stable good enough?&quot; You need both answers.</li></ul></div>
 </section>
-<section class="slide" id="s11" aria-label="Slide 11 of 18: Attribute charts: p and c">
+<section class="slide" id="s12" aria-label="Slide 12 of 21: Attribute charts: p and c">
   <p class="tag">Concept · counting instead of measuring</p>
   <h2>Attribute charts: p and c</h2>
   <div class="slide-body"><ul><li><strong>p-chart</strong>: the proportion defective, when each item passes or fails. p̄ = total defectives ÷ total inspected; σp = √(p̄(1 − p̄) ÷ n); limits = p̄ ± 3σp.</li><li><strong>c-chart</strong>: the count of defects per unit, when one unit can have several. Limits = c̄ ± 3√c̄.</li><li>A negative lower limit is set to 0.</li><li>Cowford Fitness inspects each locker room daily and finds an average of 4 problems: c̄ = 4, UCL = 4 + 3 × 2 = <strong>10</strong>, LCL = 0.</li></ul></div>
 </section>
-<section class="slide" id="s12" aria-label="Slide 12 of 18: Worked example: wrong mobile orders">
+<section class="slide" id="s13" aria-label="Slide 13 of 21: Worked example: wrong mobile orders">
   <p class="tag">Worked problem · Cowford Coffee</p>
   <h2>Worked example: wrong mobile orders</h2>
   <div class="slide-body"><p>Over 20 days, Cowford Coffee audits 100 mobile orders a day (2,000 in all) and finds 80 made wrong.</p>
 <ol class="steps"><li class="step">p̄ = 80 ÷ 2,000 = <strong>0.04</strong></li><li class="step">σp = √(0.04 × 0.96 ÷ 100) = √0.000384 = <strong>0.0196</strong></li><li class="step">UCL = 0.04 + 3 × 0.0196 = <strong>0.099</strong>; LCL = 0.04 − 0.059 is negative, so <strong>0</strong></li><li class="step">Tomorrow, 11 of 100 orders are wrong: 0.11 &gt; 0.099. That is a signal; ask what changed that day.</li></ol></div>
 </section>
-<section class="slide" id="s13" aria-label="Slide 13 of 18: Which chart?">
+<section class="slide" id="s14" aria-label="Slide 14 of 21: Which chart?">
   <p class="tag">Poll · Cowford Logistics</p>
   <h2>Which chart?</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
   <p class="q-prompt">Cowford Logistics wants to track the share of its 200 daily shipments that arrive late. Which chart fits?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">X-bar and R</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">p-chart</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">c-chart</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">No chart; delivery cannot be measured</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> Each shipment is on time or late, a pass or fail, and the question is the proportion late. That is a p-chart.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s14" aria-label="Slide 14 of 18: Where SPC fits">
+<section class="slide" id="s15" aria-label="Slide 15 of 21: Where SPC fits">
   <p class="tag">Concept · across the portfolio</p>
   <h2>Where SPC fits</h2>
   <div class="slide-body"><ul><li>SPC needs a process that is <strong>repetitive</strong>, <strong>measurable</strong>, and <strong>stable enough</strong> to have a baseline.</li><li>High fit: Bakery loaf weight, Brewery carbonation, Coffee fill volume, Medical Supply dimensions.</li><li>Partial fit: Logistics on-time rate (p-chart), Fitness class cancellations (p-chart).</li><li>Poor fit: Green Build projects, which are each one of a kind.</li><li>SPC is the Control phase of DMAIC from Week 11: it keeps an improvement from sliding back.</li></ul></div>
 </section>
-<section class="slide" id="s15" aria-label="Slide 15 of 18: Live challenge: ten seconds">
+<section class="slide" id="s16" aria-label="Slide 16 of 21: Real world vs. Cowford">
+  <p class="tag">Compare</p>
+  <h2>Real world vs. Cowford</h2>
+  <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Western Electric</th><th scope="col">Cowford Coffee</th></tr></thead><tbody><tr><th scope="row">Problem</th><td>When to adjust telephone equipment production</td><td>When to adjust the cold brew filler</td></tr><tr><th scope="row">Tool</th><td>The first control chart</td><td>X-bar limits of 11.937 to 12.083 oz</td></tr><tr><th scope="row">Answer</th><td>Act only on a signal</td><td>The 12.06 hour is noise: leave it</td></tr></tbody></table></div></div>
+</section>
+<section class="slide" id="s17" aria-label="Slide 17 of 21: Season thread: Cowford Bakery">
+  <p class="tag">Follows Cowford Bakery all semester</p>
+  <h2>Season thread: Cowford Bakery</h2>
+  <div class="slide-body"><ul><li>Week 11 asked whether the bakery&#39;s loaf process can meet its weight specification.</li><li>Today&#39;s lab charts five subgroups of artisan loaves to see whether the process stays in control.</li><li>From Week 2&#39;s oven bottleneck to today&#39;s chart, it has been one bakery and one connected set of decisions.</li></ul></div>
+</section>
+<section class="slide" id="s18" aria-label="Slide 18 of 21: Live challenge: ten seconds">
   <p class="tag">Live session · about 25 minutes</p>
   <h2>Live challenge: ten seconds</h2>
   <div class="slide-body"><p>Time yourself stopping a watch at exactly ten seconds, four tries per round. Build X-bar and R charts for the room, then change one thing in Round 2 and see whether the chart notices.</p>
 <p class="lab-link"><a class="btn-lab" href="../../../labs/w12-session/">Open the live session</a></p></div>
 </section>
-<section class="slide" id="s16" aria-label="Slide 16 of 18: Lab: Cowford Bakery">
+<section class="slide" id="s19" aria-label="Slide 19 of 21: Lab: Cowford Bakery">
   <p class="tag">Lab · about 20 minutes</p>
   <h2>Lab: Cowford Bakery</h2>
-  <div class="slide-body"><p>Five subgroups of four artisan loaves. Compute the subgroup statistics and trial limits, decide which chart signals, and say what you would investigate before touching the process.</p>
+  <div class="slide-body"><p>Business question: is Cowford Bakery&#39;s loaf process in control, and what, if anything, should the supervisor investigate before touching it?</p>
+<p>Five subgroups of four artisan loaves. Compute the subgroup statistics and trial limits, decide which chart signals, and say what you would investigate before touching the process.</p>
 <p class="lab-link"><a class="btn-lab" href="../../../labs/w12-spc/">Open the SPC Lab</a></p></div>
 </section>
-<section class="slide" id="s17" aria-label="Slide 17 of 18: Exit question">
+<section class="slide" id="s20" aria-label="Slide 20 of 21: Exit question">
   <p class="tag">Exit question · Cowford Bakery</p>
   <h2>Exit question</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q6">
   <p class="q-prompt">The Bakery&#39;s X-bar chart shows the last 8 subgroup means all above the center line, all inside the limits. What should the supervisor conclude?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Nothing; every point is inside the limits</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">The process mean has probably shifted; look for what changed</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">The spread is growing</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Widen the control limits</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> Eight in a row on one side is Rule 2. No single point is outside, but the pattern is very unlikely to be chance.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s18" aria-label="Slide 18 of 18: Before you go">
+<section class="slide" id="s21" aria-label="Slide 21 of 21: Before you go">
   <p class="tag">This week</p>
   <h2>Before you go</h2>
   <div class="slide-body"><ul><li>Due <strong>Sun, Apr 4</strong>, 11:59 PM ET: <strong>W12.C Concept Check</strong>, <strong>W12.D Cowford Application</strong>, and <strong>AI Lab Phase 3: AI-Assisted Analysis</strong>. Canvas has the current due dates.</li><li>Next week: ethics, sustainability, and global operations.</li></ul></div>

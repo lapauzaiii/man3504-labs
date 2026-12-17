@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../styles/lab.css">
   <script src="model.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="../../js/labframe.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lab</a>
@@ -20,6 +21,13 @@
 </header>
 <main id="main" class="hub lab">
   <noscript><p class="panel">This lab needs JavaScript. The Week 2 Recap has the same formulas.</p></noscript>
+
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Cowford Bakery can afford one change this quarter: faster prep, a second oven, or a second packer. Which one finishes more orders per hour?</p>
+    <p>Real world first: Chipotle gave digital orders their own make line, and digital waits fell by as much as 50% in tests. The fix went to the step that set the pace. Your job is to find that step at Cowford Bakery.</p>
+    <details class="example"><summary>Show me an example</summary><ol class="example-steps"><li>Class example, Cowford Bakery: prep 8 minutes, mixing 12, baking 25, quality check 5, packaging 7.</li><li>Throughput time = 8 + 12 + 25 + 5 + 7 = 57 minutes, start to finish.</li><li>Baking, at 25 minutes, is the bottleneck, so output = 60 ÷ 25 = 2.4 orders per hour.</li><li>Cut prep to 4 minutes: throughput time falls to 53, but output stays 2.4. Only the bottleneck sets output.</li></ol><p class="fine">These are the class deck's numbers. Work the lab's own numbers yourself.</p></details>
+  </section>
   <section class="panel" aria-labelledby="p1">
     <h2 id="p1">1. Map the process</h2>
     <div class="scenario-pick" role="group" aria-label="Scenario">
@@ -43,6 +51,17 @@
       <li>Help desk: add a second diagnostician. Check your answer to practice question 4.</li>
     </ol>
   </section>
+
+  <section class="panel recommend" aria-labelledby="rec-h">
+    <h2 id="rec-h">Your recommendation</h2>
+    <p>Answer the business question in one or two sentences, with the number that supports it.</p>
+    <p class="fine starter">Sentence starter: “The bottleneck is ___ at ___ minutes. Cowford Bakery should spend on ___, because ___.”</p>
+    <label for="rec" class="visually-hidden">Your recommendation</label>
+    <textarea id="rec" placeholder="Write your recommendation here"></textarea>
+    <p class="actions"><button type="button" class="btn ghost copy-rec">Copy my recommendation</button></p>
+    <p class="fine copy-note" aria-live="polite">Not saved. Copy it before you leave the page.</p>
+  </section>
+
   <p class="actions"><a class="btn ghost" href="../../weeks/w02/">Back to Week 2</a> <a class="btn ghost" href="../../weeks/w02/recap/">Week 2 Recap</a></p>
 </main>
 </body>

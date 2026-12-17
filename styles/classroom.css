@@ -20,3 +20,11 @@ th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border-color);v
 .footer{padding:24px 0;font-size:13px;color:var(--text-secondary)}
 @media(max-width:600px){.workspace{padding:16px}.fields{grid-template-columns:1fr}.status{width:100%;margin-left:0}.lab-header{padding:24px 16px}.lab-header h1{font-size:24px}th,td{padding:8px}.tool{font-size:13px}.comparison-row{grid-template-columns:100px minmax(0,1fr) 70px;font-size:12px}figure{margin-left:0;margin-right:0}}
 @media print{.toolbar,.lab-home-link,.skip{display:none}.lab-header{background:white;color:black;border-color:black}.lab-header h1,.lab-header .lab-subtitle{color:black}.workspace{max-width:none;padding:0}.field input,.field select,.field textarea{display:none}.print-answer{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #777;padding:8px 0}.field{break-inside:avoid}.plot{max-height:180px}body{background:white;color:black}}
+/* Lab frame: business question, predict first, worked example */
+.business-q{border-left:5px solid var(--unf-orange);padding-left:16px!important}.business-q .q-big{font-size:1.15rem;font-weight:700}
+.predict .choices{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.predict .choices .tool{text-align:left}.predict .choices .tool[aria-pressed="true"]{border-color:var(--unf-navy);border-width:2px}
+.predict-feedback{margin:8px 0 0;padding:10px 14px;border-left:4px solid var(--border-color);background:var(--bg-secondary)}.predict-feedback.is-right{border-left-color:#1f7a3f}.predict-feedback.is-wrong{border-left-color:#a4262c}
+.example summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.example-steps li{margin:4px 0}
+@media(max-width:600px){.predict .choices .tool{flex:1 1 100%}}
+@media print{.predict,.example{display:none}}
+.example summary::before,.lf details summary::before{content:"\25B8";margin-right:8px}.example details[open] summary::before,.lf details[open] summary::before{content:"\25BE"}

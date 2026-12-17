@@ -25,12 +25,12 @@
   <a class="btn ghost" href="../../../clicker/">Test the presenter remote</a>
 </div>
 <main id="main" class="deck" tabindex="-1">
-<section class="slide title-slide" id="s1" aria-label="Slide 1 of 17: Projects, measurement, and improvement">
+<section class="slide title-slide" id="s1" aria-label="Slide 1 of 19: Projects, measurement, and improvement">
   <p class="tag">Week 14 · 75 minutes</p>
   <h2>Projects, measurement, and improvement</h2>
   <div class="slide-body"><ol><li>From WBS to network</li><li>The critical path: forward and backward pass</li><li>PERT: planning for uncertainty</li><li>Crashing: buying time</li><li>The Balanced Scorecard</li><li>Benchmarking</li><li>PDCA and kaizen</li><li>Labs and exit question</li></ol></div>
 </section>
-<section class="slide" id="s2" aria-label="Slide 2 of 17: Warm-up debrief">
+<section class="slide" id="s2" aria-label="Slide 2 of 19: Warm-up debrief">
   <p class="tag">Before class</p>
   <h2>Warm-up debrief</h2>
   <div class="slide-body"><div class="question poll" data-kind="poll" id="q1">
@@ -40,101 +40,118 @@
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s3" aria-label="Slide 3 of 17: From WBS to network">
+<section class="slide" id="s3" aria-label="Slide 3 of 19: Real world: Berlin Brandenburg Airport">
+  <p class="tag">Real-world case · Berlin airport</p>
+  <h2>Real world: Berlin Brandenburg Airport</h2>
+  <div class="slide-body"><ul><li>Berlin&#39;s new airport was due to open in 2011. It opened October 31, 2020.</li><li>Technical and planning problems, including the wiring and a complex fire-safety system, forced six opening dates to be abandoned.</li><li>Final cost: about €6 billion, roughly three times the plan.</li></ul>
+<div class="question poll" data-kind="poll" id="q2">
+  <p class="q-prompt">Which tool shows which delays push back a project&#39;s finish date?</p>
+  <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">The Balanced Scorecard</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">B</span><span class="q-text">Benchmarking</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">C</span><span class="q-text">The critical path</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
+  <p class="q-explain" hidden><strong>Why:</strong> The critical path is the chain of activities with zero slack. A delay on it moves the finish date; a delay elsewhere may not.</p>
+  <p class="q-status visually-hidden" aria-live="polite"></p>
+</div></div>
+</section>
+<section class="slide" id="s4" aria-label="Slide 4 of 19: From WBS to network">
   <p class="tag">Concept · Chapter 7</p>
   <h2>From WBS to network</h2>
   <div class="slide-body"><ul><li>Week 13&#39;s WBS lists <strong>what</strong> must be done. A network adds <strong>in what order</strong> and <strong>how long</strong>.</li><li>Each activity gets a duration and its <strong>immediate predecessors</strong>: what must finish before it can start.</li><li>Draw activities as boxes (activity-on-node) with arrows for precedence.</li><li>Cowford Green Build&#39;s net-zero retrofit of a community center:</li></ul>
 <div class="table-wrap"><table><thead><tr><th scope="col">Activity</th><th scope="col" class="num">Days</th><th scope="col">Follows</th></tr></thead><tbody><tr><th scope="row">A Permits</th><td class="num">5</td><td>Start</td></tr><tr><th scope="row">B Site prep</th><td class="num">4</td><td>A</td></tr><tr><th scope="row">C Solar panels arrive</th><td class="num">12</td><td>A</td></tr><tr><th scope="row">D Framing repair</th><td class="num">8</td><td>B</td></tr><tr><th scope="row">E Electrical rough-in</th><td class="num">6</td><td>D</td></tr><tr><th scope="row">F Install solar</th><td class="num">5</td><td>C, E</td></tr><tr><th scope="row">G Insulation and drywall</th><td class="num">7</td><td>E</td></tr><tr><th scope="row">H Final inspection</th><td class="num">2</td><td>F, G</td></tr></tbody></table></div></div>
 </section>
-<section class="slide" id="s4" aria-label="Slide 4 of 17: The critical path">
+<section class="slide" id="s5" aria-label="Slide 5 of 19: The critical path">
   <p class="tag">Concept · forward and backward pass</p>
   <h2>The critical path</h2>
   <div class="slide-body"><ol class="steps"><li class="step"><strong>Forward pass</strong>: ES = the latest EF of everything before it. EF = ES + duration.</li><li class="step">The project&#39;s length is the largest EF.</li><li class="step"><strong>Backward pass</strong>: LF = the earliest LS of everything after it. LS = LF − duration.</li><li class="step"><strong>Slack</strong> = LS − ES. Slack is how long an activity can slip without delaying the project.</li><li class="step">The <strong>critical path</strong> is the chain of zero-slack activities. Delay any of them and the project is late.</li></ol></div>
 </section>
-<section class="slide" id="s5" aria-label="Slide 5 of 17: Worked example: the retrofit">
+<section class="slide" id="s6" aria-label="Slide 6 of 19: Worked example: the retrofit">
   <p class="tag">Worked problem · Cowford Green Build</p>
   <h2>Worked example: the retrofit</h2>
   <div class="slide-body"><ol class="steps"><li class="step">Forward: A 0–5, B 5–9, C 5–17, D 9–17, E 17–23. F starts at max(17, 23) = 23, ends 28. G 23–30. H starts at max(28, 30) = 30, ends <strong>32</strong>.</li><li class="step">Backward from 32: H 30–32, G 23–30, F 25–30, E 17–23, D 9–17, C 13–25, B 5–9, A 0–5.</li><li class="step">Slack: C = 13 − 5 = <strong>8 days</strong>; F = 25 − 23 = <strong>2 days</strong>; all others 0.</li><li class="step">Critical path: <strong>A → B → D → E → G → H = 32 days.</strong> Paths: 32, 30 (through F), 24 (through C).</li></ol></div>
 </section>
-<section class="slide" id="s6" aria-label="Slide 6 of 17: The panels are late">
+<section class="slide" id="s7" aria-label="Slide 7 of 19: The panels are late">
   <p class="tag">Poll · Cowford Green Build</p>
   <h2>The panels are late</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q2">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
   <p class="q-prompt">The solar panels (C) will take 18 days instead of 12. What happens to the 32-day finish?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt" data-correct><span class="q-letter">A</span><span class="q-text">Nothing; C has 8 days of slack and uses only 6</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">B</span><span class="q-text">It moves to 38 days</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">It moves to 34 days</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">C becomes the critical path</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> The path through C grows from 24 to 30 days, still under 32. At 20 days C ties the critical path; beyond that, the project slips.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s7" aria-label="Slide 7 of 17: PERT: when durations are uncertain">
+<section class="slide" id="s8" aria-label="Slide 8 of 19: PERT: when durations are uncertain">
   <p class="tag">Concept · three time estimates</p>
   <h2>PERT: when durations are uncertain</h2>
   <div class="slide-body"><ul><li>Estimate each activity three ways: optimistic <strong>a</strong>, most likely <strong>m</strong>, pessimistic <strong>b</strong>.</li><li>Expected time <strong>tₑ = (a + 4m + b) ÷ 6</strong>. Variance <strong>σ² = ((b − a) ÷ 6)²</strong>.</li><li>Panels: a = 8, m = 11, b = 20 → tₑ = 72 ÷ 6 = <strong>12 days</strong>, σ² = (12 ÷ 6)² = <strong>4</strong>.</li><li>Project variance = the <strong>sum of the variances on the critical path</strong>. Then z = (target − expected length) ÷ σ.</li><li>Retrofit: the critical path A-B-D-E-G-H has variances 0.111 + 0.111 + 0.444 + 0.444 + 0.444 + 0.111 = 1.667, so σ = √1.667 = 1.29. Chance of finishing by day 34: z = 2 ÷ 1.29 = 1.55, about <strong>94%</strong>.</li></ul></div>
 </section>
-<section class="slide" id="s8" aria-label="Slide 8 of 17: Crashing: buying time">
+<section class="slide" id="s9" aria-label="Slide 9 of 19: Crashing: buying time">
   <p class="tag">Concept · time-cost trade-off</p>
   <h2>Crashing: buying time</h2>
   <div class="slide-body"><ul><li><strong>Crashing</strong> shortens an activity by adding money: overtime, extra crews, expedited shipping.</li><li>Rules: only crash <strong>critical</strong> activities; crash the <strong>cheapest</strong> first; one day at a time; recheck the critical path after every cut.</li><li>Stop when the next day costs <strong>more than the overhead it saves</strong>, or nothing more can be cut.</li><li>When two paths tie, look for an activity on <strong>both</strong>. One cut there shortens both paths.</li></ul></div>
 </section>
-<section class="slide" id="s9" aria-label="Slide 9 of 17: Worked example: crash the retrofit">
+<section class="slide" id="s10" aria-label="Slide 10 of 19: Worked example: crash the retrofit">
   <p class="tag">Worked problem · Cowford Green Build</p>
   <h2>Worked example: crash the retrofit</h2>
   <div class="slide-body"><p>Overhead runs $1,600 a project day. Crash costs per day: G $900 (2 days), E $1,200 (2), B $1,500 (1), D $2,000 (2), F $800 (1). C is $500 but has slack.</p>
 <ol class="steps"><li class="step">Cut G twice ($900 each): 32 → 30 days. Now the path through F also takes 30, so two paths are critical.</li><li class="step">Cut E twice ($1,200 each): 30 → 28. F is cheaper at $800, but it sits on only one of the two critical paths, so cutting it alone leaves the project at 30. E sits on both.</li><li class="step">Cut B once ($1,500): 28 → 27.</li><li class="step">Next is D at $2,000, which is more than $1,600. Stop.</li><li class="step">Spend $5,700 to save 5 × $1,600 = $8,000. <strong>Net saving $2,300 at 27 days.</strong></li></ol></div>
 </section>
-<section class="slide" id="s10" aria-label="Slide 10 of 17: Which day do you buy?">
+<section class="slide" id="s11" aria-label="Slide 11 of 19: Which day do you buy?">
   <p class="tag">Poll · Cowford Green Build</p>
   <h2>Which day do you buy?</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q3">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
   <p class="q-prompt">Why does Green Build never crash the solar panel delivery (C), even though it is the cheapest day at $500?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Shipping cannot be expedited</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">C is not critical, so a shorter C does not shorten the project</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">It costs more than the overhead</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">PERT says C is too uncertain</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> C has 8 days of slack. Paying to finish it sooner buys nothing.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s11" aria-label="Slide 11 of 17: The Balanced Scorecard">
+<section class="slide" id="s12" aria-label="Slide 12 of 19: The Balanced Scorecard">
   <p class="tag">Concept · measuring what drives results</p>
   <h2>The Balanced Scorecard</h2>
   <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Perspective</th><th scope="col">Asks</th><th scope="col">Example measure</th></tr></thead><tbody><tr><th scope="row">Learning and growth</th><td>Are our people and systems getting more capable?</td><td>Training hours per person</td></tr><tr><th scope="row">Internal process</th><td>Are our processes working?</td><td>First-contact resolution</td></tr><tr><th scope="row">Customer</th><td>Do customers value what we do?</td><td>Renewal rate</td></tr><tr><th scope="row">Financial</th><td>Does it pay?</td><td>Operating margin</td></tr></tbody></table></div>
 <ul><li>The perspectives form a chain: capability → process → customer → financial.</li><li><strong>Leading</strong> measures (training, process) predict; <strong>lagging</strong> measures (renewals, margin) report. Cutting the leading ones can make this quarter&#39;s margin look good while next year&#39;s results erode.</li><li>Any single measure can be gamed. Pair it with a <strong>balancing measure</strong>: if Cowford Logistics rewards on-time departures, also track load utilization, or trucks start leaving half-empty.</li></ul></div>
 </section>
-<section class="slide" id="s12" aria-label="Slide 12 of 17: Benchmarking">
+<section class="slide" id="s13" aria-label="Slide 13 of 19: Benchmarking">
   <p class="tag">Concept · who to compare against</p>
   <h2>Benchmarking</h2>
   <div class="slide-body"><ul><li><strong>Benchmarking</strong> compares your processes with a reference point to find gaps and borrow better practices.</li><li><strong>Competitive</strong>: against direct competitors.</li><li><strong>Functional</strong>: against the best at one function, in any industry.</li><li><strong>Internal</strong>: one unit against another unit of the same company.</li><li><strong>Reverse</strong>: ask loyal customers what they would miss most if they left. It tells you what not to cut.</li><li>Steps: plan what to measure, collect data, analyze the gap, adapt (not copy) the practice.</li></ul></div>
 </section>
-<section class="slide" id="s13" aria-label="Slide 13 of 17: PDCA and kaizen">
+<section class="slide" id="s14" aria-label="Slide 14 of 19: PDCA and kaizen">
   <p class="tag">Concept · continuous improvement</p>
   <h2>PDCA and kaizen</h2>
   <div class="slide-body"><ul><li><strong>Plan</strong>: state the problem, the baseline, the change, and the target.</li><li><strong>Do</strong>: run the change small, as a pilot.</li><li><strong>Check</strong>: compare results with the baseline. A control chart (Week 12) tells you whether the change is a real signal or noise.</li><li><strong>Act</strong>: keep it and standardize, adjust it, or drop it. Then start again.</li><li><strong>Kaizen</strong> is the habit of small, constant improvements by the people who do the work.</li><li>Improvement sticks only when it is measured. Without the Check step, it is just change.</li></ul></div>
 </section>
-<section class="slide" id="s14" aria-label="Slide 14 of 17: Which phase?">
+<section class="slide" id="s15" aria-label="Slide 15 of 19: Which phase?">
   <p class="tag">Poll · Cowford Tech Services</p>
   <h2>Which phase?</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q4">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
   <p class="q-prompt">Tech Services ran a four-week triage pilot. Its manager now plots first-contact resolution on a control chart to see whether the jump is outside the old limits. Which PDCA phase is this?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">Plan</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">B</span><span class="q-text">Do</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">C</span><span class="q-text">Check</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">Act</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> Comparing the pilot&#39;s results with the baseline, using SPC to separate signal from noise, is Check.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s15" aria-label="Slide 15 of 17: Labs: plan it, then measure it">
+<section class="slide" id="s16" aria-label="Slide 16 of 19: Real world vs. Cowford">
+  <p class="tag">Compare</p>
+  <h2>Real world vs. Cowford</h2>
+  <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Berlin airport</th><th scope="col">Cowford Green Build</th></tr></thead><tbody><tr><th scope="row">The delay</th><td>Nine years</td><td>Late panels: do they move the 32-day finish?</td></tr><tr><th scope="row">The tool</th><td>A schedule that kept slipping</td><td>Critical path A → B → D → E → G → H, 32 days</td></tr><tr><th scope="row">Buying time</th><td>About three times the planned cost</td><td>Crash to 27 days for a net saving of $2,300</td></tr></tbody></table></div></div>
+</section>
+<section class="slide" id="s17" aria-label="Slide 17 of 19: Labs: plan it, then measure it">
   <p class="tag">Lab · about 25 minutes</p>
   <h2>Labs: plan it, then measure it</h2>
-  <div class="slide-body"><p>Schedule the Green Build retrofit: change durations, watch the critical path move, find the odds of finishing on time, and decide how far to crash it. The Performance Lab and the Improvement Explorer cover the scorecard and PDCA at your own pace.</p>
+  <div class="slide-body"><p>Business question: Cowford Green Build pays $1,600 a day in overhead. How many days should it buy back by crashing the retrofit?</p>
+<p>Schedule the Green Build retrofit: change durations, watch the critical path move, find the odds of finishing on time, and decide how far to crash it. The Performance Lab and the Improvement Explorer cover the scorecard and PDCA at your own pace.</p>
 <p class="lab-link"><a class="btn-lab" href="../../../labs/w14-projects/">Open the Project Scheduling Lab</a></p></div>
 </section>
-<section class="slide" id="s16" aria-label="Slide 16 of 17: Exit question">
+<section class="slide" id="s18" aria-label="Slide 18 of 19: Exit question">
   <p class="tag">Exit question · Cowford Green Build</p>
   <h2>Exit question</h2>
-  <div class="slide-body"><div class="question poll" data-kind="poll" id="q5">
+  <div class="slide-body"><div class="question poll" data-kind="poll" id="q6">
   <p class="q-prompt">Activity F has ES = 23 and LS = 25. Which is true?</p>
   <ol class="q-options" role="list"><li><button type="button" class="q-opt"><span class="q-letter">A</span><span class="q-text">F is on the critical path</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt" data-correct><span class="q-letter">B</span><span class="q-text">F can start up to 2 days late without delaying the project</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">C</span><span class="q-text">F must be crashed</span><span class="q-mark" aria-hidden="true"></span></button></li><li><button type="button" class="q-opt"><span class="q-letter">D</span><span class="q-text">The project is 25 days long</span><span class="q-mark" aria-hidden="true"></span></button></li></ol>
   <p class="q-explain" hidden><strong>Why:</strong> Slack = LS − ES = 2 days. Zero slack would make it critical.</p>
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s17" aria-label="Slide 17 of 17: Before you go">
+<section class="slide" id="s19" aria-label="Slide 19 of 19: Before you go">
   <p class="tag">This week</p>
   <h2>Before you go</h2>
   <div class="slide-body"><ul><li>Due <strong>Sun, Apr 18</strong>, 11:59 PM ET: <strong>W14.C Concept Check</strong>, <strong>W14.D Cowford Application</strong>, and <strong>AI Lab Phase 4: Draft Recommendation and Peer Review</strong> (peer reviews). The Video Capstone is due Tue, Apr 27, in Finals Week. Canvas has the current due dates.</li><li>Next week: wrap-up and final exam review.</li></ul></div>

@@ -1,0 +1,14 @@
+/* Standalone lab frame styles for labs that do not load lab.css
+   (Week 5 and Week 6 labs): business question, worked example,
+   recommendation box. Colours match the course palette. */
+.lf{max-width:1100px;margin:16px auto;padding:16px 20px;border:1px solid #d5dbe3;border-radius:10px;background:#f6f8fb;color:#1a2433;font:inherit}
+.lf h2{margin:0 0 6px;font-size:1.15rem;color:#0E2841}
+.lf.business-q{border-left:5px solid #E97132}
+.lf .q-big{font-size:1.1rem;font-weight:700;margin:4px 0 8px}
+.lf details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.lf textarea{width:100%;min-height:6em;font:inherit;padding:10px;border:1px solid #85919b;border-radius:8px;box-sizing:border-box}
+.lf .btn{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:2px solid #d5dbe3;background:#fff;cursor:pointer;min-height:44px}
+.lf .fine{font-size:.88em;color:#56606e}
+@media (prefers-color-scheme: dark){.lf{background:#16202e;color:#e6ebf2;border-color:#2c3a4d}.lf h2{color:#c9d6ea}.lf .btn,.lf textarea{background:#0f1722;color:#e6ebf2;border-color:#2c3a4d}.lf .fine{color:#a5b0bf}}
+.lf-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.example summary::before,.lf details summary::before{content:"\25B8";margin-right:8px}.example details[open] summary::before,.lf details[open] summary::before{content:"\25BE"}

@@ -292,6 +292,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../../styles/labframe.css">
+  <script src="../../js/labframe.js" defer></script>
 </head>
 <body>
   <div class="lab-header">
@@ -301,6 +303,13 @@
   </div>
 
   <div class="container">
+
+  <section class="lf business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Cowford Coffee wants to set each day&#x27;s cold brew batch from the weather forecast. How far should it trust the temperature line?</p>
+    <p>Real world first: Zillow trusted a home-price model too far and closed Zillow Offers in 2021 after a $304 million writedown. A model only knows the conditions it learned from. Your job is to judge where Cowford Coffee&#x27;s line can be trusted.</p>
+    <details class="example"><summary>Show me an example</summary><ol class="example-steps"><li>Class example: average daily highs 70, 75, 80, 85, 90°F; cold brews per day 300, 330, 350, 390, 410.</li><li>Means: X̄ = 80°F, Ȳ = 356. Slope b = 1,400 ÷ 250 = 5.6. Intercept a = 356 − 5.6 × 80 = −92.</li><li>Line: cold brews = −92 + 5.6 × temperature.</li><li>An 88°F week: −92 + 5.6 × 88 ≈ 401 a day. A 105°F day is far outside the data, so judgment takes over.</li></ol><p class="fine">These are the class deck's numbers. Work the lab's own numbers yourself.</p></details>
+  </section>
     <!-- PHASE 1: LIVE SESSION -->
     <section class="phase-section">
       <div class="phase-badge">Phase 1: Live Session (35–45 min)</div>
@@ -470,6 +479,16 @@
   </div>
 
   <!-- Scripts -->
+
+  <section class="lf recommend" aria-labelledby="rec-h">
+    <h2 id="rec-h">Your recommendation</h2>
+    <p>Answer the business question in one or two sentences, with the number that supports it.</p>
+    <p class="fine starter">Sentence starter: “Cowford Coffee can trust the line for days between ___ and ___°F because ___. Outside that range it should ___.”</p>
+    <label for="rec" class="lf-hidden">Your recommendation</label>
+    <textarea id="rec" placeholder="Write your recommendation here"></textarea>
+    <p class="actions"><button type="button" class="btn ghost copy-rec">Copy my recommendation</button></p>
+    <p class="fine copy-note" aria-live="polite">Not saved. Copy it before you leave the page.</p>
+  </section>
   <script src="../../js/shared.js"></script>
   <script src="../../js/components.js"></script>
   <script src="js/app.js?v=20260916-checklist"></script>
