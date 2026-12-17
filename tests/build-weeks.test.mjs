@@ -87,3 +87,11 @@ test('Notion-absolutized site links come back as site links; real Notion links s
   const leak = normalize('[Key](https://app.notion.com/p/437cdc74d4ec8151897eedab11923b8d)');
   assert.throws(() => publishCheck(leak, 'leak'));
 });
+
+test('fresh Notion imports accept site routes but reject Notion document links', () => {
+  const header = 'Week: 1\nTitle: Test week\n\n## After\n\n### Labs\n\n';
+  const site = extractContent(header + '- [Lab](https://app.notion.com/labs/w1-breakeven/)');
+  assert.doesNotThrow(() => parseWeek(site, 'site lab'));
+  const leak = extractContent(header + '- [Key](https://app.notion.com/p/123)');
+  assert.throws(() => parseWeek(leak, 'Notion document'), /Publish check failed/);
+});
