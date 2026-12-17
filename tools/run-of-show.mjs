@@ -238,7 +238,7 @@ export function renderRunOfShow(plan) {
 <div class="grid">
 <div class="box"><h3>Set up</h3><ul>
 <li>Open the deck in present mode (link above). Test the remote: ${SITE}clicker/</li>
-<li>Open the board cards PDF in a second tab, or print it.</li>
+${cards.length ? '<li>Open the board cards PDF in a second tab, or print it.</li>' : ''}
 <li>Write the formulas on the side board (right).</li>
 ${workedCards.length ? `<li>Leave room for ${workedCards.length} worked problem${workedCards.length > 1 ? 's' : ''}: ${workedCards.map(([c, i]) => `card ${i}`).join(', ')}.</li>` : ''}
 <li>Students saw these questions on the week page ("Questions we will discuss"): ${SITE}weeks/w${n}/#before</li>
@@ -320,9 +320,11 @@ async function main(argv) {
     const plan = buildRunOfShow(w);
     const base = join(dir, `w${pad(w.number)}`);
     writeFileSync(`${base}-run-of-show.html`, renderRunOfShow(plan));
-    writeFileSync(`${base}-board-cards.html`, renderCards(plan));
     jobs.push({ html: `${base}-run-of-show.html`, pdf: `${base}-run-of-show.pdf` });
-    jobs.push({ html: `${base}-board-cards.html`, pdf: `${base}-board-cards.pdf`, landscape: true });
+    if (plan.cards.length) {
+      writeFileSync(`${base}-board-cards.html`, renderCards(plan));
+      jobs.push({ html: `${base}-board-cards.html`, pdf: `${base}-board-cards.pdf`, landscape: true });
+    }
     console.log(`${w.label}: ${plan.total} min, ${plan.rows.length} segments, ${plan.cards.length} cards`);
   }
   if (!argv.includes('--html-only')) await toPdf(jobs);
