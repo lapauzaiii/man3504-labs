@@ -288,6 +288,56 @@ function weekHeader(w, depth, here) {
 
 const KNOWN_BEFORE = new Set(['reading', 'things to think about', 'warmup', 'real-world case']);
 
+/* ---------- discussion callout ---------- */
+
+// What role a slide plays in the session. The run of show (tools/run-of-show.mjs)
+// uses the same labels to time the session.
+export function slideKind(s, i) {
+  const t = s.title, tag = s.tag || '';
+  if (i === 0) return 'agenda';
+  if (/^Warm-up/i.test(t)) return 'warmup';
+  if (/^Real world vs\.? Cowford/i.test(t)) return 'compare';
+  if (/^Real world:/i.test(t)) return 'realworld';
+  if (/^Season thread/i.test(t)) return 'thread';
+  if (/^Exit question/i.test(tag) || /^Exit question/i.test(t)) return 'exit';
+  if (/^Before you go/i.test(t)) return 'close';
+  if (/^Lab\b/i.test(tag) || s.body.some(b => b.type === 'lab')) return 'lab';
+  if (/^Hook/i.test(tag)) return 'hook';
+  return 'concept';
+}
+// Just the question: the slide's paragraph goes on with how to work the lab.
+export const businessQuestion = s => { const t = s.body.find(b => b.type === 'p' && /^Business question:/i.test(b.text))?.text.replace(/^Business question:\s*/i, '') || ''; const q = t.indexOf('?'); return q >= 0 ? t.slice(0, q + 1) : t; };
+export const isOnline = w => /\bonline\b/i.test(`${w.meta.session || ''} ${w.meta.dates || ''}`);
+
+// Written prompts are posed, not typed: in person they are asked in class
+// (Socratic, commit then defend); in online weeks students answer one on
+// video. Nothing on the site collects a typed answer.
+export function discussionQuestions(w) {
+  const think = (w.before['things to think about'] || []).flatMap(b => (b.type === 'ol' || b.type === 'ul') ? b.items : []);
+  const lab = w.slides.find((s, i) => slideKind(s, i) === 'lab');
+  const bq = lab ? businessQuestion(lab) : '';
+  return bq ? [...think, `Lab business question: ${bq}`] : think;
+}
+
+export function renderDiscussCallout(w) {
+  const qs = discussionQuestions(w);
+  if (!qs.length) return '';
+  const list = `<ol class="discuss-list">${qs.map(q => `<li>${inline(q)}</li>`).join('')}</ol>`;
+  const onSlides = w.slides.reduce((t, s) => t + s.body.filter(b => b.type === 'poll').length, 0);
+  if (isOnline(w)) {
+    const video = w.meta.video ? `<p class="video-submit"><strong>Where it goes:</strong> ${inline(w.meta.video)}</p>` : '';
+    return `<div class="panel discuss-callout online"><p class="callout-k">Online this week</p><h3>Answer on video</h3>
+<p>${esc(w.label)} is online, so the discussion happens on video instead of in the room. Pick <strong>one</strong> question below and record a 2 to 3 minute answer:</p>
+<ul class="video-recipe"><li><strong>Your answer</strong>, stated in one sentence.</li><li><strong>Your reason</strong>: the number, step, or idea from this week that backs it up.</li><li><strong>One example</strong> from a Cowford subsidiary or a real business.</li></ul>
+${list}${video}
+<p class="fine">Talk it through the way you would in class. No script, no slides, and your face or your voice is fine. The questions in the class deck are for checking yourself as you go.</p></div>`;
+  }
+  return `<div class="panel discuss-callout"><p class="callout-k">In class this week</p><h3>Questions we will discuss</h3>
+<p>Class runs on discussion, not lecture. Come with an answer <strong>and a reason</strong> for each question below. Expect to be called on, and expect "why?" or "how would you know?" as the follow-up. There is nothing to type or submit.</p>
+${list}
+<p class="fine">In the room we vote first, then defend. ${onSlides ? `About ${onSlides} more questions come up on the slides.` : ''} If you miss class, the class deck walks through the same questions with the reasoning.</p></div>`;
+}
+
 // The same six-step path on every teaching week, so students always know
 // what comes next: Canvas reading, Before, class, lab, After, graded work.
 // Weeks without a class deck or a reading (Week 0, review weeks, Finals) skip it.
@@ -297,7 +347,7 @@ export function weekPath(w) {
   const labLink = w.meta.lab ? inline(w.meta.lab) : '';
   const items = [
     ['Read', `W${n}.A Reading in Canvas`],
-    ['Prepare', `<a href="#before">Before class</a>: ${w.before['real-world case'] ? 'the real-world case, ' : ''}things to think about, and the warm-up`],
+    ['Prepare', `<a href="#before">Before class</a>: ${w.before['real-world case'] ? 'the real-world case, ' : ''}${isOnline(w) ? 'the questions to answer on video' : 'the questions we will discuss'}, and the warm-up`],
     ['Class', `<a href="present/">Class deck</a>, in the room or on your own`],
     labLink ? ['Lab', labLink] : null,
     ['Review', `<a href="#after">After class</a>: the Weekly Recap and practice questions`],
@@ -313,7 +363,8 @@ export function renderHub(w) {
   const panel = (title, html, extra = '') => `<div class="panel"><h3>${inline(title)}</h3>${html}${extra}</div>`;
   const beforeParts = [];
   if (b.reading) beforeParts.push(panel('Reading', b.reading.map(renderBlock).join('')));
-  if (b['things to think about']) beforeParts.push(panel('Things to think about', b['things to think about'].map(renderBlock).join(''), '<p class="fine">Bring your answers to class. We start with them.</p>'));
+  const callout = renderDiscussCallout(w);
+  if (b['things to think about'] && !callout) beforeParts.push(panel('Things to think about', b['things to think about'].map(renderBlock).join('')));
   const extraBefore = Object.entries(b).filter(([k]) => !KNOWN_BEFORE.has(k)).map(([k, bs]) => panel(w.beforeTitles?.[k] || k, bs.map(renderBlock).join('')));
   const outline = w.slides.map((s, i) => `<li><a href="present/#s${i + 1}">${inline(s.title)}</a></li>`).join('');
   const due = w.meta.dueList || [];
@@ -342,6 +393,7 @@ export function renderHub(w) {
   <section id="before" class="phase" aria-labelledby="before-h">
     <h2 id="before-h"><span class="phase-num">1</span> Before class</h2>
     ${b['real-world case'] ? `<div class="panel real-case"><h3>Real-world case</h3>${b['real-world case'].map(renderBlock).join('')}</div>` : ''}
+    ${callout}
     ${beforeParts.length ? `<div class="grid-2">${beforeParts.join('')}</div>` : ''}
     ${extraBefore.join('')}
     ${b.warmup ? `<div class="panel"><h3>Warm-up</h3><p class="fine">Self-check. Ungraded, and nothing is saved or submitted.</p>${renderQuestion(b.warmup, 'selfcheck')}</div>` : ''}

@@ -207,3 +207,13 @@ body.presenting .lola-note { display: none; }
 .week-path .path-k { display: block; font-weight: 700; color: var(--navy-2); }
 .week-path .path-k::before { content: counter(path) ". "; color: var(--orange); }
 .panel.real-case { border-left: 5px solid var(--navy-2); }
+
+/* Discussion callout: posed questions, answered in class or on video (no typed answers) */
+.panel.discuss-callout { border-left: 5px solid var(--orange); background: var(--bg); }
+.panel.discuss-callout.online { border-left-color: var(--navy-2); }
+.discuss-callout .callout-k { margin: 0 0 2px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--orange); }
+.discuss-callout.online .callout-k { color: var(--navy-2); }
+.discuss-list { padding-left: 1.4em; }
+.discuss-list li { margin: 6px 0; font-weight: 600; }
+.video-recipe { padding-left: 1.2em; }
+.video-submit { background: var(--bg-soft); border-radius: 8px; padding: 8px 12px; }
