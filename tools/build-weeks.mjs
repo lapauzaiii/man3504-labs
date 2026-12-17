@@ -45,12 +45,14 @@ export function publishCheck(text, label = 'content') {
 // A cell is numeric when it is only figures, currency, signs, and units such as % or pts.
 const isNum = c => /^[\s*$€\-−+(]*[\d.,]+[\s%)*]*(pts?|lb|cases|units)?\s*$/.test(String(c ?? '').trim());
 
+export function normalizeSiteLinks(text) {
+  return text.replace(/\]\(https:\/\/(?:app\.notion\.com|www\.notion\.so)\/((?:labs|weeks|clicker|archive|assets)\/[^)]*)\)/g, '](/$1)');
+}
+
 export function normalize(raw) {
-  return raw
+  return normalizeSiteLinks(raw)
     .replace(/\r\n/g, '\n')
     .replace(/<page\b[^>]*>[\s\S]*?<\/page>/g, '')
-    // Notion stores a site link such as /labs/w1-breakeven/ as an absolute Notion URL; turn it back.
-    .replace(/\]\(https:\/\/(?:app\.notion\.com|www\.notion\.so)\/((?:labs|weeks|clicker|archive|assets)\/[^)]*)\)/g, '](/$1)')
     .replace(/<br\s*\/?>/g, '\n')
     .replace(/<\/?(b|strong)>/g, '**')
     .replace(/<\/?(i|em)>/g, '*')
@@ -313,7 +315,7 @@ export function renderHub(w) {
   const afterParts = [];
   if (w.after.recap.length) afterParts.push(panel(`Weekly Recap`, `<p>One page with the big ideas, key terms, formulas, common mistakes, and what you should be able to do. Print it or keep it open while you study.</p><p class="actions"><a class="btn" href="recap/">Open the ${esc(w.label)} Recap</a></p>`));
   for (const x of w.after.extra) afterParts.push(panel(x.title, x.blocks.map(renderBlock).join('')));
-  if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Nothing is saved or submitted.</p>`));
+  if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Some workspaces save progress locally in your browser, and graded submissions go through Canvas.</p>`));
   const body = `${weekHeader(w, 2, 'Week hub')}
 <nav class="phase-tabs" aria-label="Phases"><a href="#before">Before class</a><a href="#during">During class</a><a href="#after">After class</a></nav>
 <main id="main" class="hub">

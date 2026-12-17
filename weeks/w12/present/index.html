@@ -28,7 +28,7 @@
 <section class="slide title-slide" id="s1" aria-label="Slide 1 of 18: Statistical process control">
   <p class="tag">Week 12 · 75 minutes</p>
   <h2>Statistical process control</h2>
-  <div class="slide-body"><ol><li>Two kinds of variation</li><li>Tampering: why &quot;fixing&quot; a stable process makes it worse</li><li>X-bar and R charts, step by step</li><li>Reading the chart: the Western Electric rules</li><li>Control limits vs. specification limits</li><li>Attribute charts: p and c</li><li>Live challenge, lab, and exit question</li></ol></div>
+  <div class="slide-body"><ol><li>Two kinds of variation</li><li>Tampering: why &quot;fixing&quot; a stable process makes it worse</li><li>X-bar and R charts, step by step</li><li>Reading the chart: four course signal rules</li><li>Control limits vs. specification limits</li><li>Attribute charts: p and c</li><li>Live challenge, lab, and exit question</li></ol></div>
 </section>
 <section class="slide" id="s2" aria-label="Slide 2 of 18: Warm-up debrief">
   <p class="tag">Before class · Cowford Bakery</p>
@@ -72,7 +72,7 @@
   <p class="tag">Worked problem · Cowford Coffee</p>
   <h2>Worked example: cold brew fill</h2>
   <div class="slide-body"><p>Cowford Coffee checks four 12-oz cold brews every hour. Hour 1 pours 11.97, 12.04, 12.07, and 12.00 oz. Five hours of means: 12.02, 11.98, 12.00, 12.06, 11.99. Ranges: 0.10, 0.08, 0.12, 0.10, 0.10.</p>
-<ol class="steps"><li class="step">Hour 1: X̄ = 48.08 ÷ 4 = <strong>12.02</strong>; R = 12.07 − 11.97 = <strong>0.10</strong></li><li class="step">X̿ = 60.05 ÷ 5 = <strong>12.01</strong>; R̄ = 0.50 ÷ 5 = <strong>0.10</strong></li><li class="step">R chart: lower 0, upper 2.282 × 0.10 = <strong>0.228</strong>. Every range is inside.</li><li class="step">X-bar chart: 12.01 ± 0.729 × 0.10 = <strong>11.937 to 12.083</strong>. Every mean is inside.</li><li class="step">Both charts are in control. The 12.06 hour looks high, but it is noise. Leave the process alone.</li></ol></div>
+<ol class="steps"><li class="step">Hour 1: X̄ = 48.08 ÷ 4 = <strong>12.02</strong>; R = 12.07 − 11.97 = <strong>0.10</strong></li><li class="step">X̿ = 60.05 ÷ 5 = <strong>12.01</strong>; R̄ = 0.50 ÷ 5 = <strong>0.10</strong></li><li class="step">R chart: lower 0, upper 2.282 × 0.10 = <strong>0.228</strong>. Every range is inside.</li><li class="step">X-bar chart: 12.01 ± 0.729 × 0.10 = <strong>11.937 to 12.083</strong>. Every mean is inside.</li><li class="step">No point in these five illustrative subgroups crosses either chart’s limits. Treat this as a provisional baseline and collect more subgroups before concluding the process is stable. Check for patterns as data accumulate.</li></ol></div>
 </section>
 <section class="slide" id="s8" aria-label="Slide 8 of 18: Hour six">
   <p class="tag">Poll · Cowford Coffee</p>
@@ -84,11 +84,11 @@
   <p class="q-status visually-hidden" aria-live="polite"></p>
 </div></div>
 </section>
-<section class="slide" id="s9" aria-label="Slide 9 of 18: Reading the chart: Western Electric rules">
+<section class="slide" id="s9" aria-label="Slide 9 of 18: Reading the chart: four course signal rules">
   <p class="tag">Concept · signals inside the limits</p>
-  <h2>Reading the chart: Western Electric rules</h2>
+  <h2>Reading the chart: four course signal rules</h2>
   <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Rule</th><th scope="col">Pattern</th><th scope="col">Likely meaning</th></tr></thead><tbody><tr><th scope="row">1</th><td>One point beyond a control limit</td><td>Something happened; investigate now</td></tr><tr><th scope="row">2</th><td>8 or more in a row on one side of the center line</td><td>The mean has shifted and stayed shifted</td></tr><tr><th scope="row">3</th><td>6 or more in a row rising or falling</td><td>Gradual drift: wear, temperature, fatigue</td></tr><tr><th scope="row">4</th><td>2 of 3 in a row in the outer third, same side</td><td>Early warning near a limit</td></tr></tbody></table></div>
-<ul><li>Suspiciously <strong>little</strong> variation can be a signal too, often of data being written down rather than measured.</li></ul></div>
+<ul><li>Suspiciously <strong>little</strong> variation can be a signal too, often of data being written down rather than measured.</li><li>We use this numbering in course exercises. The six-point trend test is separate from the Western Electric zone tests in <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm" target="_blank" rel="noopener">NIST’s control-chart guidance</a>. Investigate favorable signals too, so the team can identify and sustain improvements.</li></ul></div>
 </section>
 <section class="slide" id="s10" aria-label="Slide 10 of 18: Control limits vs. specification limits">
   <p class="tag">Concept · the most common mix-up</p>
