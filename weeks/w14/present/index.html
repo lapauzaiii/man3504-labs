@@ -69,7 +69,7 @@
 <section class="slide" id="s7" aria-label="Slide 7 of 17: PERT: when durations are uncertain">
   <p class="tag">Concept · three time estimates</p>
   <h2>PERT: when durations are uncertain</h2>
-  <div class="slide-body"><ul><li>Estimate each activity three ways: optimistic <strong>a</strong>, most likely <strong>m</strong>, pessimistic <strong>b</strong>.</li><li>Expected time <strong>tₑ = (a + 4m + b) ÷ 6</strong>. Variance <strong>σ² = ((b − a) ÷ 6)²</strong>.</li><li>Panels: a = 8, m = 11, b = 20 → tₑ = 72 ÷ 6 = <strong>12 days</strong>, σ² = (12 ÷ 6)² = <strong>4</strong>.</li><li>Project variance = the <strong>sum of the variances on the critical path</strong>. Then z = (target − expected length) ÷ σ.</li><li>Retrofit: critical-path variance = 1.667, σ = 1.29. Chance of finishing by day 34: z = 2 ÷ 1.29 = 1.55, about <strong>94%</strong>.</li></ul></div>
+  <div class="slide-body"><ul><li>Estimate each activity three ways: optimistic <strong>a</strong>, most likely <strong>m</strong>, pessimistic <strong>b</strong>.</li><li>Expected time <strong>tₑ = (a + 4m + b) ÷ 6</strong>. Variance <strong>σ² = ((b − a) ÷ 6)²</strong>.</li><li>Panels: a = 8, m = 11, b = 20 → tₑ = 72 ÷ 6 = <strong>12 days</strong>, σ² = (12 ÷ 6)² = <strong>4</strong>.</li><li>Project variance = the <strong>sum of the variances on the critical path</strong>. Then z = (target − expected length) ÷ σ.</li><li>Retrofit: the critical path A-B-D-E-G-H has variances 0.111 + 0.111 + 0.444 + 0.444 + 0.444 + 0.111 = 1.667, so σ = √1.667 = 1.29. Chance of finishing by day 34: z = 2 ÷ 1.29 = 1.55, about <strong>94%</strong>.</li></ul></div>
 </section>
 <section class="slide" id="s8" aria-label="Slide 8 of 17: Crashing: buying time">
   <p class="tag">Concept · time-cost trade-off</p>
@@ -79,8 +79,8 @@
 <section class="slide" id="s9" aria-label="Slide 9 of 17: Worked example: crash the retrofit">
   <p class="tag">Worked problem · Cowford Green Build</p>
   <h2>Worked example: crash the retrofit</h2>
-  <div class="slide-body"><p>Overhead runs $1,600 a project day. Crash costs per day: G $900 (2 days), E $1,200 (2), B $1,500 (1), D $2,000 (2). C is $500 but has slack.</p>
-<ol class="steps"><li class="step">Cut G twice ($900 each): 32 → 30 days. Now the path through F also takes 30, so two paths are critical.</li><li class="step">Cut E twice ($1,200 each, on both paths): 30 → 28.</li><li class="step">Cut B once ($1,500): 28 → 27.</li><li class="step">Next is D at $2,000, which is more than $1,600. Stop.</li><li class="step">Spend $5,700 to save 5 × $1,600 = $8,000. <strong>Net saving $2,300 at 27 days.</strong></li></ol></div>
+  <div class="slide-body"><p>Overhead runs $1,600 a project day. Crash costs per day: G $900 (2 days), E $1,200 (2), B $1,500 (1), D $2,000 (2), F $800 (1). C is $500 but has slack.</p>
+<ol class="steps"><li class="step">Cut G twice ($900 each): 32 → 30 days. Now the path through F also takes 30, so two paths are critical.</li><li class="step">Cut E twice ($1,200 each): 30 → 28. F is cheaper at $800, but it sits on only one of the two critical paths, so cutting it alone leaves the project at 30. E sits on both.</li><li class="step">Cut B once ($1,500): 28 → 27.</li><li class="step">Next is D at $2,000, which is more than $1,600. Stop.</li><li class="step">Spend $5,700 to save 5 × $1,600 = $8,000. <strong>Net saving $2,300 at 27 days.</strong></li></ol></div>
 </section>
 <section class="slide" id="s10" aria-label="Slide 10 of 17: Which day do you buy?">
   <p class="tag">Poll · Cowford Green Build</p>
@@ -96,7 +96,7 @@
   <p class="tag">Concept · measuring what drives results</p>
   <h2>The Balanced Scorecard</h2>
   <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Perspective</th><th scope="col">Asks</th><th scope="col">Example measure</th></tr></thead><tbody><tr><th scope="row">Learning and growth</th><td>Are our people and systems getting more capable?</td><td>Training hours per person</td></tr><tr><th scope="row">Internal process</th><td>Are our processes working?</td><td>First-contact resolution</td></tr><tr><th scope="row">Customer</th><td>Do customers value what we do?</td><td>Renewal rate</td></tr><tr><th scope="row">Financial</th><td>Does it pay?</td><td>Operating margin</td></tr></tbody></table></div>
-<ul><li>The perspectives form a chain: capability → process → customer → financial.</li><li><strong>Leading</strong> measures (training, process) predict; <strong>lagging</strong> measures (renewals, margin) report. Cutting the leading ones can make this quarter&#39;s margin look good while next year&#39;s results erode.</li></ul></div>
+<ul><li>The perspectives form a chain: capability → process → customer → financial.</li><li><strong>Leading</strong> measures (training, process) predict; <strong>lagging</strong> measures (renewals, margin) report. Cutting the leading ones can make this quarter&#39;s margin look good while next year&#39;s results erode.</li><li>Any single measure can be gamed. Pair it with a <strong>balancing measure</strong>: if Cowford Logistics rewards on-time departures, also track load utilization, or trucks start leaving half-empty.</li></ul></div>
 </section>
 <section class="slide" id="s12" aria-label="Slide 12 of 17: Benchmarking">
   <p class="tag">Concept · who to compare against</p>
