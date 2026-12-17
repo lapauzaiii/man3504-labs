@@ -16,15 +16,17 @@
     reset:'<path d="M3 12a9 9 0 1 0 3-7M3 3v6h6"/>'
   };
   const button = (id,label,icon) => `<button class="tool" id="${id}" type="button" title="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[icon]}</svg>${label}</button>`;
-  const fields = lesson.sections.flatMap(s => s.fields);
+  // Written-response prompts are posed for class discussion, not typed in:
+  // only numbers, short data entries, and choices are kept as inputs.
+  const fields = lesson.sections.flatMap(s => s.fields).filter(f => f[2] !== 'textarea');
   document.title = `Week ${lesson.week}: ${lesson.title} | MAN3504`;
   document.getElementById('title').textContent = `Week ${lesson.week}: ${lesson.title}`;
   document.getElementById('subtitle').textContent = `${lesson.company} | Classroom Lab | Ungraded`;
   const home = document.querySelector('.lab-home-link');
   if (home) { home.href = `../../weeks/w${String(lesson.week).padStart(2, '0')}/`; home.textContent = `← Week ${lesson.week}`; home.setAttribute('aria-label', `Back to the Week ${lesson.week} page`); }
   const field = ([id,label,type,options]) => {
-    const start = `<div class="field ${type === 'textarea' ? 'wide' : ''}"><label for="${id}">${esc(label)}</label>`;
-    if (type === 'textarea') return start + `<textarea id="${id}" name="${id}" maxlength="10000"></textarea></div>`;
+    if (type === 'textarea') return `<div class="field wide discuss"><p class="discuss-q"><span class="discuss-tag">Discuss in class</span> ${esc(label)}</p></div>`;
+    const start = `<div class="field"><label for="${id}">${esc(label)}</label>`;
     if (type === 'select') return start + `<select id="${id}" name="${id}"><option value="">Select a decision</option>${options.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
     return start + `<input id="${id}" name="${id}" type="${type}" ${type === 'number' ? 'step="any"' : 'maxlength="1000"'}></div>`;
   };

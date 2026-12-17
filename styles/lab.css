@@ -47,7 +47,6 @@ input[type="number"] { font: inherit; padding: 8px 10px; border: 1px solid var(-
 .predict-feedback.is-wrong { border-left-color: var(--bad, #b3261e); }
 .example-steps { margin: 8px 0 0; padding-left: 1.2em; }
 .example-steps li { margin: 4px 0; }
-.recommend textarea { width: 100%; min-height: 6em; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); box-sizing: border-box; }
 .recommend .starter { font-style: italic; }
 @media (max-width: 520px) {
   .predict .choices .btn, .scenario-pick .btn { flex: 1 1 100%; text-align: left; }

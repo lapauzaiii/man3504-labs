@@ -1,6 +1,6 @@
-/* Shared lab frame: "predict first" checks with explanatory feedback and a
-   recommendation box. Nothing is stored or sent; the copy button only puts
-   the student's own text on their clipboard. */
+/* Shared lab frame: "predict first" checks with explanatory feedback.
+   Nothing is stored or sent. Written answers are not collected in the labs;
+   the closing question is posed for discussion in class instead. */
 (() => {
   'use strict';
   document.querySelectorAll('.predict').forEach(box => {
@@ -17,16 +17,4 @@
     });
   });
 
-  document.querySelectorAll('.recommend').forEach(box => {
-    const ta = box.querySelector('textarea');
-    const btn = box.querySelector('.copy-rec');
-    const note = box.querySelector('.copy-note');
-    if (!ta || !btn) return;
-    btn.addEventListener('click', async () => {
-      const text = ta.value.trim();
-      if (!text) { note.textContent = 'Write your recommendation first.'; return; }
-      try { await navigator.clipboard.writeText(text); note.textContent = 'Copied. Paste it into your notes or the Canvas quiz if it asks.'; }
-      catch { ta.select(); note.textContent = 'Select the text and copy it yourself.'; }
-    });
-  });
 })();

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -124,6 +124,7 @@ test('every teaching week pairs a real-world case with Cowford, and every lab op
   const frames = (await_ => { const src = readFileSync(join(ROOT, 'js/classroom-frames.js'), 'utf8'); new Function('window', src)(globalThis.window); return globalThis.window.CLASSROOM_FRAMES; })();
   for (const l of labs) {
     const html = readFileSync(join(ROOT, `labs/${l}/index.html`), 'utf8');
+    assert.doesNotMatch(html, /<textarea/i, `${l}: written answers are posed for class, not typed`);
     const slug = (html.match(/data-case="([^"]+)"/) || [])[1];
     if (slug) {
       const f = frames[slug];
@@ -132,8 +133,18 @@ test('every teaching week pairs a real-world case with Cowford, and every lab op
       assert.match(html, /classroom-frames\.js[\s\S]*classroom\.js[\s\S]*labframe\.js/, `${l}: script order`);
     } else {
       assert.match(html, /class="[^"]*business-q/, `${l}: business question panel`);
-      assert.match(html, /class="[^"]*recommend/, `${l}: recommendation box`);
+      assert.match(html, /Be ready to answer in class/, `${l}: closing discussion question`);
       assert.match(html, /labframe\.js/, `${l}: labframe script`);
     }
   }
+});
+
+test('no lab asks students to type a written answer; classroom prompts render as discussion questions', () => {
+  for (const dir of readdirSync(join(ROOT, 'labs'))) {
+    const p = join(ROOT, 'labs', dir, 'index.html');
+    if (existsSync(p)) assert.doesNotMatch(readFileSync(p, 'utf8'), /<textarea/i, `${dir}: has a text box`);
+  }
+  const js = readFileSync(join(ROOT, 'js/classroom.js'), 'utf8');
+  assert.doesNotMatch(js, /<textarea/, 'classroom.js should not render text boxes');
+  assert.match(js, /Discuss in class/);
 });
