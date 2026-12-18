@@ -319,23 +319,31 @@ export function discussionQuestions(w) {
   return bq ? [...think, `Lab business question: ${bq}`] : think;
 }
 
+// The online section posts a graded video discussion every week except the
+// Midterm and Finals weeks (Label: Midterm Week / Finals Week, or Video: none).
+// Weeks 1 and 2 are online for every section, so all students post one.
+export const hasVideoDiscussion = w => !/^none$/i.test(w.meta.video || '') && !/midterm|final/i.test(`${w.meta.label || ''}`) && w.number !== 7 && discussionQuestions(w).length > 0;
+const videoWhere = w => w.meta.video && !/^none$/i.test(w.meta.video) ? inline(w.meta.video) : `Post it in the <strong>Week ${w.number} Video Discussion</strong> in Canvas. Canvas has the prompt, points, and due date.`;
+const videoRecipe = `<ul class="video-recipe"><li><strong>Your answer</strong>, stated in one sentence.</li><li><strong>Your reason</strong>: the number, step, or idea from this week that backs it up.</li><li><strong>One example</strong> from a Cowford subsidiary or a real business.</li></ul>`;
+
 export function renderDiscussCallout(w) {
   const qs = discussionQuestions(w);
   if (!qs.length) return '';
   const list = `<ol class="discuss-list">${qs.map(q => `<li>${inline(q)}</li>`).join('')}</ol>`;
   const onSlides = w.slides.reduce((t, s) => t + s.body.filter(b => b.type === 'poll').length, 0);
   if (isOnline(w)) {
-    const video = w.meta.video ? `<p class="video-submit"><strong>Where it goes:</strong> ${inline(w.meta.video)}</p>` : '';
-    return `<div class="panel discuss-callout online"><p class="callout-k">Online this week</p><h3>Answer on video</h3>
-<p>${esc(w.label)} is online, so the discussion happens on video instead of in the room. Pick <strong>one</strong> question below and record a 2 to 3 minute answer:</p>
-<ul class="video-recipe"><li><strong>Your answer</strong>, stated in one sentence.</li><li><strong>Your reason</strong>: the number, step, or idea from this week that backs it up.</li><li><strong>One example</strong> from a Cowford subsidiary or a real business.</li></ul>
-${list}${video}
-<p class="fine">Talk it through the way you would in class. No script, no slides, and your face or your voice is fine. The questions in the class deck are for checking yourself as you go.</p></div>`;
+    return `<div class="panel discuss-callout online"><p class="callout-k">Online this week · every section</p><h3>Graded video discussion</h3>
+<p>${esc(w.label)} is online for everyone, so the discussion happens on video instead of in the room. Pick <strong>one</strong> question below and record a 2 to 3 minute answer:</p>
+${videoRecipe}${list}<p class="video-submit"><strong>Where it goes:</strong> ${videoWhere(w)}</p>
+<p class="fine">Talk it through the way you would in class. No script and no slides; your face or your voice is fine. The questions in the class deck are for checking yourself as you go.</p></div>`;
   }
+  const online = hasVideoDiscussion(w)
+    ? `<div class="online-section"><p class="callout-k">Online section</p><p>Your discussion this week is a <strong>graded video</strong>. Pick one question above and record a 2 to 3 minute answer: your answer in one sentence, your reason, and one example from Cowford or a real business. ${videoWhere(w)}</p></div>`
+    : '';
   return `<div class="panel discuss-callout"><p class="callout-k">In class this week</p><h3>Questions we will discuss</h3>
 <p>Class runs on discussion, not lecture. Come with an answer <strong>and a reason</strong> for each question below. Expect to be called on, and expect "why?" or "how would you know?" as the follow-up. There is nothing to type or submit.</p>
 ${list}
-<p class="fine">In the room we vote first, then defend. ${onSlides ? `About ${onSlides} more questions come up on the slides.` : ''} If you miss class, the class deck walks through the same questions with the reasoning.</p></div>`;
+<p class="fine">In the room we vote first, then defend. ${onSlides ? `About ${onSlides} more questions come up on the slides.` : ''} If you miss class, the class deck walks through the same questions with the reasoning.</p>${online}</div>`;
 }
 
 // The same six-step path on every teaching week, so students always know
@@ -347,7 +355,7 @@ export function weekPath(w) {
   const labLink = w.meta.lab ? inline(w.meta.lab) : '';
   const items = [
     ['Read', `W${n}.A Reading in Canvas`],
-    ['Prepare', `<a href="#before">Before class</a>: ${w.before['real-world case'] ? 'the real-world case, ' : ''}${isOnline(w) ? 'the questions to answer on video' : 'the questions we will discuss'}, and the warm-up`],
+    ['Prepare', `<a href="#before">Before class</a>: ${w.before['real-world case'] ? 'the real-world case, ' : ''}${isOnline(w) ? 'the questions for your graded video' : 'the questions we will discuss (online section: your graded video)'}, and the warm-up`],
     ['Class', `<a href="present/">Class deck</a>, in the room or on your own`],
     labLink ? ['Lab', labLink] : null,
     ['Review', `<a href="#after">After class</a>: the Weekly Recap and practice questions`],

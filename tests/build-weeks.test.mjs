@@ -159,8 +159,12 @@ test('Week hubs pose discussion questions instead of collecting typed answers', 
   assert.match(hub3, /Lab business question: should Cowford Logistics buy a second sorter, or can it get there by exploiting the one it has\?<\/li>/);
   const hub1 = readFileSync(join(out, 'weeks/w01/index.html'), 'utf8');
   assert.match(hub1, /discuss-callout online/);
-  assert.match(hub1, /Answer on video/);
-  assert.match(hub1, /Video Discussion 1/);
+  assert.match(hub1, /Graded video discussion/);
+  assert.match(hub1, /Week 1 Video Discussion/);
+  assert.match(hub3, /class="online-section"/, 'online section gets a graded video every regular week');
+  assert.match(hub3, /Week 3 Video Discussion/);
+  for (const n of ['07', '16']) assert.doesNotMatch(readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8'), /online-section|Video Discussion<\/strong>/, `no weekly video in Week ${n}`);
+  for (const n of ['04', '05', '06', '08', '09', '10', '11', '12', '13', '14', '15']) assert.match(readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8'), /class="online-section"/, `Week ${n} has the online-section video`);
   for (const f of readdirSync(join(out, 'weeks')).filter(d => /^w\d\d$/.test(d))) {
     const hub = readFileSync(join(out, 'weeks', f, 'index.html'), 'utf8');
     assert.doesNotMatch(hub, /<textarea|type="text"/, `${f} hub has no typed-answer boxes`);
