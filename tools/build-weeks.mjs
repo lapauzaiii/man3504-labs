@@ -375,7 +375,8 @@ export function renderHub(w) {
   if (b['things to think about'] && !callout) beforeParts.push(panel('Things to think about', b['things to think about'].map(renderBlock).join('')));
   const extraBefore = Object.entries(b).filter(([k]) => !KNOWN_BEFORE.has(k)).map(([k, bs]) => panel(w.beforeTitles?.[k] || k, bs.map(renderBlock).join('')));
   const outline = w.slides.map((s, i) => `<li><a href="present/#s${i + 1}">${inline(s.title)}</a></li>`).join('');
-  const due = w.meta.dueList || [];
+  const due = [...(w.meta.dueList || [])];
+  if (hasVideoDiscussion(w)) due.push(isOnline(w) ? `**Week ${w.number} Video Discussion** (every section; Canvas has the due date)` : `Online section only: **Week ${w.number} Video Discussion** (Canvas has the due date)`);
   const graded = due.length
     ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul><p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
     : `<div class="panel graded"><h3>Graded work this week</h3><p>Nothing is due this week.</p></div>`;
