@@ -14,7 +14,7 @@ The eight subsidiaries are Bakery, Coffee, Fitness, Brewery, Medical Supply, Log
 | --- | --- | --- | --- |
 | 1–3 | Foundations, Process Design, Capacity | No lab yet | Directory placeholders |
 | 4 | Cowford Coffee Quantitative Forecasting | `labs/w4-forecasting/` | Classroom forecasting workspace |
-| 4 | Netflix Excel Assignment | `labs/w4-netflix/` | Assignment support; Starbucks template retained |
+| 4 | Archived Fall Netflix Excel activity | `labs/w4-netflix/` | Fall reference and Starbucks template |
 | 5 | Qualitative and Regression Forecasting | `labs/w5-forecasting/` | Explorers and practice |
 | 6 | Operations Planning | `labs/w6-mrp/` | Aggregate planning, sequencing, MRP and CPM/PERT |
 | 7 | Midterm Preparation | `labs/midterm-prep/` | Separate practice review, in week order |
@@ -34,7 +34,7 @@ The eight subsidiaries are Bakery, Coffee, Fitness, Brewery, Medical Supply, Log
 | 16 | Final Review Explorer (self-paced) | `labs/final-review/explorer/` | Brewery canning line; 19 checked practice calculations; stores nothing |
 | 16 | In-Class Session: Putting the Semester Together | `labs/w16-session/` | Present or read mode; practice rounds with reveals |
 
-Classroom labs and midterm review are ungraded. The Netflix page retains assignment instructions and its past Fall 2026 deadline. Canvas is authoritative for submissions, grades and current deadlines. Both Week 4 resources remain available; Notion records a next-semester review of their overlap.
+Classroom labs and midterm review are ungraded. The active Spring Week 4 route is the Cowford Forecasting Lab. Canvas is authoritative for submissions, grades and current deadlines.
 
 ## Student and Instructor Materials
 

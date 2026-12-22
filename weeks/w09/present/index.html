@@ -80,12 +80,12 @@
 <section class="slide" id="s8" aria-label="Slide 8 of 20: When to order: the reorder point">
   <p class="tag">Concept</p>
   <h2>When to order: the reorder point</h2>
-  <div class="slide-body"><ul><li>EOQ answers <strong>how much</strong>. The reorder point (ROP) answers <strong>when</strong>.</li><li>With steady demand, ROP = daily demand × lead time (in days). That is the demand you expect while the order is on its way.</li><li>Cowford Coffee uses 50 sleeves a day (12,500 ÷ 250 days) and the supplier takes 4 days: ROP = 50 × 4 = <strong>200 sleeves</strong>.</li><li>Order 500 sleeves every time the count drops to 200.</li></ul></div>
+  <div class="slide-body"><ul><li>EOQ answers <strong>how much</strong>. The reorder point (ROP) answers <strong>when</strong>.</li><li>With steady demand, ROP = daily demand × lead time (in days). That is the demand you expect while the order is on its way.</li><li>Cowford Coffee uses 50 sleeves a day (12,500 ÷ 250 days) and the supplier takes 4 days: ROP = 50 × 4 = <strong>200 sleeves</strong>.</li><li>Order 500 sleeves when inventory position is at or below 200. Inventory position = on hand + on order − backorders. With 180 sleeves on hand, 50 already on order and no backorders, the position is 230, so wait.</li></ul></div>
 </section>
 <section class="slide" id="s9" aria-label="Slide 9 of 20: Safety stock">
   <p class="tag">Concept · service level</p>
   <h2>Safety stock</h2>
-  <div class="slide-body"><ul><li>Real demand varies. Safety stock covers demand above average during the lead time.</li><li><strong>σ</strong> (sigma) is the standard deviation of daily demand: how far a typical day lands from the average.</li><li>Safety stock = z × σ(daily demand) × √(lead time in days). ROP = daily demand × lead time + safety stock.</li><li><strong>z</strong> comes from the service level: 90% → 1.28, 95% → 1.65, 99% → 2.33.</li><li>No σ? Use Week 4&#39;s MAD: <strong>σ ≈ 1.25 × MAD</strong>.</li><li>Higher service level means more safety stock and higher holding cost.</li></ul></div>
+  <div class="slide-body"><ul><li>Real demand varies. Safety stock covers demand above average during the lead time.</li><li><strong>σ</strong> (sigma) is the standard deviation of daily demand: how far a typical day lands from the average.</li><li>Safety stock = z × σ(daily demand) × √(lead time in days). ROP = daily demand × lead time + safety stock.</li><li><strong>z</strong> comes from the service level: 90% → 1.28, 95% → 1.65, 99% → 2.33.</li><li>With fixed lead time and independent daily demand or forecast errors, use the square-root rule above. For approximately centered, normal forecast errors, estimate σ as <strong>1.25 × MAD</strong> using the same time unit. Variable lead time needs a different variability calculation.</li><li>Higher service level means more safety stock and higher holding cost.</li></ul></div>
 </section>
 <section class="slide" id="s10" aria-label="Slide 10 of 20: Worked example: protect the sleeves">
   <p class="tag">Worked problem · Cowford Coffee</p>
@@ -106,7 +106,7 @@
 <section class="slide" id="s12" aria-label="Slide 12 of 20: Continuous or periodic review?">
   <p class="tag">Concept · Q and P systems</p>
   <h2>Continuous or periodic review?</h2>
-  <div class="slide-body"><ul><li><strong>Continuous review (Q system)</strong>: watch inventory all the time; order the same quantity Q whenever it hits the reorder point. Time between orders varies.</li><li><strong>Periodic review (P system)</strong>: check at fixed intervals, such as every Monday; order whatever brings you back up to a target level. Order size varies.</li><li>P systems are easier to schedule and to combine orders from one supplier. They need more safety stock because they must cover the review period plus the lead time.</li></ul></div>
+  <div class="slide-body"><ul><li><strong>Continuous review (Q system)</strong>: order a fixed quantity Q whenever inventory position is at or below the reorder point. The time between orders varies.</li><li><strong>Periodic review (P system)</strong>: check at fixed intervals, such as every Monday; order whatever brings you back up to a target level. Order size varies.</li><li>P systems are easier to schedule and to combine orders from one supplier. They need more safety stock because they must cover the review period plus the lead time.</li></ul></div>
 </section>
 <section class="slide" id="s13" aria-label="Slide 13 of 20: ABC analysis">
   <p class="tag">Concept · where to focus</p>
