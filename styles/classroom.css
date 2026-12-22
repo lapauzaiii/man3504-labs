@@ -28,4 +28,4 @@ th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border-color);v
 @media(max-width:600px){.predict .choices .tool{flex:1 1 100%}}
 @media print{.predict,.example{display:none}}
 .example summary::before,.lf details summary::before{content:"\25B8";margin-right:8px}.example details[open] summary::before,.lf details[open] summary::before{content:"\25BE"}
-.field.discuss{border-left:4px solid #E97132;padding:8px 12px;background:var(--bg-secondary)}.discuss-q{margin:0;font-weight:600}.discuss-tag{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#E97132;color:#fff;font-size:.78em;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.field.discuss{border-left:4px solid #b04e19;padding:8px 12px;background:var(--bg-secondary)}.discuss-q{margin:0;font-weight:600}.discuss-tag{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#b04e19;color:#fff;font-size:.78em;font-weight:700;letter-spacing:.02em;text-transform:uppercase}

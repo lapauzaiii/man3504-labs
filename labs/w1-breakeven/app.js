@@ -47,8 +47,8 @@
     s += ticks.map(t => `<text x="${x(t)}" y="${H - 12}" text-anchor="middle">${num(t)}</text>`).join('');
     s += [0, 0.5, 1].map(t => `<text x="${L - 6}" y="${y(t * ymax) + 4}" text-anchor="end">${money(t * ymax, 0)}</text>`).join('');
     s += `<line x1="${x(0)}" y1="${y(f)}" x2="${x(xmax)}" y2="${y(f + v * xmax)}" stroke="#0E2841" stroke-width="3"/>`;
-    s += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(xmax)}" y2="${y(p * xmax)}" stroke="#E97132" stroke-width="3"/>`;
-    if (!r.never) s += `<circle cx="${x(r.beqExact)}" cy="${y(p * r.beqExact)}" r="7" fill="#fff" stroke="#E97132" stroke-width="3"/>`;
+    s += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(xmax)}" y2="${y(p * xmax)}" stroke="#b04e19" stroke-width="3"/>`;
+    if (!r.never) s += `<circle cx="${x(r.beqExact)}" cy="${y(p * r.beqExact)}" r="7" fill="#fff" stroke="#b04e19" stroke-width="3"/>`;
     s += `<line x1="${x(q)}" y1="${T}" x2="${x(q)}" y2="${H - B}" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>`;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = s;

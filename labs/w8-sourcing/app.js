@@ -50,8 +50,8 @@
   function loadPm() { pm = JSON.parse(JSON.stringify(PM0)); drawPm(); }
   function drawPm() {
     $('#pmTable').innerHTML = `<thead><tr><th>Criterion</th><th class="num">Weight</th>${pm.options.map(o => `<th class="num">${esc(o.name)} score</th>`).join('')}</tr></thead><tbody>${
-      pm.criteria.map((c, i) => `<tr><td>${esc(c)}</td><td class="num"><input type="number" min="0" max="1" step="0.05" data-w="${i}" value="${pm.weights[i]}"></td>${
-        pm.options.map((o, j) => `<td class="num"><input type="number" min="0" max="100" step="1" data-o="${j}" data-c="${i}" value="${o.scores[i]}"></td>`).join('')}</tr>`).join('')}</tbody>`;
+      pm.criteria.map((c, i) => `<tr><td>${esc(c)}</td><td class="num"><input type="number" min="0" max="1" step="0.05" data-w="${i}" value="${pm.weights[i]}" aria-label="Weight for ${esc(c)}"></td>${
+        pm.options.map((o, j) => `<td class="num"><input type="number" min="0" max="100" step="1" data-o="${j}" data-c="${i}" value="${o.scores[i]}" aria-label="${esc(o.name)} score for ${esc(c)}"></td>`).join('')}</tr>`).join('')}</tbody>`;
     renderPm();
   }
   function renderPm() {

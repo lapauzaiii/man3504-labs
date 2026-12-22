@@ -31,8 +31,8 @@
     if (q.type === 'mc' || q.type === 'tf' || q.type === 'ma') {
       const kind = q.type === 'ma' ? 'checkbox' : 'radio';
       if (q.type === 'ma') body += '<p class="fine">Select all that apply. Wrong selections cost points.</p>';
-      body += `<ul class="q-options" role="${kind === 'radio' ? 'radiogroup' : 'group'}" aria-labelledby="${id}-p">` + v.opts.map((o, k) =>
-        `<li><label class="q-opt pf-opt" data-k="${k}"><input type="${kind}" name="${id}" value="${k}"> <span class="q-letter" aria-hidden="true">${LETTERS[k]}</span><span class="q-text">${esc(o.t)}</span><span class="q-mark"></span></label></li>`).join('') + '</ul>';
+      body += `<div class="q-options" role="${kind === 'radio' ? 'radiogroup' : 'group'}" aria-labelledby="${id}-p">` + v.opts.map((o, k) =>
+        `<div><label class="q-opt pf-opt" data-k="${k}"><input type="${kind}" name="${id}" value="${k}"> <span class="q-letter" aria-hidden="true">${LETTERS[k]}</span><span class="q-text">${esc(o.t)}</span><span class="q-mark"></span></label></div>`).join('') + '</div>';
     }
     if (q.type === 'match') {
       body += '<div class="table-wrap"><table class="pf-match"><tbody>' + v.left.map((p, k) =>
