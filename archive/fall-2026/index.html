@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAN3504 Interactive Labs | Operations Management</title>
+  <link rel="stylesheet" href="../../styles/shared.css">
+  <style>
+    .hero {
+      background: var(--unf-navy);
+      color: white;
+      padding: var(--spacing-xl) var(--spacing-lg);
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      border-bottom: 4px solid var(--unf-orange);
+    }
+
+    .hero h1 {
+      margin: 0 0 var(--spacing-md) 0;
+      color: white;
+      font-size: var(--font-size-2xl);
+    }
+
+    .hero p {
+      font-size: var(--font-size-lg);
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--spacing-lg);
+      margin: var(--spacing-xl) 0;
+    }
+
+    .lab-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+
+    .lab-card:hover {
+      border-color: var(--unf-orange);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-card h3 {
+      color: var(--text-primary);
+      margin: 0 0 var(--spacing-md) 0;
+    }
+
+    .lab-card .week-badge {
+      display: inline-block;
+      background-color: var(--unf-orange);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .lab-card p {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .lab-card .cowford-anchor {
+      background-color: rgba(233, 113, 50, 0.1);
+      border-left: 4px solid var(--unf-orange);
+      padding: var(--spacing-sm) var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      border-radius: 4px;
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+    }
+
+    .btn-launch {
+      display: inline-block;
+      background-color: var(--unf-navy);
+      color: white;
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--border-radius);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-launch:hover {
+      background-color: #0d2033;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-card.coming-soon {
+      opacity: 0.6;
+    }
+
+    .lab-card.coming-soon .btn-launch {
+      background-color: var(--text-secondary);
+      cursor: not-allowed;
+    }
+
+    .info-section {
+      border-top: 1px solid var(--border-color);
+      padding: var(--spacing-lg) 0;
+      margin: var(--spacing-xl) 0;
+    }
+
+    .info-section h2 {
+      color: var(--text-primary);
+      margin-top: 0;
+    }
+
+    .info-section ul {
+      margin: var(--spacing-md) 0;
+      padding-left: var(--spacing-lg);
+    }
+
+    .info-section li {
+      margin-bottom: var(--spacing-sm);
+      line-height: 1.6;
+    }
+
+    .week-resources summary { cursor: pointer; font-weight: 700; color: var(--unf-navy); padding: 10px 0; }
+    .week-resources summary:focus-visible { outline: 3px solid var(--unf-orange); outline-offset: 3px; }
+    .week-resource-list { display: grid; gap: 12px; margin-top: 12px; }
+    .week-resource { padding: 14px; border: 1px solid var(--border-color); border-radius: var(--border-radius); background: var(--bg-primary); }
+    .week-resource h4 { margin: 0 0 8px; color: var(--text-primary); }
+    .week-resource .btn-launch { margin-top: 4px; }
+  </style>
+</head>
+<body>
+<div style="background:#0E2841;color:#fff;padding:10px 16px;font:600 15px/1.4 system-ui,sans-serif">Archived Fall 2026 directory. For Spring 2027, go to the <a href="../../" style="color:#f7b48d">current course site</a>.</div>
+  <div class="hero">
+    <h1>MAN3504 Interactive Labs</h1>
+    <p>UNF Operations Management | Cowford Holdings | Fall 2026</p>
+  </div>
+
+  <div class="container">
+    <!-- Labs Grid -->
+    <h2 style="margin-top: 0;">Labs and Review by Week</h2>
+    <div class="labs-grid">
+<div class="lab-card coming-soon">
+        <div class="week-badge" style="background-color: var(--text-secondary);">Week 1</div>
+        <h3>Operations Management Foundations</h3>
+        <p>Explore transformation processes, productivity, value, break-even analysis, and the differences between goods and services.</p>
+        <div class="cowford-anchor">
+          <strong>Focus:</strong> Operations management foundations (in development)
+        </div>
+        <button class="btn-launch" disabled>Coming Soon</button>
+      </div>
+<div class="lab-card coming-soon">
+        <div class="week-badge" style="background-color: var(--text-secondary);">Week 2</div>
+        <h3>Process Design and Capacity Fundamentals</h3>
+        <p>Map process flows, identify bottlenecks and handoff delays, and align process choices with operating strategy.</p>
+        <div class="cowford-anchor">
+          <strong>Focus:</strong> Process design and analysis (in development)
+        </div>
+        <button class="btn-launch" disabled>Coming Soon</button>
+      </div>
+<div class="lab-card coming-soon">
+        <div class="week-badge" style="background-color: var(--text-secondary);">Week 3</div>
+        <h3>Capacity Planning and Bottleneck Management</h3>
+        <p>Evaluate capacity, utilization, capacity cushions and system bottlenecks.</p>
+        <div class="cowford-anchor">
+          <strong>Focus:</strong> Capacity and bottlenecks (in development)
+        </div>
+        <button class="btn-launch" disabled>Coming Soon</button>
+      </div>
+      <div class="lab-card week-group">
+        <div class="week-badge">Week 4</div>
+        <h3>Quantitative Forecasting and Excel</h3>
+        <p>2 resources available. Expand to choose an activity.</p>
+        <details class="week-resources">
+          <summary>View 2 resources</summary>
+          <div class="week-resource-list">
+            <section class="week-resource">
+              <h4>Quantitative Forecasting</h4>
+              <p>Compare moving averages and exponential smoothing on a common evaluation window. Record accuracy measures and defend a purchasing recommendation.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Coffee</div>
+              <a href="../../labs/w4-forecasting/" class="btn-launch">Launch Lab &rarr;</a>
+            </section>
+          </div>
+        </details>
+      </div>
+<div class="lab-card">
+        <div class="week-badge">Week 5</div>
+        <h3>Forecasting Methods</h3>
+        <p>Qualitative forecasting (Delphi, market survey, sales force composite) vs. quantitative approaches (regression, trend projection). Interactive regression calculator and method-selection scenarios.</p>
+        <div class="cowford-anchor">
+          <strong>Interactive Explorers:</strong> Cowford Coffee (regression), Green Build (Delphi), Logistics (causal), Medical Supply (sales force), Brewery (bullwhip effect)
+        </div>
+        <a href="../../labs/w5-forecasting/" class="btn-launch">Launch Lab →</a>
+      </div>
+<div class="lab-card">
+        <div class="week-badge">Week 6</div>
+        <h3>Operations Planning</h3>
+        <p>Explore aggregate planning, job sequencing, MRP and CPM/PERT project planning using Cowford scenarios.</p>
+        <div class="cowford-anchor">
+          <strong>Anchors:</strong> Brewery (seasonal), Medical Supply (stable), Green Build (volatile)
+        </div>
+        <a href="../../labs/w6-mrp/" class="btn-launch">Launch Lab →</a>
+      </div>
+<div class="lab-card">
+        <div class="week-badge">Week 7 · Practice Review</div>
+        <h3>Midterm Preparation</h3>
+        <p>Practice material from Weeks 1–6 with randomized questions, immediate feedback, retry options, and section-level score reporting.</p>
+        <div class="cowford-anchor">
+          <strong>Practice only:</strong> Use repeatedly before the midterm. No Canvas score is submitted.
+        </div>
+        <a href="../../labs/midterm-prep/" class="btn-launch">Launch Review &rarr;</a>
+      </div>
+<div class="lab-card">
+        <div class="week-badge">Week 8</div>
+        <h3>Supply Chain Network Disruption Simulator</h3>
+        <p>Choose a sourcing architecture before the disruption is revealed, observe the operational consequences, revise your decision, and stress-test the network across multiple disruption scenarios.</p>
+        <div class="cowford-anchor">
+          <strong>Cowford anchor:</strong> Medical Supply &mdash; supplier concentration, redundant sourcing, service level, and resilience tradeoffs
+        </div>
+        <a href="../../labs/w8-supply-chain/?seed=3504-W8-04" class="btn-launch">Launch Lab &rarr;</a>
+      </div>
+<div class="lab-card">
+        <div class="week-badge">Week 9</div>
+        <h3>Inventory Management</h3>
+        <p>Balance holding costs vs. stockout risk. Explore EOQ, safety stock, and reorder points under demand uncertainty.</p>
+        <div class="cowford-anchor">
+          <strong>Cowford anchor:</strong> Logistics ,  order quantity, reorder trigger, safety stock and criticality
+        </div>
+        <a href="../../labs/w9-inventory/" class="btn-launch">Launch Lab &rarr;</a>
+      </div>
+      <div class="lab-card week-group">
+        <div class="week-badge">Week 10</div>
+        <h3>Lean Systems</h3>
+        <p>2 resources available. Expand to choose an activity.</p>
+        <details class="week-resources">
+          <summary>View 2 resources</summary>
+          <div class="week-resource-list">
+            <section class="week-resource">
+              <h4>Lean Systems and Vendor Relationships</h4>
+              <p>Waste elimination, value stream mapping, and lean vendor partnerships.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Coffee ,  flow efficiency and countermeasure trials</div>
+              <a href="../../labs/w10-lean/" class="btn-launch">Launch Lab &rarr;</a>
+            </section>
+            <section class="week-resource">
+              <h4>Lean Explorer (Self-Paced)</h4>
+              <p>A guided, interactive walk through the W10.A reading with Lola June: predict, explore, then compare. About 35–45 minutes; nothing is saved.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Brewery ,  waste walk, push vs. pull, takt, layout, PCE and kanban</div>
+              <a href="../../labs/w10-explorer/" class="btn-launch">Open Explorer &rarr;</a>
+            </section>
+          </div>
+        </details>
+      </div>
+      <div class="lab-card week-group">
+        <div class="week-badge">Week 11</div>
+        <h3>Quality Management</h3>
+        <p>2 resources available. Expand to choose an activity.</p>
+        <details class="week-resources">
+          <summary>View 2 resources</summary>
+          <div class="week-resource-list">
+            <section class="week-resource">
+              <h4>Quality and Performance Management</h4>
+              <p>Cost of quality framework and quality management foundations.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Medical Supply ,  cost of quality and DMAIC</div>
+              <a href="../../labs/w11-quality/" class="btn-launch">Launch Lab &rarr;</a>
+            </section>
+            <section class="week-resource">
+              <h4>Quality Explorer (Self-Paced)</h4>
+              <p>A guided, interactive walk through the W11.A reading with Lola June: predict, explore, then compare. About 35–45 minutes; nothing is saved.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Logistics ,  Deming, cost of quality, Pareto, DMAIC and DPMO, SERVQUAL, Cp and Cpk</div>
+              <a href="../../labs/w11-explorer/" class="btn-launch">Open Explorer &rarr;</a>
+            </section>
+          </div>
+        </details>
+      </div>
+      <div class="lab-card week-group">
+        <div class="week-badge">Week 12</div>
+        <h3>Statistical Process Control</h3>
+        <p>2 resources available. Expand to choose an activity.</p>
+        <details class="week-resources">
+          <summary>View 2 resources</summary>
+          <div class="week-resource-list">
+            <section class="week-resource">
+              <h4>Statistical Process Control</h4>
+              <p>Monitor process variation with control charts. Detect assignable causes and make improvement decisions.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Bakery ,  subgroup statistics and trial control limits</div>
+              <a href="../../labs/w12-spc/" class="btn-launch">Launch Lab &rarr;</a>
+            </section>
+            <section class="week-resource">
+              <h4>In-Class Session: When to Touch a Process</h4>
+              <p>Slides for the in-person session with a live ten-second timing experiment that builds real X-bar and R charts. Missed class? Every slide carries a recap note.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Bakery ,  tampering, control charts, Western Electric rules, control versus specification limits</div>
+              <a href="../../labs/w12-session/" class="btn-launch">Open Session &rarr;</a>
+            </section>
+          </div>
+        </details>
+      </div>
+      <div class="lab-card week-group">
+        <div class="week-badge">Week 13</div>
+        <h3>Ethics and Global Operations</h3>
+        <p>2 resources available. Expand to choose an activity.</p>
+        <details class="week-resources">
+          <summary>View 2 resources</summary>
+          <div class="week-resource-list">
+            <section class="week-resource">
+              <h4>Ethics, Sustainability and Global Operations</h4>
+              <p>Triple Bottom Line, ethical sourcing, and sustainability frameworks.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Brewery ,  sourcing costs and due-diligence gates</div>
+              <a href="../../labs/w13-sourcing/" class="btn-launch">Launch Lab &rarr;</a>
+            </section>
+            <section class="week-resource">
+              <h4>Sourcing Explorer (Self-Paced)</h4>
+              <p>A guided, interactive walk through the W13.A reading with Lola June: predict, explore, then compare. About 35–45 minutes; nothing is saved.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Green Build: Triple Bottom Line, tier visibility, TCO across offshore/nearshore/domestic, revenue at risk, WBS</div>
+              <a href="../../labs/w13-explorer/" class="btn-launch">Open Explorer &rarr;</a>
+            </section>
+          </div>
+        </details>
+      </div>
+      <div class="lab-card week-group">
+        <div class="week-badge">Week 14</div>
+        <h3>Performance and Continuous Improvement</h3>
+        <p>2 resources available. Expand to choose an activity.</p>
+        <details class="week-resources">
+          <summary>View 2 resources</summary>
+          <div class="week-resource-list">
+            <section class="week-resource">
+              <h4>Performance Measurement and Continuous Improvement</h4>
+              <p>Balanced Scorecard, benchmarking, and continuous improvement.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Tech Services ,  Balanced Scorecard and PDCA</div>
+              <a href="../../labs/w14-performance/" class="btn-launch">Launch Lab &rarr;</a>
+            </section>
+            <section class="week-resource">
+              <h4>Improvement Explorer (Self-Paced)</h4>
+              <p>A guided, interactive walk through the W14.A reading with Lola June: predict, explore, then compare. About 35–45 minutes; nothing is saved.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Medical Supply: Balanced Scorecard lag, benchmarking, PDCA, Deming's funnel, CPM and PERT</div>
+              <a href="../../labs/w14-explorer/" class="btn-launch">Open Explorer &rarr;</a>
+            </section>
+          </div>
+        </details>
+      </div>
+      <div class="lab-card week-group">
+        <div class="week-badge">Week 16</div>
+        <h3>Final Exam Preparation</h3>
+        <p>4 resources available. Expand to choose an activity.</p>
+        <details class="week-resources">
+          <summary>View 4 resources</summary>
+          <div class="week-resource-list">
+            <section class="week-resource">
+              <h4>Final Exam Prep: How the Final Works + 3 Questions You Will See</h4>
+              <p>Interactive present and read modes, three guaranteed anchor questions and exam strategy.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Coffee, Brewery and Fitness</div>
+              <a href="../../labs/final-prep/" class="btn-launch">Open Final Exam Prep &rarr;</a>
+            </section>
+            <section class="week-resource">
+              <h4>Final Exam Study Guide</h4>
+              <p>Exam format, coverage by week, what you should be able to do, and the formulas to know.</p>
+              <div class="cowford-anchor"><strong>Covers:</strong> Weeks 1–14, with about 80% on Weeks 8–14</div>
+              <a href="../../labs/final-review/" class="btn-launch">Open Study Guide &rarr;</a>
+            </section>
+            <section class="week-resource">
+              <h4>Final Review Explorer (Self-Paced)</h4>
+              <p>One Cowford Brewery canning line, every quantitative topic from the semester, 19 practice calculations with instant checking. About 60–75 minutes; nothing is saved.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> Brewery: forecast, capacity, inventory, lean, SPC, sourcing and PERT</div>
+              <a href="../../labs/final-review/explorer/" class="btn-launch">Open Explorer &rarr;</a>
+            </section>
+            <section class="week-resource">
+              <h4>Final Review Session (Nov 18)</h4>
+              <p>Slides from the November 18 final in-person class: which-tool round, four practice rounds, and exam-day strategy. Missed class? Every slide carries a recap note.</p>
+              <div class="cowford-anchor"><strong>Cowford anchor:</strong> All eight subsidiaries</div>
+              <a href="../../labs/w16-session/" class="btn-launch">Open Session &rarr;</a>
+            </section>
+          </div>
+        </details>
+      </div>
+    
+    </div>
+
+    <!-- How to Use -->
+    <div class="info-section">
+      <h2>Course Activities</h2>
+      <p>Classroom labs and the midterm practice review are ungraded. The Week 4 Netflix Excel activity retains its assignment instructions; Canvas remains the authority for submissions, grades and deadlines.</p>
+    </div>
+
+    <!-- Course Overview -->
+    <div class="info-section">
+      <h2>About MAN3504</h2>
+      <p><strong>Operations Management</strong> explores production processes, supply chains and service delivery. The Fall 2026 planner runs from Week 0 through Week 16 and Finals Week, including the Week 7 midterm and Week 15 Thanksgiving break. This directory lists lab and review resources, rather than every course requirement. <strong>Cowford Holdings</strong> is a fictional holding company with eight operating subsidiaries:</p>
+
+      <ul>
+        <li><strong>Medical Supply</strong> ,  Stable contracts, high quality, predictable demand</li>
+        <li><strong>Brewery</strong> ,  Seasonal demand, production smoothing, ingredient sourcing</li>
+        <li><strong>Green Build</strong> ,  New market, 3-year ramp, capacity under uncertainty</li>
+        <li><strong>Fitness</strong> ,  Capacity distribution, demand shifting by season/program</li>
+        <li><strong>Logistics</strong> ,  Scheduling, throughput constraints, on-time performance</li>
+        <li><strong>Bakery</strong> ,  Perishability, production flow and quality control</li>
+        <li><strong>Coffee</strong> ,  Forecasting, service flow and responsible sourcing</li>
+        <li><strong>Tech Services</strong> ,  Service capacity, customer outcomes and continuous improvement</li>
+      </ul>
+
+      <p>Classroom cases use independent data from the graded Cowford applications. Assessment instructions and exam preparation for later weeks are available through Canvas.</p>
+    </div>
+
+    <!-- Support -->
+    <div class="info-section">
+      <h2>Questions or Feedback?</h2>
+      <p>If you encounter any issues with a lab or have suggestions for improvement, please reach out to your instructor via Canvas or email.</p>
+      <p style="font-size: var(--font-size-sm); color: var(--text-secondary); margin-top: var(--spacing-lg);">
+        MAN3504 Interactive Labs ,  Built for UNF Operations Management Course, Fall 2026
+      </p>
+    </div>
+  </div>
+
+  <script src="../../js/shared.js"></script>
+</body>
+</html>

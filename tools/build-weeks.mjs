@@ -45,12 +45,14 @@ export function publishCheck(text, label = 'content') {
 // A cell is numeric when it is only figures, currency, signs, and units such as % or pts.
 const isNum = c => /^[\s*$€\-−+(]*[\d.,]+[\s%)*]*(pts?|lb|cases|units)?\s*$/.test(String(c ?? '').trim());
 
+export function normalizeSiteLinks(text) {
+  return text.replace(/\]\(https:\/\/(?:app\.notion\.com|www\.notion\.so)\/((?:labs|weeks|clicker|archive|assets)\/[^)]*)\)/g, '](/$1)');
+}
+
 export function normalize(raw) {
-  return raw
+  return normalizeSiteLinks(raw)
     .replace(/\r\n/g, '\n')
     .replace(/<page\b[^>]*>[\s\S]*?<\/page>/g, '')
-    // Notion stores a site link such as /labs/w1-breakeven/ as an absolute Notion URL; turn it back.
-    .replace(/\]\(https:\/\/(?:app\.notion\.com|www\.notion\.so)\/((?:labs|weeks|clicker|archive|assets)\/[^)]*)\)/g, '](/$1)')
     .replace(/<br\s*\/?>/g, '\n')
     .replace(/<\/?(b|strong)>/g, '**')
     .replace(/<\/?(i|em)>/g, '*')
@@ -391,13 +393,17 @@ export function renderHub(w) {
   const afterParts = [];
   if (w.after.recap.length) afterParts.push(panel(`Weekly Recap`, `<p>One page with the big ideas, key terms, formulas, common mistakes, and what you should be able to do. Print it or keep it open while you study.</p><p class="actions"><a class="btn" href="recap/">Open the ${esc(w.label)} Recap</a></p>`));
   for (const x of w.after.extra) afterParts.push(panel(x.title, x.blocks.map(renderBlock).join('')));
-  if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Nothing is saved or submitted.</p>`));
+  if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Some workspaces save progress locally in your browser, and graded submissions go through Canvas.</p>`));
   const path = weekPath(w);
+  // Module objectives up front (Quality Matters 2.2): the recap's "You should be able to" list, stated before the work starts.
+  const can = w.after.recap.find(r => /^you should be able to$/i.test(r.title.trim()));
+  const goals = can ? `<div class="panel goals"><h3>This week you will be able to</h3>${can.blocks.map(renderBlock).join('')}<p class="fine">The Weekly Recap ends with the same list, so you can check yourself after class.</p></div>` : '';
   const body = `${weekHeader(w, 2, 'Week hub')}
 <nav class="phase-tabs" aria-label="Phases"><a href="#before">Before class</a><a href="#during">During class</a><a href="#after">After class</a></nav>
 <main id="main" class="hub">
   ${w.meta.guide ? lola(w.meta.guide, 'lola-hub') : ''}
   ${path}
+  ${goals}
   ${graded}
   <section id="before" class="phase" aria-labelledby="before-h">
     <h2 id="before-h"><span class="phase-num">1</span> Before class</h2>
@@ -472,6 +478,42 @@ export function renderIndex(weeks) {
   return page({ title: 'Spring 2027 weekly class pages', description: 'MAN 3504 Spring 2027 weekly class pages.', depth: 1, body });
 }
 
+
+// Week start and end dates (ISO) from a "Dates:" line such as "Jan 18 to 24 (...)" or "Mar 29 to Apr 4".
+const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5 };
+export function weekSpan(dates, year = 2027) {
+  const m = String(dates || '').match(/\b(Jan|Feb|Mar|Apr|May)\w* (\d{1,2}) to (?:(Jan|Feb|Mar|Apr|May)\w* )?(\d{1,2})\b/);
+  if (!m) return null;
+  const iso = (mo, d) => `${year}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  return { start: iso(MONTHS[m[1]], m[2]), end: iso(MONTHS[m[3] || m[1]], m[4]) };
+}
+
+export function renderHome(weeks) {
+  BASE = './';
+  const rows = weeks.map(w => {
+    const span = weekSpan(w.meta.dates);
+    const data = span ? ` data-start="${span.start}" data-end="${span.end}"` : '';
+    return `<li${data}><a href="weeks/w${pad(w.number)}/"><span class="wk">${esc(w.label)}</span> ${inline(w.meta.title)}</a>${w.meta.dates ? ` <span class="fine">${esc(w.meta.dates)}</span>` : ''}</li>`;
+  }).join('');
+  const seen = new Set();
+  const labs = [];
+  for (const w of weeks) for (const l of w.after.labs) {
+    const href = (l.match(/\]\(([^)]+)\)/) || [])[1];
+    if (!href || seen.has(href)) continue;
+    seen.add(href);
+    labs.push(`<li><span class="wk">${esc(w.label)}</span> ${inline(l)}</li>`);
+  }
+  const body = `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><p class="kicker">MAN 3504 Operations Management · Spring 2027 · University of North Florida</p><h1>Course site</h1><p class="sub">Readings guides, class decks, recaps, and labs for every week. Graded work, due dates, and grades are in Canvas.</p></header>
+<main id="main" class="hub">
+  <div class="panel this-week" id="this-week" aria-live="polite"><h2>Start here</h2><p>New to the course? Open <a href="weeks/w00/">Week 0: Start Here</a> first. It takes about 15 minutes.</p></div>
+  <div class="panel"><h2>Weeks</h2><ol class="week-list" id="week-list">${rows}</ol></div>
+  <div class="panel"><h2>Labs</h2><p>Every lab is ungraded practice with Cowford Holdings, a fictional Jacksonville company with eight operating subsidiaries: Bakery, Coffee, Fitness, Brewery, Medical Supply, Logistics, Green Build, and Tech Services.</p><ul class="week-list">${labs.join('')}</ul></div>
+  <div class="panel"><h2>Other pages</h2><ul><li><a href="archive/fall-2026/">Fall 2026 lab directory (archived)</a></li><li><a href="clicker/">Presenter remote test page</a></li></ul></div>
+</main>`;
+  return page({ title: 'Spring 2027 course site', description: 'MAN 3504 Operations Management, Spring 2027: weekly class pages, recaps, and labs.', depth: 0, body, scripts: ['home.js'] });
+}
+
 /* ---------- main ---------- */
 
 export function buildAll(contentDir = join(ROOT, 'content'), outRoot = ROOT) {
@@ -492,6 +534,7 @@ export function buildAll(contentDir = join(ROOT, 'content'), outRoot = ROOT) {
     if (w.after.recap.length) write(`weeks/w${n}/recap/index.html`, renderRecap(w));
   }
   write('weeks/index.html', renderIndex(weeks));
+  write('index.html', renderHome(weeks));
   return written;
 }
 

@@ -4,7 +4,7 @@
 :root {
   /* UNF Brand */
   --unf-navy: #0E2841;
-  --unf-orange: #E97132;
+  --unf-orange: #b04e19;
   --unf-gray-light: #F5F5F5;
   --unf-gray-dark: #333333;
 
@@ -12,7 +12,7 @@
   --bg-primary: #ffffff;
   --bg-secondary: #f8f9fa;
   --text-primary: #212529;
-  --text-secondary: #6c757d;
+  --text-secondary: #5c636a;
   --border-color: #e9ecef;
   --accent: var(--unf-orange);
   --accent-hover: #d65a1a;
@@ -70,7 +70,7 @@
   --bg-primary: #ffffff;
   --bg-secondary: #f8f9fa;
   --text-primary: #212529;
-  --text-secondary: #6c757d;
+  --text-secondary: #5c636a;
   --border-color: #e9ecef;
 }
 
@@ -434,3 +434,6 @@ select:focus {
 
 .hidden { display: none !important; }
 .visible { display: block !important; }
+
+/* Links inside running text are underlined so they don't rely on color alone (WCAG 1.4.1). */
+main p a:not([class]), main li a:not([class]), main td a:not([class]) { text-decoration: underline; }

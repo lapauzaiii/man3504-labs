@@ -5,7 +5,7 @@
   --red: #b42318;
   --green: #1f7a3a;
   --va: #1b3a5c;
-  --wait: #E97132;
+  --wait: #b04e19;
   --choice: #5b7896;
   --water: #3b82c4;
   --ink: var(--text-primary);
@@ -233,7 +233,7 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); text-a
 }
 
 /* ===== Week 11 additions ===== */
-:root { --sys: #0E2841; --own: #8a9bb0; --prev: #1b3a5c; --app: #5b7896; --int: #E97132; --ext: #b42318; }
+:root { --sys: #0E2841; --own: #8a9bb0; --prev: #1b3a5c; --app: #5b7896; --int: #b04e19; --ext: #b42318; }
 @media (prefers-color-scheme: dark) {
   :root { --sys: #6f9bd1; --own: #5b6676; --prev: #9cc3e6; --app: #b8c7d6; --int: #f0a35e; --ext: #ff8a80; }
 }

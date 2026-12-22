@@ -205,7 +205,7 @@ function displayScenarios() {
     let showingAnswer = false;
     const card = DOMUtils.create('button', 'flashcard');
     card.setAttribute('type', 'button');
-    card.setAttribute('aria-label', `Scenario ${idx + 1}: ${s.cowford}. Click to show answer.`);
+    card.setAttribute('aria-pressed', 'false');
 
     const renderCard = () => {
       card.innerHTML = '';
@@ -249,12 +249,7 @@ function displayScenarios() {
 
     card.addEventListener('click', () => {
       showingAnswer = !showingAnswer;
-      card.setAttribute(
-        'aria-label',
-        showingAnswer
-          ? `Scenario ${idx + 1}: ${s.cowford}. Answer shown. Click to return to question.`
-          : `Scenario ${idx + 1}: ${s.cowford}. Click to show answer.`
-      );
+      card.setAttribute('aria-pressed', String(showingAnswer));
       renderCard();
       analytics.track('scenario_flashcard_toggled', {
         scenario: s.id,
@@ -342,12 +337,7 @@ function initializeQuizzes() {
 
     const card = DOMUtils.create('button', 'flashcard');
     card.setAttribute('type', 'button');
-    card.setAttribute(
-      'aria-label',
-      showingAnswer
-        ? `Question ${currentIndex + 1}. Answer shown. Click to return to question.`
-        : `Question ${currentIndex + 1}. Click to show answer.`
-    );
+    card.setAttribute('aria-pressed', String(showingAnswer));
 
     const surface = DOMUtils.create('div', 'flashcard-surface');
     const side = DOMUtils.create('div', 'flashcard-side');

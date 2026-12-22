@@ -3,7 +3,7 @@
    recommendation box. Colours match the course palette. */
 .lf{max-width:1100px;margin:16px auto;padding:16px 20px;border:1px solid #d5dbe3;border-radius:10px;background:#f6f8fb;color:#1a2433;font:inherit}
 .lf h2{margin:0 0 6px;font-size:1.15rem;color:#0E2841}
-.lf.business-q{border-left:5px solid #E97132}
+.lf.business-q{border-left:5px solid #b04e19}
 .lf .q-big{font-size:1.1rem;font-weight:700;margin:4px 0 8px}
 .lf details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .lf textarea{width:100%;min-height:6em;font:inherit;padding:10px;border:1px solid #85919b;border-radius:8px;box-sizing:border-box}
