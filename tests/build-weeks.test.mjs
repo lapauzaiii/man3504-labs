@@ -183,3 +183,14 @@ test('fresh Notion imports accept site routes but reject Notion document links',
   const leak = extractContent(header + '- [Key](https://app.notion.com/p/123)');
   assert.throws(() => parseWeek(leak, 'Notion document'), /Publish check failed/);
 });
+
+test('every teaching week states its objectives at the top of the hub', () => {
+  const out = mkdtempSync(join(tmpdir(), 'weeks-'));
+  buildAll(join(ROOT, 'content'), out);
+  for (const n of ['01', '02', '03', '04', '05', '06', '08', '09', '10', '11', '12', '13', '14']) {
+    const hub = readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8');
+    const goals = hub.indexOf('This week you will be able to');
+    assert.ok(goals > 0, `w${n}: objectives panel`);
+    assert.ok(goals < hub.indexOf('id="before"'), `w${n}: objectives come before the Before section`);
+  }
+});

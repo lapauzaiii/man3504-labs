@@ -395,11 +395,15 @@ export function renderHub(w) {
   for (const x of w.after.extra) afterParts.push(panel(x.title, x.blocks.map(renderBlock).join('')));
   if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Some workspaces save progress locally in your browser, and graded submissions go through Canvas.</p>`));
   const path = weekPath(w);
+  // Module objectives up front (Quality Matters 2.2): the recap's "You should be able to" list, stated before the work starts.
+  const can = w.after.recap.find(r => /^you should be able to$/i.test(r.title.trim()));
+  const goals = can ? `<div class="panel goals"><h3>This week you will be able to</h3>${can.blocks.map(renderBlock).join('')}<p class="fine">The Weekly Recap ends with the same list, so you can check yourself after class.</p></div>` : '';
   const body = `${weekHeader(w, 2, 'Week hub')}
 <nav class="phase-tabs" aria-label="Phases"><a href="#before">Before class</a><a href="#during">During class</a><a href="#after">After class</a></nav>
 <main id="main" class="hub">
   ${w.meta.guide ? lola(w.meta.guide, 'lola-hub') : ''}
   ${path}
+  ${goals}
   ${graded}
   <section id="before" class="phase" aria-labelledby="before-h">
     <h2 id="before-h"><span class="phase-num">1</span> Before class</h2>
