@@ -478,6 +478,42 @@ export function renderIndex(weeks) {
   return page({ title: 'Spring 2027 weekly class pages', description: 'MAN 3504 Spring 2027 weekly class pages.', depth: 1, body });
 }
 
+
+// Week start and end dates (ISO) from a "Dates:" line such as "Jan 18 to 24 (...)" or "Mar 29 to Apr 4".
+const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5 };
+export function weekSpan(dates, year = 2027) {
+  const m = String(dates || '').match(/\b(Jan|Feb|Mar|Apr|May)\w* (\d{1,2}) to (?:(Jan|Feb|Mar|Apr|May)\w* )?(\d{1,2})\b/);
+  if (!m) return null;
+  const iso = (mo, d) => `${year}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  return { start: iso(MONTHS[m[1]], m[2]), end: iso(MONTHS[m[3] || m[1]], m[4]) };
+}
+
+export function renderHome(weeks) {
+  BASE = './';
+  const rows = weeks.map(w => {
+    const span = weekSpan(w.meta.dates);
+    const data = span ? ` data-start="${span.start}" data-end="${span.end}"` : '';
+    return `<li${data}><a href="weeks/w${pad(w.number)}/"><span class="wk">${esc(w.label)}</span> ${inline(w.meta.title)}</a>${w.meta.dates ? ` <span class="fine">${esc(w.meta.dates)}</span>` : ''}</li>`;
+  }).join('');
+  const seen = new Set();
+  const labs = [];
+  for (const w of weeks) for (const l of w.after.labs) {
+    const href = (l.match(/\]\(([^)]+)\)/) || [])[1];
+    if (!href || seen.has(href)) continue;
+    seen.add(href);
+    labs.push(`<li><span class="wk">${esc(w.label)}</span> ${inline(l)}</li>`);
+  }
+  const body = `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><p class="kicker">MAN 3504 Operations Management · Spring 2027 · University of North Florida</p><h1>Course site</h1><p class="sub">Readings guides, class decks, recaps, and labs for every week. Graded work, due dates, and grades are in Canvas.</p></header>
+<main id="main" class="hub">
+  <div class="panel this-week" id="this-week" aria-live="polite"><h2>Start here</h2><p>New to the course? Open <a href="weeks/w00/">Week 0: Start Here</a> first. It takes about 15 minutes.</p></div>
+  <div class="panel"><h2>Weeks</h2><ol class="week-list" id="week-list">${rows}</ol></div>
+  <div class="panel"><h2>Labs</h2><p>Every lab is ungraded practice with Cowford Holdings, a fictional Jacksonville company with eight operating subsidiaries: Bakery, Coffee, Fitness, Brewery, Medical Supply, Logistics, Green Build, and Tech Services.</p><ul class="week-list">${labs.join('')}</ul></div>
+  <div class="panel"><h2>Other pages</h2><ul><li><a href="archive/fall-2026/">Fall 2026 lab directory (archived)</a></li><li><a href="clicker/">Presenter remote test page</a></li></ul></div>
+</main>`;
+  return page({ title: 'Spring 2027 course site', description: 'MAN 3504 Operations Management, Spring 2027: weekly class pages, recaps, and labs.', depth: 0, body, scripts: ['home.js'] });
+}
+
 /* ---------- main ---------- */
 
 export function buildAll(contentDir = join(ROOT, 'content'), outRoot = ROOT) {
@@ -498,6 +534,7 @@ export function buildAll(contentDir = join(ROOT, 'content'), outRoot = ROOT) {
     if (w.after.recap.length) write(`weeks/w${n}/recap/index.html`, renderRecap(w));
   }
   write('weeks/index.html', renderIndex(weeks));
+  write('index.html', renderHome(weeks));
   return written;
 }
 
