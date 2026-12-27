@@ -217,8 +217,8 @@ body.presenting .lola-note { display: none; }
 .discuss-list li { margin: 6px 0; font-weight: 600; }
 .video-recipe { padding-left: 1.2em; }
 .video-submit { background: var(--bg-soft); border-radius: 8px; padding: 8px 12px; }
-.discuss-callout .online-section { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
-.discuss-callout .online-section .callout-k { color: var(--navy-2); }
-.discuss-callout .online-section p { margin: 4px 0; }
+.discuss-callout .video-section { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.discuss-callout .video-section .callout-k { color: var(--navy-2); }
+.discuss-callout .video-section p { margin: 4px 0; }
 .week-list li.current { background: var(--bg); border-left: 4px solid var(--orange); padding-left: 8px; border-radius: 0 6px 6px 0; }
 .week-list li.current::after { content: " ← this week"; color: var(--orange-dark); font-weight: 700; font-size: .85rem; }
