@@ -325,7 +325,7 @@ export function discussionQuestions(w) {
 // Midterm and Finals weeks (Label: Midterm Week / Finals Week, or Video: none).
 // Weeks 1 and 2 are online for every section, so all students post one.
 export const hasVideoDiscussion = w => !/^none$/i.test(w.meta.video || '') && !/midterm|final/i.test(`${w.meta.label || ''}`) && w.number !== 7 && discussionQuestions(w).length > 0;
-const videoWhere = w => w.meta.video && !/^none$/i.test(w.meta.video) ? inline(w.meta.video) : `Post it in the <strong>Week ${w.number} Video Discussion</strong> in Canvas. Canvas has the prompt, points, and due date.`;
+const videoWhere = w => w.meta.video && !/^none$/i.test(w.meta.video) ? inline(w.meta.video) : `Post it in the <strong>Week ${w.number} Video Discussion</strong> in Canvas by the end of this week's module, then reply on video to at least two classmates by the end of the following week. Canvas has the prompt, points, and due dates.`;
 const videoRecipe = `<ul class="video-recipe"><li><strong>Your answer</strong>, stated in one sentence.</li><li><strong>Your reason</strong>: the number, step, or idea from this week that backs it up.</li><li><strong>One example</strong> from a Cowford subsidiary or a real business.</li></ul>`;
 
 export function renderDiscussCallout(w) {
@@ -378,7 +378,7 @@ export function renderHub(w) {
   const extraBefore = Object.entries(b).filter(([k]) => !KNOWN_BEFORE.has(k)).map(([k, bs]) => panel(w.beforeTitles?.[k] || k, bs.map(renderBlock).join('')));
   const outline = w.slides.map((s, i) => `<li><a href="present/#s${i + 1}">${inline(s.title)}</a></li>`).join('');
   const due = [...(w.meta.dueList || [])];
-  if (hasVideoDiscussion(w)) due.push(isOnline(w) ? `**Week ${w.number} Video Discussion** (every section; Canvas has the due date)` : `Online section only: **Week ${w.number} Video Discussion** (Canvas has the due date)`);
+  if (hasVideoDiscussion(w)) due.push(isOnline(w) ? `**Week ${w.number} Video Discussion** (every section): your video this week, two reply videos by the end of next week. Canvas has the dates.` : `Online section only: **Week ${w.number} Video Discussion**: your video this week, two reply videos by the end of next week. Canvas has the dates.`);
   const graded = due.length
     ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul><p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
     : `<div class="panel graded"><h3>Graded work this week</h3><p>Nothing is due this week.</p></div>`;
