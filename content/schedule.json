@@ -2,7 +2,7 @@
   "_note": "One schedule for Spring 2027. It mirrors the syllabus Course Schedule table. tests/schedule.test.mjs fails the build if a week hub disagrees with it. Video discussions are left out until their schedule is final.",
   "year": 2027,
   "items": [
-    { "week": 0, "name": "Course Orientation Quiz", "points": 25, "due": "Sun, Jan 17" },
+    { "week": 0, "name": "Course Orientation and Syllabus Quiz", "points": 25, "due": "Tue, Jan 12" },
     { "week": 1, "name": "W1.C Concept Check", "points": 25, "due": "Sun, Jan 17" },
     { "week": 1, "name": "W1.D Cowford Application", "points": 50, "due": "Sun, Jan 17" },
     { "week": 2, "name": "W2.C Concept Check", "points": 25, "due": "Sun, Jan 17" },
