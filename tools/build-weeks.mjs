@@ -339,8 +339,10 @@ export function renderDiscussCallout(w) {
 ${videoRecipe}${list}<p class="video-submit"><strong>Where it goes:</strong> ${videoWhere(w)}</p>
 <p class="fine">Talk it through the way you would in class. No script and no slides; your face or your voice is fine. The questions in the class deck are for checking yourself as you go.</p></div>`;
   }
+  // A week can set its own video task with a "Video prompt:" line, instead of a choice of the class questions.
+  const videoTask = w.meta['video prompt'] ? inline(w.meta['video prompt']) : 'Pick one question above and record a 2 to 3 minute answer: your answer in one sentence, your reason, and one example from Cowford or a real business.';
   const online = hasVideoDiscussion(w)
-    ? `<div class="video-section"><p class="callout-k">Every section · after class</p><p>Your discussion continues in a <strong>graded video</strong>. Pick one question above and record a 2 to 3 minute answer: your answer in one sentence, your reason, and one example from Cowford or a real business. ${videoWhere(w)}</p></div>`
+    ? `<div class="video-section"><p class="callout-k">Every section · after class</p><p>Your discussion continues in a <strong>graded video</strong>. ${videoTask} ${videoWhere(w)}</p></div>`
     : '';
   return `<div class="panel discuss-callout"><p class="callout-k">In class this week</p><h3>Questions we will discuss</h3>
 <p>Class runs on discussion, not lecture. Come with an answer <strong>and a reason</strong> for each question below. Expect to be called on, and expect "why?" or "how would you know?" as the follow-up. There is nothing to type or submit.</p>
@@ -380,7 +382,7 @@ export function renderHub(w) {
   const due = [...(w.meta.dueList || [])];
   if (hasVideoDiscussion(w)) due.push(w.number === 15 ? `**Week 15 Video Discussion** (every section): your video this week (50 pts), no replies. Canvas has the date.` : `**Week ${w.number} Video Discussion** (every section): your video this week (30 pts) and two reply videos by the end of next week (20 pts). Canvas has the dates.`);
   const graded = due.length
-    ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul><p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
+    ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul>${w.meta.excel ? `<p>${inline(w.meta.excel)}</p>` : ''}<p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
     : `<div class="panel graded"><h3>Graded work this week</h3><p>Nothing is due this week.</p></div>`;
   const during = w.slides.length
     ? `<div class="panel">
