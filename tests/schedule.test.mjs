@@ -48,3 +48,29 @@ test('weekday-and-date pairs are real 2027 dates', () => {
     }
   }
 });
+
+test('Spring discussion dates include both opening weeks and the breaks', () => {
+  const hub = n => readFileSync(join(ROOT, 'weeks', 'w' + String(n).padStart(2, '0'), 'index.html'), 'utf8');
+  assert.match(hub(0), /9 of 10/);
+  assert.match(hub(0), /10 raw points/);
+  assert.equal(Object.keys(schedule.videos).length, 14);
+  for (const [week, [due, reply]] of Object.entries(schedule.videos)) {
+    assert.ok(hub(week).includes('by ' + due + ' at 11:59 PM ET'));
+    if (reply) {
+      const reminder = week === '1' ? 3 : Number(week) + 1;
+      assert.ok(hub(reminder).includes('Week ' + week + ' Video Responses</strong>: two replies (10 pts each), ' + reply));
+    }
+  }
+  assert.match(hub(7), /Sun, Feb 21/);
+  assert.match(hub(11), /Sun, Mar 28/);
+  assert.match(hub(11), /Mon, Mar 29/);
+  assert.match(hub(15), /50 pts, no replies/);
+});
+
+test('Final practice pages follow Spring assessment rules', () => {
+  for (const lab of ['final-prep', 'final-review']) {
+    const page = readFileSync(join(ROOT, 'labs', lab, 'index.html'), 'utf8');
+    assert.match(page, /LockDown Browser/);
+    assert.doesNotMatch(page, /no proctoring|will appear on every final/i);
+  }
+});

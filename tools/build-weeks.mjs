@@ -325,7 +325,14 @@ export function discussionQuestions(w) {
 // Midterm and Finals weeks (Label: Midterm Week / Finals Week, or Video: none).
 // Weeks 1 and 2 are online for every section, so all students post one.
 export const hasVideoDiscussion = w => !/^none$/i.test(w.meta.video || '') && !/midterm|final/i.test(`${w.meta.label || ''}`) && w.number !== 7 && discussionQuestions(w).length > 0;
-const videoWhere = w => w.meta.video && !/^none$/i.test(w.meta.video) ? inline(w.meta.video) : (w.number === 15 ? `Post it in the <strong>Week 15 Video Discussion</strong> in Canvas by the end of this week's module. There are no reply videos this week. Canvas has the prompt, points, and due date.` : `Post it in the <strong>Week ${w.number} Video Discussion</strong> in Canvas by the end of this week's module, then reply on video to at least two classmates by the end of the following week. Canvas has the prompt, points, and due dates.`);
+const { videos } = JSON.parse(readFileSync(join(ROOT, 'content/schedule.json'), 'utf8'));
+const videoWhere = w => {
+  const dates = videos[w.number];
+  if (!dates) return inline(w.meta.video || 'Check Canvas for the discussion instructions.');
+  const [first, reply] = dates;
+  const next = reply ? `Reply by video to two different classmates by ${reply} at 11:59 PM ET.` : 'No replies are due for this discussion.';
+  return `Post in the <strong>Week ${w.number} Video Discussion</strong> in Canvas by ${first} at 11:59 PM ET. ${next}`;
+};
 const videoRecipe = `<ul class="video-recipe"><li><strong>Your answer</strong>, stated in one sentence.</li><li><strong>Your reason</strong>: the number, step, or idea from this week that backs it up.</li><li><strong>One example</strong> from a Cowford subsidiary or a real business.</li></ul>`;
 
 export function renderDiscussCallout(w) {
@@ -380,7 +387,19 @@ export function renderHub(w) {
   const extraBefore = Object.entries(b).filter(([k]) => !KNOWN_BEFORE.has(k)).map(([k, bs]) => panel(w.beforeTitles?.[k] || k, bs.map(renderBlock).join('')));
   const outline = w.slides.map((s, i) => `<li><a href="present/#s${i + 1}">${inline(s.title)}</a></li>`).join('');
   const due = [...(w.meta.dueList || [])];
-  if (hasVideoDiscussion(w)) due.push(w.number === 15 ? `**Week 15 Video Discussion** (every section): your video this week (50 pts), no replies. Canvas has the date.` : `**Week ${w.number} Video Discussion** (every section): your video this week (30 pts) and two reply videos by the end of next week (20 pts). Canvas has the dates.`);
+  if (hasVideoDiscussion(w) && videos[w.number]) {
+    const [first, reply] = videos[w.number];
+    const points = reply ? '30 pts' : '50 pts, no replies';
+    due.push(`**Week ${w.number} Video Discussion** (every section): first video (${points}), ${first}, 11:59 PM ET.`);
+  }
+  for (const [week, [, reply]] of Object.entries(videos)) {
+    // Both opening weeks share a reply deadline. Week 10 replies follow spring break.
+    const reminderWeek = Number(week) === 1 ? 3 : Number(week) + 1;
+    if (reply && reminderWeek === w.number) {
+      due.push(`**Week ${week} Video Responses**: two replies (10 pts each), ${reply}, 11:59 PM ET.`);
+    }
+  }
+  if (w.number === 16) due.push('Optional Extra Credit Quiz (up to 5 bonus points), Apr 24 to 30.');
   const graded = due.length
     ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul>${w.meta.excel ? `<p>${inline(w.meta.excel)}</p>` : ''}<p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
     : `<div class="panel graded"><h3>Graded work this week</h3><p>Nothing is due this week.</p></div>`;
