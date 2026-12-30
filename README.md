@@ -12,12 +12,15 @@ The eight subsidiaries are Bakery, Coffee, Fitness, Brewery, Medical Supply, Log
 
 | Week | Resource | Path | Format |
 | --- | --- | --- | --- |
-| 1–3 | Foundations, Process Design, Capacity | No lab yet | Directory placeholders |
+| 1 | Break-Even | `labs/w1-breakeven/` | Break-even, realistic volume and productivity |
+| 2 | Process Flow | `labs/w2-process/` | Throughput time, cycle time and bottlenecks |
+| 3 | Capacity and Bottlenecks | `labs/w3-capacity/` | Bottleneck finder, five focusing steps, decision rules |
 | 4 | Cowford Coffee Quantitative Forecasting | `labs/w4-forecasting/` | Classroom forecasting workspace |
 | 4 | Archived Fall Netflix Excel activity | `labs/w4-netflix/` | Fall reference and Starbucks template |
 | 5 | Qualitative and Regression Forecasting | `labs/w5-forecasting/` | Explorers and practice |
-| 6 | Operations Planning | `labs/w6-mrp/` | Aggregate planning, sequencing, MRP and CPM/PERT |
+| 6 | Operations Planning | `labs/w6-mrp/` | Aggregate planning, sequencing and MRP (CPM/PERT is in Week 14) |
 | 7 | Midterm Preparation | `labs/midterm-prep/` | Separate practice review, in week order |
+| 8 | Sourcing | `labs/w8-sourcing/` | Total acquisition cost, preference matrix and bullwhip simulator |
 | 8 | Supply Chain Disruption | `labs/w8-supply-chain/?seed=3504-W8-04` | Medical Supply simulator |
 | 9 | Inventory Management | `labs/w9-inventory/` | Logistics EOQ, safety stock, ROP and criticality |
 | 10 | Lean Systems and Vendor Relationships | `labs/w10-lean/` | Coffee flow and countermeasure planning |
@@ -28,6 +31,7 @@ The eight subsidiaries are Bakery, Coffee, Fitness, Brewery, Medical Supply, Log
 | 12 | In-Class Session (slides, live activity, recap) | `labs/w12-session/` | Present mode or read mode; ten-second challenge builds X-bar/R charts; timing data stays in the browser |
 | 13 | Ethics, Sustainability and Global Operations | `labs/w13-sourcing/` | Brewery TCO and due diligence |
 | 13 | Sourcing Explorer (self-paced) | `labs/w13-explorer/` | Green Build walk with Lola June; pairs with W13.A; stores nothing |
+| 14 | Project Scheduling | `labs/w14-projects/` | Green Build CPM, PERT and crashing |
 | 14 | Performance Measurement and Continuous Improvement | `labs/w14-performance/` | Tech Services scorecard and PDCA |
 | 14 | Improvement Explorer (self-paced) | `labs/w14-explorer/` | Medical Supply walk with Lola June; pairs with W14.A; stores nothing |
 | 16 | Final Exam Study Guide | `labs/final-review/` | Format, coverage by week, competencies and formulas; no exam items |
@@ -42,7 +46,7 @@ New workspaces use independent illustrative data from the Notion instructor labs
 
 Instructor solutions and spoken talk tracks remain in instructor Notion pages. Do not put keys, instructor notes, graded item banks or instructor Notion links in this public repository or its history. An unlisted URL or noindex directive is not access control.
 
-Formats vary by topic. A four-phase format is not required for every resource. New workspaces provide no keyed correctness feedback; the instructor leads the debrief.
+Formats vary by topic. A four-phase format is not required for every resource. Classroom workspaces give no keyed feedback on the case itself; the instructor leads the debrief. The short key-points check at the end does give feedback, on separate practice questions.
 
 ## Maintenance
 
@@ -50,6 +54,7 @@ Formats vary by topic. A four-phase format is not required for every resource. N
 - `styles/shared.css`: existing course palette and styles.
 - `styles/classroom.css`: classroom workspace styles.
 - `js/classroom-cases.js`: student datasets and prompts only.
+- `js/keypoints.js` and `styles/keypoints.css`: the "Lock in the week" check at the end of each weekly lab. Original questions only: never copy Canvas quiz, class deck or recap questions into it.
 - `js/classroom.js`: saving, data/work export, import, printing and charts.
 - `labs/`: resource entry points and existing lab logic.
 - `docs/CANVAS-EMBEDDING.md`: complete URL list and embedding guidance.
