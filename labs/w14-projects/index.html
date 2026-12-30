@@ -31,13 +31,13 @@
   <section class="panel" aria-labelledby="p1">
     <h2 id="p1">1. Critical path (CPM)</h2>
     <p class="fine">Forward pass: ES = latest EF of the activities before it; EF = ES + days. Backward pass: LF = earliest LS of the activities after it; LS = LF − days. Slack = LS − ES.</p>
-    <div class="table-wrap"><table id="cpmTable"></table></div>
+    <div class="table-wrap" tabindex="0"><table id="cpmTable"></table></div>
     <div class="result" id="cpmResult" aria-live="polite"></div>
   </section>
   <section class="panel" aria-labelledby="p2">
     <h2 id="p2">2. Uncertainty (PERT)</h2>
     <p class="fine">Three time estimates for each activity. The expected times start out equal to the durations in Part 1.</p>
-    <div class="table-wrap"><table id="pertTable"></table></div>
+    <div class="table-wrap" tabindex="0"><table id="pertTable"></table></div>
     <p><label>Target finish (day) <input type="number" min="0" step="1" id="target"></label></p>
     <div class="result" id="pertResult" aria-live="polite"></div>
   </section>
@@ -45,8 +45,8 @@
     <h2 id="p3">3. Crashing</h2>
     <p class="fine">Every day the project runs costs Green Build overhead (site office, equipment rental, supervision). Buy a day back only when it costs less than the overhead it saves.</p>
     <p><label>Overhead per project day ($) <input type="number" min="0" step="100" id="indirect"></label></p>
-    <div class="table-wrap"><table id="crashTable"></table></div>
-    <div class="table-wrap"><table id="crashSteps"></table></div>
+    <div class="table-wrap" tabindex="0"><table id="crashTable"></table></div>
+    <div class="table-wrap" tabindex="0"><table id="crashSteps"></table></div>
     <div class="result" id="crashResult" aria-live="polite"></div>
   </section>
   <section class="panel" aria-labelledby="p4">

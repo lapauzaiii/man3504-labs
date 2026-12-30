@@ -35,11 +35,11 @@
         `<div><label class="q-opt pf-opt" data-k="${k}"><input type="${kind}" name="${id}" value="${k}"> <span class="q-letter" aria-hidden="true">${LETTERS[k]}</span><span class="q-text">${esc(o.t)}</span><span class="q-mark"></span></label></div>`).join('') + '</div>';
     }
     if (q.type === 'match') {
-      body += '<div class="table-wrap"><table class="pf-match"><tbody>' + v.left.map((p, k) =>
+      body += '<div class="table-wrap" tabindex="0"><table class="pf-match"><tbody>' + v.left.map((p, k) =>
         `<tr data-k="${k}"><th scope="row">${esc(p[0])}</th><td><select name="${id}-${k}" aria-label="Match for ${esc(p[0])}"><option value="">Choose…</option>${v.right.map(r => `<option>${esc(r)}</option>`).join('')}</select></td><td class="q-mark"></td></tr>`).join('') + '</tbody></table></div>';
     }
     if (q.type === 'order') {
-      body += '<p class="fine">Give each item its position, 1 = first.</p><div class="table-wrap"><table class="pf-match"><tbody>' + v.items.map((t, k) =>
+      body += '<p class="fine">Give each item its position, 1 = first.</p><div class="table-wrap" tabindex="0"><table class="pf-match"><tbody>' + v.items.map((t, k) =>
         `<tr data-k="${k}"><th scope="row">${esc(t)}</th><td><select name="${id}-${k}" aria-label="Position of ${esc(t)}"><option value="">Position…</option>${v.items.map((_, n) => `<option>${n + 1}</option>`).join('')}</select></td><td class="q-mark"></td></tr>`).join('') + '</tbody></table></div>';
     }
     return `<section class="panel practice-item pf-q" id="${id}">${head}${body}<div class="q-explain" hidden></div></section>`;
@@ -94,7 +94,7 @@
     const rows = Object.entries(byWeek).map(([w, s]) => `<tr${s.pts / s.max < 0.7 ? ' class="pf-weak"' : ''}><th scope="row">${esc(w)}</th><td>${Math.round(s.pts * 10) / 10} of ${s.max}</td><td>${Math.round(100 * s.pts / s.max)}%</td></tr>`).join('');
     out.innerHTML = `<h2>Your result: ${Math.round(got * 10) / 10} of ${max} points (${Math.round(100 * got / max)}%)</h2>
       <p>Rows marked in orange are below 70%. Open that week's recap and practice before the Final.</p>
-      <div class="table-wrap"><table><thead><tr><th scope="col">Topic</th><th scope="col">Points</th><th scope="col">Score</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Topic</th><th scope="col">Points</th><th scope="col">Score</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="actions"><button type="button" class="btn" id="again">Try a fresh copy</button> <a class="btn ghost" href="#q0">Review from the top</a></p>`;
     out.hidden = false;
     document.getElementById('submit').disabled = true;

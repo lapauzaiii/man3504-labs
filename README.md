@@ -32,7 +32,7 @@ The eight subsidiaries are Bakery, Coffee, Fitness, Brewery, Medical Supply, Log
 | 14 | Improvement Explorer (self-paced) | `labs/w14-explorer/` | Medical Supply walk with Lola June; pairs with W14.A; stores nothing |
 | 16 | Final Exam Study Guide | `labs/final-review/` | Format, coverage by week, competencies and formulas; no exam items |
 | 16 | Final Review Explorer (self-paced) | `labs/final-review/explorer/` | Brewery canning line; 19 checked practice calculations; stores nothing |
-| 16 | In-Class Session: Putting the Semester Together | `labs/w16-session/` | Present or read mode; practice rounds with reveals |
+| 16 | Fall 2026 In-Class Session (archived) | `archive/fall-2026/w16-session/` | `labs/w16-session/` now points students to Finals Week |
 
 Classroom labs and midterm review are ungraded. The active Spring Week 4 route is the Cowford Forecasting Lab. Canvas is authoritative for submissions, grades and current deadlines.
 

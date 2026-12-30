@@ -7,7 +7,7 @@ const M = require('../labs/final-review/explorer/model.js');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const guide = read('labs/final-review/index.html');
 const rev = read('labs/final-review/explorer/index.html') + read('labs/final-review/explorer/review.js') + read('labs/final-review/explorer/model.js');
-const sess = read('labs/w16-session/index.html') + read('labs/w16-session/session.js');
+const sess = read('archive/fall-2026/w16-session/index.html') + read('archive/fall-2026/w16-session/session.js');
 const P = Object.fromEntries(M.STOPS.flatMap(s => s.problems).map(p => [p.id, p]));
 const near = (a, b, t) => Math.abs(a - b) <= t;
 

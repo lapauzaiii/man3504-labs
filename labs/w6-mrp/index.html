@@ -692,7 +692,7 @@ select:focus, input[type="number"]:focus {
       </div>
 
       <button class="run-btn" onclick="runMRP()">Explode MRP →</button>
-      <div class="mrp-table-wrap" id="mrp-output" style="display:none;"></div>
+      <div class="mrp-table-wrap" tabindex="0" id="mrp-output" style="display:none;"></div>
       <div class="result-banner" id="mrp-result"></div>
     </div>
 
@@ -1077,7 +1077,7 @@ const JOBS = [
 ];
 
 (function initSeqTable(){
-  let h='<div class="seq-table-wrap"><table class="seq-table"><thead><tr>';
+  let h='<div class="seq-table-wrap" tabindex="0"><table class="seq-table"><thead><tr>';
   ['Job','Description','Proc. Time (hrs)','Due (hrs)','Revenue'].forEach(c=>h+=`<th>${c}</th>`);
   h+='</tr></thead><tbody>';
   JOBS.forEach(j=>{
@@ -1123,7 +1123,7 @@ function runSeq(rule){
 
   let h=`<div style="margin-top:.75rem;">
     <div class="section-label">${label} — Results</div>
-    <div class="seq-table-wrap"><table class="seq-table"><thead><tr>`;
+    <div class="seq-table-wrap" tabindex="0"><table class="seq-table"><thead><tr>`;
   ['Order','Job','Description','Proc.','Completion','Due','Lateness','Tardiness'].forEach(c=>h+=`<th>${c}</th>`);
   h+='</tr></thead><tbody>';
   rows.forEach((r,i)=>{
@@ -1186,7 +1186,7 @@ function runMRP(){
     r.oh_end = projOH;
   });
 
-  let h='<div class="mrp-table-wrap"><table class="mrp-table"><thead><tr>';
+  let h='<div class="mrp-table-wrap" tabindex="0"><table class="mrp-table"><thead><tr>';
   h+='<th class="row-hdr">MRP Record — Sterile Liners</th>';
   weeks.forEach(w=>h+=`<th>Wk ${w}</th>`);
   h+='</tr></thead><tbody>';
