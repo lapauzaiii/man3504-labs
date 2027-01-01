@@ -10,6 +10,8 @@
   <script src="model.js" defer></script>
   <script src="app.js" defer></script>
   <script src="../../js/labframe.js" defer></script>
+  <link rel="stylesheet" href="../../styles/keypoints.css">
+  <script src="../../js/keypoints.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lab</a>
@@ -26,7 +28,7 @@
     <h2 id="bq">The business question</h2>
     <p class="q-big">Should Cowford Logistics buy a second sorter, or can it reach 1,200 parcels a day with the one it has?</p>
     <p>Real world first: Chick-fil-A found that one speaker box and one window held its drive-thru line back, so it added tablet order-takers, lanes, and outside delivery right at that step. Your job is the same move at Cowford: find the step that holds everything back, try the cheap fix, then decide whether to spend money.</p>
-    <p class="fine">About 15 minutes. Works on a phone. At the end you write a one-sentence recommendation.</p>
+    <p class="fine">About 15 minutes. Works on a phone. Come away with a one-sentence recommendation you can defend in class.</p>
   </section>
 
   <section class="panel" aria-labelledby="p1">
@@ -59,8 +61,26 @@
     <div id="exampleOut" class="result" hidden aria-live="polite"></div>
   </section>
 
+  <section class="panel" aria-labelledby="p1b">
+    <h2 id="p1b">2. Exploit or elevate?</h2>
+    <p>You found the constraint: sorting. The five focusing steps say to <strong>identify</strong> it, <strong>exploit</strong> it (get everything out of what you have), <strong>subordinate</strong> everything else to it, and only then <strong>elevate</strong> it (spend money). Then <strong>repeat</strong>.</p>
+    <p class="fine">The idle minutes are made up for this lab: the sorter sits still during breaks, changeovers, and jams.</p>
+    <div class="grid-3">
+      <label>Shift length (minutes)<input id="shift" type="number" min="1" step="any" value="480" inputmode="decimal"></label>
+      <label>Sorter idle minutes in the shift<input id="idle" type="number" min="0" step="any" value="60" inputmode="decimal"></label>
+      <label>Demand (parcels per day)<input id="focusDemand" type="number" min="0" step="any" value="1200" inputmode="decimal"></label>
+    </div>
+    <div class="scenario-pick" role="group" aria-label="Focusing steps to apply">
+      <button type="button" class="btn ghost" data-focus="exploit" aria-pressed="false">Exploit: keep the sorter running through breaks</button>
+      <button type="button" class="btn ghost" data-focus="subordinate" aria-pressed="false">Subordinate: release parcels at the sorter's pace</button>
+      <button type="button" class="btn ghost" data-focus="elevate" aria-pressed="false">Elevate: buy a second sorter</button>
+    </div>
+    <div class="result" id="focusResult" aria-live="polite"></div>
+    <p><strong>Try it.</strong> Turn on exploit alone. Then turn it off and try elevate alone. Which one would you pay for, and what would have to change for you to pick the other?</p>
+  </section>
+
   <section class="panel" aria-labelledby="p2">
-    <h2 id="p2">2. Measure capacity</h2>
+    <h2 id="p2">3. Measure capacity</h2>
     <p>Starts with the Logistics sort center from class. Try your own numbers.</p>
     <div class="grid-3">
       <label>Design capacity<input id="design" type="number" min="0" step="any" value="1200"></label>
@@ -71,7 +91,7 @@
   </section>
 
   <section class="panel" aria-labelledby="p3">
-    <h2 id="p3">3. Decide before you know demand</h2>
+    <h2 id="p3">4. Decide before you know demand</h2>
     <p>Green Build's facility decision from class. Change the probabilities or payoffs and watch the expected values. Probabilities must add up to 1.</p>
     <div class="table-wrap" tabindex="0">
       <table class="ev-table">
@@ -80,8 +100,11 @@
       </table>
     </div>
     <div class="result" id="evResult" aria-live="polite"></div>
-    <p class="fine">Expected value is a long-run average. Ask what happens to the company in the worst row before you trust it.</p>
+    <p class="fine">Expected value is a long-run average. Ask what happens to the company in the worst row before you trust it. The cautious rule asks exactly that question, and neither it nor the optimistic rule uses the probabilities.</p>
+    <p><strong>Try it.</strong> Leave the probabilities alone and change only Build's payoff in low demand. Which rules change their answer?</p>
   </section>
+
+  <section data-keypoints="w03" aria-label="Key points check"></section>
 
   <section class="panel recommend discuss" aria-labelledby="p4">
     <h2 id="p4">Be ready to answer in class</h2>
