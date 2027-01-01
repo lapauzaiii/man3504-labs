@@ -30,7 +30,7 @@
         ${hot ? '<span class="badge">Bottleneck</span>' : ''}<h3>${esc(s.name)}</h3>
         <div class="row"><label>Minutes<input type="number" min="0.05" step="any" inputmode="decimal" data-i="${i}" data-f="minutes" value="${s.minutes}"></label>
         <label>People<input type="number" min="1" step="1" inputmode="numeric" data-i="${i}" data-f="resources" value="${s.resources}"></label></div>
-        <p class="stat">Pace: one unit every ${num(s.effective)} min</p>
+        <p class="stat">One unit every ${num(s.effective)} min · busy ${num(s.effective / r.pace * 100, 0)}% of the time</p>
         <button type="button" class="btn ghost plus" data-add="${i}">+1 person or machine</button>
       </div>`;
     }).join('<span class="arrow" aria-hidden="true">→</span>');
@@ -39,6 +39,7 @@
     $('#flowResult').innerHTML = `
       <p>Throughput time = ${r.rows.map(s => num(s.minutes)).join(' + ')} = <strong>${num(r.throughputTime)} minutes</strong> for one unit, start to finish</p>
       <p>Bottleneck${many ? 's' : ''}: <strong>${r.bottlenecks.map(esc).join(' and ')}</strong>, at ${num(r.pace)} minutes per unit${many ? ' (tied)' : ''}</p>
+      <p>Cycle time = <strong>${num(r.pace)} minutes</strong>, the time between finished units. The slowest step sets it.</p>
       <p class="big">Output rate = 60 ÷ ${num(r.pace)} = ${num(r.perHour, 1)} ${u} per hour</p>
       <p class="fine">Compared with the start: throughput time ${delta(r.throughputTime - base.throughputTime, 'min')}, output ${delta(r.perHour - base.perHour, u + ' per hour')}.</p>`;
     $('#log').innerHTML = log.map(l => `<li>${esc(l)}</li>`).join('') || '<li>No changes yet.</li>';

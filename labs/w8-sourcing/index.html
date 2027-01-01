@@ -10,6 +10,8 @@
   <script src="model.js" defer></script>
   <script src="app.js" defer></script>
   <script src="../../js/labframe.js" defer></script>
+  <link rel="stylesheet" href="../../styles/keypoints.css">
+  <script src="../../js/keypoints.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lab</a>
@@ -37,19 +39,32 @@
     <p id="tacNote" class="fine"></p>
     <div class="grid-3" id="shared"></div>
     <div class="flow" id="suppliers"></div>
-    <div class="table-wrap"><table id="tacTable"></table></div>
+    <div class="table-wrap" tabindex="0"><table id="tacTable"></table></div>
     <div class="result" id="tacResult" aria-live="polite"></div>
     <p class="actions"><button type="button" class="btn ghost" id="resetTac">Reset this scenario</button></p>
   </section>
   <section class="panel" aria-labelledby="p2">
     <h2 id="p2">2. Preference matrix: Cowford Coffee roasters</h2>
     <p class="fine">Weights must add to 1.00. Scores are out of 100. Weighted total = sum of weight × score.</p>
-    <div class="table-wrap"><table id="pmTable" class="ev-table"></table></div>
+    <div class="table-wrap" tabindex="0"><table id="pmTable" class="ev-table"></table></div>
     <div class="result" id="pmResult" aria-live="polite"></div>
     <p class="actions"><button type="button" class="btn ghost" id="resetPm">Reset the matrix</button></p>
   </section>
+  <section class="panel" aria-labelledby="pb">
+    <h2 id="pb">3. Start a bullwhip</h2>
+    <p>Cowford Coffee's customers buy 100 bags of beans a week. In week 3 they start buying more and keep buying at the new level. Each company up the chain orders what it was just asked for, plus extra to raise its own safety stock. Watch what the importer sees.</p>
+    <div class="grid-3">
+      <label>New weekly sales (bags)<input id="bwNew" type="number" min="0" max="300" step="5" value="110" inputmode="decimal"></label>
+      <label>Weeks of extra stock each company adds<select id="bwK"><option value="0">0 (order only what was asked for)</option><option value="0.5">Half a week</option><option value="1" selected>1 week</option><option value="2">2 weeks</option></select></label>
+      <label class="check"><input id="bwShare" type="checkbox"> Everyone sees Coffee's sales data</label>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Orders by week"><table id="bwTable"></table></div>
+    <div class="result" id="bwResult" aria-live="polite"></div>
+    <p><strong>Try it.</strong> Predict the importer's biggest order before you change the extra stock to 2 weeks. Then share the sales data. Why does the swing shrink but not vanish?</p>
+    <p class="fine">A simplified model: orders go up the chain in the same week, and each company adds extra stock only when its demand changes.</p>
+  </section>
   <section class="panel" aria-labelledby="p3">
-    <h2 id="p3">3. Predict, then check</h2>
+    <h2 id="p3">4. Predict, then check</h2>
     <ol>
       <li>Cans: Pacific Can cuts its lead time from 30 days to 10. Does it now win? Which cost line moved?</li>
       <li>Cans: what unit price would Pacific Can need to tie CanCo Regional?</li>
@@ -59,6 +74,8 @@
     </ol>
     <p class="fine">The Cowford Medical Supply disruption simulator is part of W8.D. Open it from that assignment in Canvas, not from here.</p>
   </section>
+
+  <section data-keypoints="w08" aria-label="Key points check"></section>
 
   <section class="panel recommend discuss" aria-labelledby="rec-h">
     <h2 id="rec-h">Be ready to answer in class</h2>

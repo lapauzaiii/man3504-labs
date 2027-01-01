@@ -7,109 +7,6 @@
 const analytics = new LabAnalytics('W5-Forecasting');
 
 // ============================================
-// Phase 1: Regression Calculator
-// ============================================
-
-function calculateRegression(months, trendStrength, baseDemand) {
-  // Generate synthetic data matching Cowford Coffee cold brew scenario
-  const data = [];
-  for (let t = 1; t <= months; t++) {
-    const noise = (Math.random() - 0.5) * 30; // ±15 unit variation
-    const demand = baseDemand + trendStrength * t + noise;
-    data.push({ t, demand: Math.round(demand) });
-  }
-
-  // Calculate regression statistics
-  const n = data.length;
-  const sumT = data.reduce((sum, d) => sum + d.t, 0);
-  const sumD = data.reduce((sum, d) => sum + d.demand, 0);
-  const sumTD = data.reduce((sum, d) => sum + d.t * d.demand, 0);
-  const sumT2 = data.reduce((sum, d) => sum + d.t * d.t, 0);
-
-  const tMean = sumT / n;
-  const dMean = sumD / n;
-
-  // Slope (b) and intercept (a)
-  const b = (n * sumTD - sumT * sumD) / (n * sumT2 - sumT * sumT);
-  const a = dMean - b * tMean;
-
-  // R-squared
-  const ssRes = data.reduce((sum, d) => {
-    const predicted = a + b * d.t;
-    return sum + Math.pow(d.demand - predicted, 2);
-  }, 0);
-  const ssTot = data.reduce((sum, d) => sum + Math.pow(d.demand - dMean, 2), 0);
-  const rSquared = 1 - (ssRes / ssTot);
-
-  // Forecast for next period
-  const nextT = months + 1;
-  const forecast = a + b * nextT;
-
-  // Standard error
-  const mse = ssRes / (n - 2);
-  const stdError = Math.sqrt(mse);
-  const ci95Upper = forecast + 1.96 * stdError;
-  const ci95Lower = forecast - 1.96 * stdError;
-
-  return {
-    data,
-    slope: MathUtils.round(b, 2),
-    intercept: MathUtils.round(a, 2),
-    rSquared: MathUtils.round(rSquared, 3),
-    forecast: Math.round(forecast),
-    ci95Upper: Math.round(ci95Upper),
-    ci95Lower: Math.round(ci95Lower),
-    stdError: MathUtils.round(stdError, 2),
-    equation: `ŷ = ${MathUtils.round(a, 1)} + ${MathUtils.round(b, 2)}x`,
-  };
-}
-
-function displayRegressionResults(result) {
-  const container = DOMUtils.query('#regression-results');
-  container.innerHTML = '';
-
-  // Regression equation and fit
-  const eqBox = DOMUtils.create('div', 'calculation-result');
-  eqBox.innerHTML = `
-    <strong>Regression Equation:</strong><br>
-    ${result.equation}<br>
-    <br>
-    <strong>Regression Fit (R²):</strong> ${result.rSquared}<br>
-    <strong>Interpretation:</strong> ${(result.rSquared * 100).toFixed(1)}% of the variation in cold brew demand is explained by the linear trend.
-  `;
-  container.appendChild(eqBox);
-
-  // Forecast
-  const forecastBox = DOMUtils.create('div', 'calculation-result');
-  forecastBox.innerHTML = `
-    <strong>Forecast for Month ${result.data.length + 1}:</strong> ${result.forecast} units<br>
-    <strong>95% Confidence Interval:</strong> [${result.ci95Lower}, ${result.ci95Upper}] units<br>
-    <br>
-    <strong>Interpretation:</strong> Plan inventory for the range, not a single point. If actual demand falls outside this range, the underlying trend may have changed.
-  `;
-  container.appendChild(forecastBox);
-
-  analytics.track('regression_calculated', {
-    months: result.data.length,
-    rSquared: result.rSquared,
-    forecast: result.forecast,
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const calcBtn = DOMUtils.query('#calc-regression');
-  if (calcBtn) {
-    calcBtn.addEventListener('click', () => {
-      const months = parseInt(DOMUtils.query('#months-input').value);
-      const trend = parseInt(DOMUtils.query('#trend-strength').value);
-      const base = parseInt(DOMUtils.query('#base-demand').value);
-      const result = calculateRegression(months, trend, base);
-      displayRegressionResults(result);
-    });
-  }
-});
-
-// ============================================
 // Phase 1: Method Selection Scenarios
 // ============================================
 
@@ -205,7 +102,7 @@ function displayScenarios() {
     let showingAnswer = false;
     const card = DOMUtils.create('button', 'flashcard');
     card.setAttribute('type', 'button');
-    card.setAttribute('aria-label', `Scenario ${idx + 1}: ${s.cowford}. Click to show answer.`);
+    card.setAttribute('aria-pressed', 'false');
 
     const renderCard = () => {
       card.innerHTML = '';
@@ -249,12 +146,7 @@ function displayScenarios() {
 
     card.addEventListener('click', () => {
       showingAnswer = !showingAnswer;
-      card.setAttribute(
-        'aria-label',
-        showingAnswer
-          ? `Scenario ${idx + 1}: ${s.cowford}. Answer shown. Click to return to question.`
-          : `Scenario ${idx + 1}: ${s.cowford}. Click to show answer.`
-      );
+      card.setAttribute('aria-pressed', String(showingAnswer));
       renderCard();
       analytics.track('scenario_flashcard_toggled', {
         scenario: s.id,
@@ -342,12 +234,7 @@ function initializeQuizzes() {
 
     const card = DOMUtils.create('button', 'flashcard');
     card.setAttribute('type', 'button');
-    card.setAttribute(
-      'aria-label',
-      showingAnswer
-        ? `Question ${currentIndex + 1}. Answer shown. Click to return to question.`
-        : `Question ${currentIndex + 1}. Click to show answer.`
-    );
+    card.setAttribute('aria-pressed', String(showingAnswer));
 
     const surface = DOMUtils.create('div', 'flashcard-surface');
     const side = DOMUtils.create('div', 'flashcard-side');
@@ -534,13 +421,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeQuizzes();
   initializeDiagnostic();
   initializeReadinessChecklist();
-
-  // Auto-run first regression
-  const months = parseInt(DOMUtils.query('#months-input').value);
-  const trend = parseInt(DOMUtils.query('#trend-strength').value);
-  const base = parseInt(DOMUtils.query('#base-demand').value);
-  const result = calculateRegression(months, trend, base);
-  displayRegressionResults(result);
 
   analytics.track('lab_loaded', { week: 5 });
 });
