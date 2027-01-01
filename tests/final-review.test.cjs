@@ -34,12 +34,12 @@ test('checker accepts answers within tolerance and formatted input', () => {
   for (const s of M.STOPS) assert.ok(s.think.best >= 0 && s.think.best < s.think.options.length);
 });
 
-test('study guide coverage matches the Spring 2027 Final: 300 points, 20% Weeks 1-6, 80% split over Weeks 8-14', () => {
+test('study guide coverage matches the Spring 2027 Final: 300 points, 62 from Weeks 1-6, 238 from Weeks 8-14', () => {
   assert.match(guide, /300 points/);
   assert.match(guide, /One attempt, 180 minutes/);
-  const share = 80 / 7;
-  assert.ok(Math.abs(20 + 7 * share - 100) < 1e-9);
-  assert.equal((guide.match(/About 11\.43%/g) || []).length, 7);
+  const points = [...guide.matchAll(/<tr><td>(?:1 to 6|8|9|1[0-4])<\/td><td>[^<]*<\/td><td>(\d+)<\/td><\/tr>/g)].map(m => Number(m[1]));
+  assert.deepEqual(points, [62, 34, 34, 34, 34, 34, 34, 34]);
+  assert.equal(points.reduce((a, b) => a + b), 300);
 });
 
 test('final prep pages store nothing and make no unconfirmed promises', () => {
