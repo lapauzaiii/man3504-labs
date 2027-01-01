@@ -123,11 +123,11 @@
         <button type="button" class="btn ghost" id="tamperNew">New day (different noise)</button>
       </div>
       <div class="pair">
-        <figure class="chart-card">
+        <figure tabindex="0" class="chart-card">
           <figcaption><strong>Leave it alone</strong> <span id="tLeaveStat" class="stat"></span></figcaption>
           <svg id="tLeave" class="chart" viewBox="0 0 460 200" role="img" aria-label="Loaf weights when the setting is left alone"></svg>
         </figure>
-        <figure class="chart-card">
+        <figure tabindex="0" class="chart-card">
           <figcaption><strong>Adjust by the full error every time</strong> <span id="tAdjStat" class="stat"></span></figcaption>
           <svg id="tAdj" class="chart" viewBox="0 0 460 200" role="img" aria-label="Loaf weights when the operator adjusts after every loaf"></svg>
         </figure>
@@ -217,7 +217,7 @@
           <button type="button" class="btn ghost" id="downloadCsv">Download CSV</button>
           <button type="button" class="btn ghost danger" id="clearData">Clear</button>
         </div>
-        <div class="table-wrap"><table class="entry" id="entryTable" aria-describedby="entryHelp"></table></div>
+        <div class="table-wrap" tabindex="0"><table class="entry" id="entryTable" aria-describedby="entryHelp"></table></div>
         <p class="fine" id="entryHelp">Times in seconds. When you press Stop, your time drops into the first empty cell of the current round. You can type over any value. A row needs every cell filled before it is charted.</p>
       </div>
       <details class="recap">
@@ -231,15 +231,15 @@
       <p class="tag">Live activity · Charts from your data</p>
       <h2 id="h7">Our charts: trial limits from Round 1</h2>
       <div class="kpis" id="kpis" aria-live="polite"></div>
-      <figure class="chart-card wide">
+      <figure tabindex="0" class="chart-card wide">
         <figcaption><strong>X-bar chart</strong> · subgroup means (seconds)</figcaption>
         <svg id="xChart" class="chart" viewBox="0 0 900 260" role="img" aria-label="X-bar chart of subgroup means"></svg>
       </figure>
-      <figure class="chart-card wide">
+      <figure tabindex="0" class="chart-card wide">
         <figcaption><strong>R chart</strong> · subgroup ranges (seconds)</figcaption>
         <svg id="rChart" class="chart" viewBox="0 0 900 200" role="img" aria-label="R chart of subgroup ranges"></svg>
       </figure>
-      <div class="table-wrap"><table class="ex-table num" id="statTable"></table></div>
+      <div class="table-wrap" tabindex="0"><table class="ex-table num" id="statTable"></table></div>
       <details class="expand">
         <summary>Show the arithmetic</summary>
         <div id="mathOut"></div>
@@ -274,7 +274,7 @@
     <!-- 9 -->
     <section class="slide" id="s9" data-title="Reading the chart" aria-labelledby="h9">
       <p class="tag">W12.A Section 3</p>
-      <h2 id="h9">Not just "outside the lines": the Western Electric rules</h2>
+      <h2 id="h9">Not just "outside the lines": the four course signal rules</h2>
       <div class="rules">
         <div class="rule"><span>1</span><p><strong>One point beyond 3σ.</strong> Investigate now.</p></div>
         <div class="rule"><span>2</span><p><strong>Eight in a row on one side</strong> of the centerline. The mean has shifted and stayed shifted.</p></div>
@@ -327,7 +327,7 @@
           <input type="range" id="sgIn" min="0.5" max="6" step="0.1" value="2">
         </label>
       </div>
-      <figure class="chart-card wide">
+      <figure tabindex="0" class="chart-card wide">
         <svg id="capChart" class="chart" viewBox="0 0 900 220" role="img" aria-label="Process distribution against specification limits"></svg>
       </figure>
       <div class="kpis" id="capKpis" aria-live="polite"></div>
@@ -353,22 +353,18 @@
     <section class="slide" id="s13" data-title="Exit ticket" aria-labelledby="h13">
       <p class="tag">Last five minutes</p>
       <h2 id="h13">Exit ticket</h2>
-      <p>Answer for <strong>any process you know</strong>: a job, a team, a campus office, or a Cowford subsidiary. Nothing here is submitted.</p>
-      <div class="ticket">
-        <label>What is the operational problem?<textarea rows="2" data-ticket="1"></textarea></label>
-        <label>What measurement would diagnose it, and what would one subgroup be?<textarea rows="2" data-ticket="2"></textarea></label>
-        <label>What intervention would you test, and when would you leave it alone?<textarea rows="2" data-ticket="3"></textarea></label>
-        <label>What evidence would change your mind?<textarea rows="2" data-ticket="4"></textarea></label>
-      </div>
-      <div class="controls">
-        <button type="button" class="btn" id="copyTicket">Copy my answers</button>
-        <span class="fine" id="copyNote" aria-live="polite"></span>
-      </div>
+      <p>Think about <strong>any process you know</strong>: a job, a team, a campus office, or a Cowford subsidiary. Nothing to type or submit. We go around the room with these four questions, so have an answer ready for each.</p>
+      <ol class="ticket">
+        <li>What is the operational problem?</li>
+        <li>What measurement would diagnose it, and what would one subgroup be?</li>
+        <li>What intervention would you test, and when would you leave it alone?</li>
+        <li>What evidence would change your mind?</li>
+      </ol>
       <div class="card next">
         <h3>Next in Canvas</h3>
         <ul class="tight">
-          <li><strong>W12.C</strong> concept check: unlimited attempts, highest score counts</li>
-          <li><strong>W12.D</strong> Cowford Coffee: SPC at Scale. Read the full case first and keep its data table open.</li>
+          <li><strong>W12.C</strong> concept check: unlimited attempts, highest adjusted score counts</li>
+          <li><strong>W12.D</strong> Cowford Coffee: SPC at Scale. Start the workbook, complete the quiz (40 points), then finish and upload the workbook (10 points). Use the Subgroup 21 sheet for your video.</li>
         </ul>
       </div>
       <details class="recap">

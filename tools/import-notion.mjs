@@ -10,14 +10,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseWeek } from './build-weeks.mjs';
+import { normalizeSiteLinks, parseWeek } from './build-weeks.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export function extractContent(fetched) {
   const m = fetched.match(/<content>\n?([\s\S]*?)\n?<\/content>/);
   const body = m ? m[1] : fetched;
-  return body
+  return normalizeSiteLinks(body)
     .replace(/\n*<page\b[^>]*>[\s\S]*?<\/page>\n?/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim() + '\n';

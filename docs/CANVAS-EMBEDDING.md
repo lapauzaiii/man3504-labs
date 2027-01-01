@@ -1,33 +1,35 @@
-# Canvas Embedding — Fall 2026
+# Canvas links | Spring 2027
 
-GitHub Pages resources do not send scores or responses to Canvas. Classroom labs and midterm practice are ungraded; the Netflix page is assignment support.
+Use the weekly hubs for preparation, class decks and recaps. Use Canvas for submissions. In Week 8, keep the ungraded sourcing lab separate from the assigned simulator. In Weeks 4, 6, 12 and 14, start the workbook first and upload it after the quiz.
 
 ## Resource URLs
 
-| Week | Resource | URL |
-| --- | --- | --- |
-| 4 | Quantitative Forecasting | https://lapauzaiii.github.io/man3504-labs/labs/w4-forecasting/ |
-| 4 | Netflix Excel Assignment | https://lapauzaiii.github.io/man3504-labs/labs/w4-netflix/ |
-| 5 | Qualitative and Regression Forecasting | https://lapauzaiii.github.io/man3504-labs/labs/w5-forecasting/ |
-| 6 | Operations Planning, including CPM/PERT | https://lapauzaiii.github.io/man3504-labs/labs/w6-mrp/ |
-| 7 | Midterm Practice Review | https://lapauzaiii.github.io/man3504-labs/labs/midterm-prep/ |
-| 8 | Supply Chain Simulator | https://lapauzaiii.github.io/man3504-labs/labs/w8-supply-chain/?seed=3504-W8-04 |
-| 9 | Inventory Management | https://lapauzaiii.github.io/man3504-labs/labs/w9-inventory/ |
-| 10 | Lean Systems and Vendor Relationships | https://lapauzaiii.github.io/man3504-labs/labs/w10-lean/ |
-| 10 | Lean Explorer (self-paced) | https://lapauzaiii.github.io/man3504-labs/labs/w10-explorer/ |
-| 11 | Quality and Performance Management | https://lapauzaiii.github.io/man3504-labs/labs/w11-quality/ |
-| 11 | Quality Explorer (self-paced) | https://lapauzaiii.github.io/man3504-labs/labs/w11-explorer/ |
-| 12 | Statistical Process Control | https://lapauzaiii.github.io/man3504-labs/labs/w12-spc/ |
-| 12 | In-Class Session (slides and recap) | https://lapauzaiii.github.io/man3504-labs/labs/w12-session/ |
-| 13 | Ethics, Sustainability and Global Operations | https://lapauzaiii.github.io/man3504-labs/labs/w13-sourcing/ |
-| 13 | Sourcing Explorer (self-paced) | https://lapauzaiii.github.io/man3504-labs/labs/w13-explorer/ |
-| 14 | Performance Measurement and Continuous Improvement | https://lapauzaiii.github.io/man3504-labs/labs/w14-performance/ |
-| 14 | Improvement Explorer (self-paced) | https://lapauzaiii.github.io/man3504-labs/labs/w14-explorer/ |
-| 16 | Final Exam Study Guide | https://lapauzaiii.github.io/man3504-labs/labs/final-review/ |
-| 16 | Final Review Explorer (self-paced) | https://lapauzaiii.github.io/man3504-labs/labs/final-review/explorer/ |
-| 16 | In-Class Session | https://lapauzaiii.github.io/man3504-labs/labs/w16-session/ |
-
-Weeks 1–3 remain placeholders. Weeks 0, 15, 16 and Finals Week have no standalone lab here.
+| Resource | URL |
+| --- | --- |
+| Week 1 Break-Even Lab | https://lapauzaiii.github.io/man3504-labs/labs/w1-breakeven/ |
+| Process Flow Lab | https://lapauzaiii.github.io/man3504-labs/labs/w2-process/ |
+| Capacity and Bottleneck Lab | https://lapauzaiii.github.io/man3504-labs/labs/w3-capacity/ |
+| Forecasting Lab | https://lapauzaiii.github.io/man3504-labs/labs/w4-forecasting/ |
+| Forecasting Methods Lab | https://lapauzaiii.github.io/man3504-labs/labs/w5-forecasting/ |
+| Operations Planning Lab | https://lapauzaiii.github.io/man3504-labs/labs/w6-mrp/ |
+| Midterm Prep Lab | https://lapauzaiii.github.io/man3504-labs/labs/midterm-prep/ |
+| Sourcing Lab | https://lapauzaiii.github.io/man3504-labs/labs/w8-sourcing/ |
+| W8.D graded scenario · submit in Canvas | https://lapauzaiii.github.io/man3504-labs/labs/w8-supply-chain/?seed=3504-W8-04 |
+| Inventory Lab | https://lapauzaiii.github.io/man3504-labs/labs/w9-inventory/ |
+| Lean Lab: Cowford Coffee | https://lapauzaiii.github.io/man3504-labs/labs/w10-lean/ |
+| Lean Explorer: Cowford Brewery | https://lapauzaiii.github.io/man3504-labs/labs/w10-explorer/ |
+| Quality Lab: Cowford Medical Supply | https://lapauzaiii.github.io/man3504-labs/labs/w11-quality/ |
+| Quality Explorer: Cowford Logistics | https://lapauzaiii.github.io/man3504-labs/labs/w11-explorer/ |
+| SPC Lab: Cowford Bakery | https://lapauzaiii.github.io/man3504-labs/labs/w12-spc/ |
+| Live Session: The Ten-Second Challenge | https://lapauzaiii.github.io/man3504-labs/labs/w12-session/ |
+| Sourcing Lab: Cowford Brewery | https://lapauzaiii.github.io/man3504-labs/labs/w13-sourcing/ |
+| Sourcing Explorer: Cowford Green Build | https://lapauzaiii.github.io/man3504-labs/labs/w13-explorer/ |
+| Project Scheduling Lab: Cowford Green Build | https://lapauzaiii.github.io/man3504-labs/labs/w14-projects/ |
+| Performance Lab: Cowford Tech Services | https://lapauzaiii.github.io/man3504-labs/labs/w14-performance/ |
+| Improvement Explorer: Cowford Medical Supply | https://lapauzaiii.github.io/man3504-labs/labs/w14-explorer/ |
+| Final Review: Study Guide | https://lapauzaiii.github.io/man3504-labs/labs/final-review/ |
+| Final Exam Prep | https://lapauzaiii.github.io/man3504-labs/labs/final-prep/ |
+| Practice Final | https://lapauzaiii.github.io/man3504-labs/labs/practice-final/ |
 
 ## Embed Example
 

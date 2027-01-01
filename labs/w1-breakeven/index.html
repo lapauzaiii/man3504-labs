@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="../../styles/lab.css">
   <script src="model.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="../../js/labframe.js" defer></script>
+  <link rel="stylesheet" href="../../styles/keypoints.css">
+  <script src="../../js/keypoints.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lab</a>
@@ -20,6 +23,13 @@
 </header>
 <main id="main" class="hub lab">
   <noscript><p class="panel">This lab needs JavaScript. The Week 1 Recap has the same formulas.</p></noscript>
+
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">The cold brew line costs $18,000 a month to run. How many cold brews must Cowford Coffee sell to pay for it, and is that realistic?</p>
+    <p>Real world first: Starbucks set a four-minute order-to-hand target in 2025 and added staff hours to hit it. Every choice about what to win on has a cost, and volume has to pay for it. Your job is to find that volume for Cowford Coffee.</p>
+    <details class="example"><summary>Show me an example</summary><ol class="example-steps"><li>Class example, Cowford Coffee cold brew: fixed costs $18,000 a month, variable cost $1.40, price $5.50.</li><li>Contribution margin = $5.50 − $1.40 = $4.10 per cold brew.</li><li>Break-even = $18,000 ÷ $4.10 = 4,390.2, so 4,391 a month. Always round up.</li><li>At 6,000 a month: 6,000 × $4.10 − $18,000 = $6,600 profit. At 3,000: a $5,700 loss.</li></ol><p class="fine">These are the class deck's numbers. Work the lab's own numbers yourself.</p></details>
+  </section>
   <section class="panel" aria-labelledby="p1">
     <h2 id="p1">1. Set up the decision</h2>
     <div class="scenario-pick" role="group" aria-label="Scenario">
@@ -33,7 +43,9 @@
       <label>Variable cost per <span class="unit"></span> ($)<input id="variable" type="number" min="0" step="any" inputmode="decimal"></label>
       <label>Price per <span class="unit"></span> ($)<input id="price" type="number" min="0" step="any" inputmode="decimal"></label>
       <label>Volume to test (<span class="units"></span> per month)<input id="volume" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Most you could make and sell (<span class="units"></span> per month)<input id="cap" type="number" min="0" step="any" inputmode="decimal"></label>
     </div>
+    <p class="fine">The "most you could make and sell" figure is made up for this lab. Change it to test whether break-even is realistic.</p>
     <div class="result" id="result" aria-live="polite"></div>
   </section>
   <section class="panel" aria-labelledby="p2">
@@ -49,8 +61,31 @@
       <li>Return the price, then raise the variable cost by $0.50. Which change moved break-even more?</li>
       <li>Double the fixed costs. Does break-even double too? Why?</li>
       <li>Set the variable cost equal to the price. What does the lab say, and why?</li>
+      <li>Cold brew: to make more than 5,000 a month, Coffee needs another brewer that adds $6,000 in fixed costs. Raise both fixed costs and the most it could make. Is the plan safer or riskier?</li>
     </ol>
+    <p>Break-even assumes the price, the variable cost per unit, and the fixed costs all stay put, and that you sell one product. Which of those is least likely to hold for cold brew in January?</p>
   </section>
+  <section class="panel" aria-labelledby="p4">
+    <h2 id="p4">4. Did productivity improve?</h2>
+    <p>Break-even tells you how much to sell. Productivity tells you how well you turn inputs into output: output ÷ input. The starting numbers are made up for this lab.</p>
+    <div class="grid-3">
+      <label>Drinks made before<input id="out1" type="number" min="0" step="any" value="2400" inputmode="decimal"></label>
+      <label>Labor hours before<input id="in1" type="number" min="0" step="any" value="160" inputmode="decimal"></label>
+      <label>Drinks made after<input id="out2" type="number" min="0" step="any" value="2520" inputmode="decimal"></label>
+      <label>Labor hours after<input id="in2" type="number" min="0" step="any" value="150" inputmode="decimal"></label>
+    </div>
+    <div class="result" id="prodResult" aria-live="polite"></div>
+    <p><strong>Try it.</strong> Set drinks after to 2,700 and hours after to 190. Output went up. Did productivity?</p>
+  </section>
+
+  <section data-keypoints="w01" aria-label="Key points check"></section>
+
+  <section class="panel recommend discuss" aria-labelledby="rec-h">
+    <h2 id="rec-h">Be ready to answer in class</h2>
+    <p>Think through your answer to the business question, with the number that supports it. Nothing to type or submit here. The first in-person class will open with this question, so be ready to defend your answer out loud.</p>
+    <p class="fine starter">Sentence starter: “Cowford Coffee breaks even at ___ cold brews a month. That is (realistic / a stretch) because ___, so I would ___.”</p>
+  </section>
+
   <p class="actions"><a class="btn ghost" href="../../weeks/w01/">Back to Week 1</a> <a class="btn ghost" href="../../weeks/w01/recap/">Week 1 Recap</a></p>
 </main>
 </body>

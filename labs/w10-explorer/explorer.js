@@ -120,7 +120,7 @@
     g.appendChild(svg('path', { d: `M0 ${y} q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0`, fill: 'none', stroke: '#cfe6f7', 'stroke-width': 2 }));
     // boat
     const bx = 590;
-    g.appendChild(svg('path', { d: `M${bx - 30} ${y - 10} h60 l-10 12 h-40 z`, fill: '#E97132', stroke: '#7a3a12', 'stroke-width': 1.5 }));
+    g.appendChild(svg('path', { d: `M${bx - 30} ${y - 10} h60 l-10 12 h-40 z`, fill: '#b04e19', stroke: '#7a3a12', 'stroke-width': 1.5 }));
     g.appendChild(svg('text', { x: bx, y: y - 15, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: css('--text-primary') }, 'Customers'));
     g.appendChild(svg('text', { x: 10, y: 16, 'font-size': 12, fill: css('--text-secondary') }, `Water level = ${b} days of finished beer`));
     river.appendChild(g);
@@ -189,7 +189,7 @@
     });
     OBS.forEach((o, i) => {
       const g = svg('g', { class: 'pin', 'data-pin': i, tabindex: 0, role: 'button', 'aria-label': `Observation ${i + 1}: ${o.zone}`, style: 'cursor:pointer' });
-      g.appendChild(svg('circle', { cx: o.x, cy: o.y, r: 13, fill: '#E97132', stroke: '#fff', 'stroke-width': 2 }));
+      g.appendChild(svg('circle', { cx: o.x, cy: o.y, r: 13, fill: '#b04e19', stroke: '#fff', 'stroke-width': 2 }));
       g.appendChild(svg('text', { x: o.x, y: o.y + 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#fff' }, String(i + 1)));
       const jump = () => { const sel = $('#w' + i); sel.scrollIntoView({ block: 'center' }); sel.focus(); };
       g.addEventListener('click', jump);
@@ -286,8 +286,8 @@
       el.appendChild(svg('text', { x: x + w / 2, y: B + 16, 'text-anchor': 'middle', 'font-size': 12, fill: css('--text-primary') }, s.name));
     });
     const ty = y(takt);
-    el.appendChild(svg('line', { x1: L, x2: W - 10, y1: ty, y2: ty, stroke: '#E97132', 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }));
-    el.appendChild(svg('text', { x: W - 12, y: ty - 6, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: '#E97132' }, takt > top ? `Takt ${fmt(takt, 1)}s (off scale)` : `Takt ${fmt(takt, 1)}s`));
+    el.appendChild(svg('line', { x1: L, x2: W - 10, y1: ty, y2: ty, stroke: '#b04e19', 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }));
+    el.appendChild(svg('text', { x: W - 12, y: ty - 6, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: '#b04e19' }, takt > top ? `Takt ${fmt(takt, 1)}s (off scale)` : `Takt ${fmt(takt, 1)}s`));
     const over = M.overTakt(takt);
     $('#taktMsg').innerHTML = over.length
       ? `<strong style="color:var(--red)">Can't keep the beat:</strong> ${over.join(' and ')} ${over.length > 1 ? 'take' : 'takes'} longer than takt (marked ▲). The line will fall behind every shift.`
@@ -342,7 +342,7 @@
     const L = LAYOUTS[layoutMode];
     const defs = svg('defs');
     const mk = svg('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
-    mk.appendChild(svg('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#E97132' }));
+    mk.appendChild(svg('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#b04e19' }));
     defs.appendChild(mk); el.appendChild(defs);
     if (layoutMode === 'cell') el.appendChild(svg('rect', { x: 150, y: 25, width: 330, height: 205, rx: 14, fill: 'none', stroke: css('--teal'), 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
     if (layoutMode === 'cell') el.appendChild(svg('text', { x: 315, y: 132, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: css('--teal') }, 'IPA family cell'));
@@ -350,7 +350,7 @@
       el.appendChild(svg('rect', { x, y, width: w, height: h, rx: 6, fill: css('--bg-primary'), stroke: css('--text-secondary'), 'stroke-width': 1.3 }));
       el.appendChild(svg('text', { x: x + w / 2, y: y + h / 2 + 4, 'text-anchor': 'middle', 'font-size': 12, fill: css('--text-primary') }, n));
     });
-    el.appendChild(svg('polyline', { points: L.route.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#E97132', 'stroke-width': 3, 'stroke-linejoin': 'round', 'marker-end': 'url(#arrow)', class: 'route' }));
+    el.appendChild(svg('polyline', { points: L.route.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#b04e19', 'stroke-width': 3, 'stroke-linejoin': 'round', 'marker-end': 'url(#arrow)', class: 'route' }));
     L.queues.forEach(([x, y]) => {
       el.appendChild(svg('rect', { x: x - 9, y: y - 9, width: 18, height: 18, rx: 3, fill: css('--red') }));
       el.appendChild(svg('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#fff' }, 'Q'));

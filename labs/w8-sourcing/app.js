@@ -50,8 +50,8 @@
   function loadPm() { pm = JSON.parse(JSON.stringify(PM0)); drawPm(); }
   function drawPm() {
     $('#pmTable').innerHTML = `<thead><tr><th>Criterion</th><th class="num">Weight</th>${pm.options.map(o => `<th class="num">${esc(o.name)} score</th>`).join('')}</tr></thead><tbody>${
-      pm.criteria.map((c, i) => `<tr><td>${esc(c)}</td><td class="num"><input type="number" min="0" max="1" step="0.05" data-w="${i}" value="${pm.weights[i]}"></td>${
-        pm.options.map((o, j) => `<td class="num"><input type="number" min="0" max="100" step="1" data-o="${j}" data-c="${i}" value="${o.scores[i]}"></td>`).join('')}</tr>`).join('')}</tbody>`;
+      pm.criteria.map((c, i) => `<tr><td>${esc(c)}</td><td class="num"><input type="number" min="0" max="1" step="0.05" data-w="${i}" value="${pm.weights[i]}" aria-label="Weight for ${esc(c)}"></td>${
+        pm.options.map((o, j) => `<td class="num"><input type="number" min="0" max="100" step="1" data-o="${j}" data-c="${i}" value="${o.scores[i]}" aria-label="${esc(o.name)} score for ${esc(c)}"></td>`).join('')}</tr>`).join('')}</tbody>`;
     renderPm();
   }
   function renderPm() {
@@ -72,5 +72,23 @@
   });
   $('#resetPm').addEventListener('click', loadPm);
 
-  loadTac('cans'); loadPm();
+  // Part 3: bullwhip
+  const CHAIN = ["Coffee's customers buy", 'Cowford Coffee orders', 'Distributor orders', 'Roaster orders', "Importer's order to growers"];
+  function renderBullwhip() {
+    const level = Number($('#bwNew').value), k = Number($('#bwK').value), share = $('#bwShare').checked;
+    let r;
+    try { r = M.bullwhip([100, 100, level, level, level, level], CHAIN.length - 1, k, share); }
+    catch (e) { $('#bwResult').innerHTML = `<p class="warn">${esc(e.message)}</p>`; return; }
+    $('#bwTable').innerHTML = `<thead><tr><th scope="col">Bags per week</th>${r[0].orders.map((_, w) => `<th scope="col" class="num">Wk ${w + 1}</th>`).join('')}<th scope="col" class="num">Swing</th></tr></thead><tbody>${
+      r.map((x, i) => `<tr><th scope="row">${esc(CHAIN[i])}</th>${x.orders.map(q => `<td class="num">${num(q, 0)}</td>`).join('')}<td class="num"><strong>${num(x.swing * 100, 0)}%</strong></td></tr>`).join('')}</tbody>`;
+    const first = r[0].swing, last = r[r.length - 1].swing;
+    $('#bwResult').innerHTML = first < 1e-9 ? '<p>Customers bought the same amount every week, so nobody changed an order.</p>'
+      : `<p class="big">A ${num(first * 100, 0)}% change at the store becomes a ${num(last * 100, 0)}% swing at the top of the chain.</p>
+        <p>${k === 0 ? 'Nobody added extra stock, so the change passed up the chain without growing.'
+          : share ? 'Everyone sized its extra stock from what customers really bought. The swing still grows, because each company still adds its own stock, but by the same amount each time instead of building on the last one.'
+          : 'Each company treated the order it received as real demand and added extra stock on top, so the error compounds.'}</p>`;
+  }
+  ['#bwNew', '#bwK', '#bwShare'].forEach(id => $(id).addEventListener('input', renderBullwhip));
+
+  loadTac('cans'); loadPm(); renderBullwhip();
 })();

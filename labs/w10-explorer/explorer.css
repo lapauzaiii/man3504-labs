@@ -5,7 +5,7 @@
   --red: #b42318;
   --green: #1f7a3a;
   --va: #1b3a5c;
-  --wait: #E97132;
+  --wait: #b04e19;
   --choice: #5b7896;
   --water: #3b82c4;
   --ink: var(--text-primary);
@@ -230,4 +230,9 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); text-a
 }
 @media print {
   .ex-progress, .pager, .take-btn, .ex-home, .skip { display: none !important; }
+}
+
+/* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+  .bubble-name, .control output, .big-readout strong { color: #f5a06b; }
 }

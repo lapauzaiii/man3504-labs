@@ -34,6 +34,10 @@
     .lola p { margin: 0; }
     @media (max-width: 720px) { .cards3 { grid-template-columns: 1fr; } }
     @media print { .cta, .sg-header a { display: none; } details.wk { break-inside: avoid; } details.wk:not([open]) > *:not(summary) { display: block; } }
+  /* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+      .card3 strong, .sg-main strong > a, .card3 strong a { color: #f5a06b; }
+}
   </style>
 </head>
 <body>
@@ -45,7 +49,7 @@
   </header>
 
   <main class="sg-main">
-    <div class="cards3"><div class="card3"><strong>300 points</strong>Comprehensive final. One attempt, 180 minutes.</div><div class="card3"><strong>20% / 80%</strong>Weeks 1 to 6: 20%. Weeks 8 to 14: 80%, evenly split among the seven weeks.</div><div class="card3"><strong>Canvas</strong>No proctoring software. Individual versions from question banks. Exam window: Finals Week, Apr 24 to 30. Canvas has your exact window.</div></div><p><strong>Question types:</strong> multiple choice, true/false, select all that apply, matching and ordering. Select-all, matching and ordering offer partial credit; incorrect selections cost points. Higher-level scenario reasoning earns more points than basic recall. Little math; calculations are quick.</p><div class="cta"><a href="../final-prep/">Interactive Final Exam Prep: Three Anchor Questions</a>
+    <div class="cards3"><div class="card3"><strong>300 points</strong>60 questions. One attempt, 180 minutes.</div><div class="card3"><strong>Coverage</strong>Weeks 1 to 6 account for 62 points and Weeks 8 to 14 for 238 points.</div><div class="card3"><strong>Canvas</strong>Respondus LockDown Browser required. Individual versions from question banks. Exam window: Finals Week, Apr 24 to 30. Canvas has your exact window.</div></div><p><strong>Question types:</strong> multiple choice, true/false, select all that apply, and matching. Read each item's scoring instructions carefully. Higher-level scenario reasoning earns more points than basic recall. Review course formulas and calculator rules in Canvas. The Week 14 portion covers performance measurement and improvement; use the Week 14 module to review project scheduling for the weekly assessments.</p><div class="cta"><a href="../final-prep/">Interactive Final Exam Prep: Three Practice Questions</a>
       <a href="explorer/">Start the Final Review Explorer</a>
       <a class="alt" href="../../weeks/w15/present/">Week 15 review deck</a>
     </div>
@@ -56,7 +60,7 @@
     </div>
 
     <h2>Coverage by week</h2>
-    <p>Weeks 1 to 6 account for 20% of the final. Weeks 8 to 14 account for 80%, divided evenly across those seven weeks. Study the concepts behind calculations rather than drilling heavy math.</p><table class="bp"><thead><tr><th>Weeks</th><th>Topic</th><th>Share</th></tr></thead><tbody><tr><td>1 to 6</td><td>Foundations, process design, capacity, forecasting and planning</td><td>20%</td></tr><tr><td>8</td><td>Supply Chain</td><td>About 11.43%</td></tr><tr><td>9</td><td>Inventory</td><td>About 11.43%</td></tr><tr><td>10</td><td>Lean and Vendor Relationships</td><td>About 11.43%</td></tr><tr><td>11</td><td>Quality</td><td>About 11.43%</td></tr><tr><td>12</td><td>SPC</td><td>About 11.43%</td></tr><tr><td>13</td><td>Ethics, Sustainability and Global Ops</td><td>About 11.43%</td></tr><tr><td>14</td><td>Performance Measurement and Continuous Improvement</td><td>About 11.43%</td></tr></tbody></table>
+    <p>The table includes one shared six-point question each in Weeks 8, 12 and 14. Study the concepts behind calculations rather than drilling heavy math.</p><table class="bp"><thead><tr><th>Weeks</th><th>Topic</th><th>Points</th></tr></thead><tbody><tr><td>1 to 6</td><td>Foundations, process design, capacity, forecasting and planning</td><td>62</td></tr><tr><td>8</td><td>Supply Chain</td><td>34</td></tr><tr><td>9</td><td>Inventory</td><td>34</td></tr><tr><td>10</td><td>Lean and Vendor Relationships</td><td>34</td></tr><tr><td>11</td><td>Quality</td><td>34</td></tr><tr><td>12</td><td>SPC</td><td>34</td></tr><tr><td>13</td><td>Ethics, Sustainability and Global Ops</td><td>34</td></tr><tr><td>14</td><td>Performance Measurement and Continuous Improvement</td><td>34</td></tr></tbody></table>
     <p class="fine">The final is mostly conceptual and scenario-based. Diagnose the situation and select the best action. Only quick calculations are expected.</p>
 
     <h2>What you should be able to do</h2>
@@ -157,7 +161,7 @@
       <li>Weekly explorers with Lola June: <a href="../w10-explorer/">Week 10</a>, <a href="../w11-explorer/">Week 11</a>, <a href="../w13-explorer/">Week 13</a>, <a href="../w14-explorer/">Week 14</a>. For Weeks 1–6, use the <a href="../midterm-prep/">midterm prep page</a>.</li>
       <li>If your W#.C concept checks are still open in Canvas, retaking the ones you scored lowest on is one of the best uses of your time.</li>
     </ul>
-    <p class="fine">Cowford Holdings is a fictional company used for teaching. Canvas is authoritative for the exam date, time window, allowed materials and accommodations. No proctoring software is used.</p>
+    <p class="fine">Cowford Holdings is a fictional company used for teaching. Canvas is authoritative for the exam date, time window, allowed materials and accommodations. Use Respondus LockDown Browser with the on-screen calculator only. No notes or physical calculators.</p>
   </main>
 </body>
 </html>

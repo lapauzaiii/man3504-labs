@@ -10,7 +10,13 @@
     const beq = Math.ceil(beqExact - 1e-9);
     return { cm, ratio: cm / price, beqExact, beq, ber: fixed / (cm / price), profit: volume * cm - fixed, never: false };
   }
-  const api = { breakEven };
+  // Productivity = output ÷ input, before and after a change.
+  function productivity(out1, in1, out2, in2) {
+    if (!(out1 > 0 && in1 > 0 && in2 > 0) || !(out2 >= 0)) throw new Error('Enter output and hours above zero.');
+    const before = out1 / in1, after = out2 / in2;
+    return { before, after, change: (after - before) / before };
+  }
+  const api = { breakEven, productivity };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.W1Model = api;
 })(this);

@@ -45,12 +45,14 @@ export function publishCheck(text, label = 'content') {
 // A cell is numeric when it is only figures, currency, signs, and units such as % or pts.
 const isNum = c => /^[\s*$€\-−+(]*[\d.,]+[\s%)*]*(pts?|lb|cases|units)?\s*$/.test(String(c ?? '').trim());
 
+export function normalizeSiteLinks(text) {
+  return text.replace(/\]\(https:\/\/(?:app\.notion\.com|www\.notion\.so)\/((?:labs|weeks|clicker|archive|assets)\/[^)]*)\)/g, '](/$1)');
+}
+
 export function normalize(raw) {
-  return raw
+  return normalizeSiteLinks(raw)
     .replace(/\r\n/g, '\n')
     .replace(/<page\b[^>]*>[\s\S]*?<\/page>/g, '')
-    // Notion stores a site link such as /labs/w1-breakeven/ as an absolute Notion URL; turn it back.
-    .replace(/\]\(https:\/\/(?:app\.notion\.com|www\.notion\.so)\/((?:labs|weeks|clicker|archive|assets)\/[^)]*)\)/g, '](/$1)')
     .replace(/<br\s*\/?>/g, '\n')
     .replace(/<\/?(b|strong)>/g, '**')
     .replace(/<\/?(i|em)>/g, '*')
@@ -221,7 +223,7 @@ function renderBlock(b) {
     case 'p': return `<p>${inline(b.text)}</p>`;
     case 'ul': return `<ul>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ul>`;
     case 'ol': return `<ol>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ol>`;
-    case 'table': return `<div class="table-wrap"><table><thead><tr>${b.head.map((h, i) => `<th scope="col"${i && b.rows.every(r => isNum(r[i])) ? ' class="num"' : ''}>${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${isNum(c) ? ' class="num"' : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'table': return `<div class="table-wrap" tabindex="0"><table><thead><tr>${b.head.map((h, i) => `<th scope="col"${i && b.rows.every(r => isNum(r[i])) ? ' class="num"' : ''}>${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${isNum(c) ? ' class="num"' : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'steps': return `<ol class="steps">${b.items.map(t => `<li class="step">${inline(t)}</li>`).join('')}</ol>`;
     case 'lab': return `<p class="lab-link">${inline(b.text).replace('<a ', '<a class="btn-lab" ')}</p>`;
     case 'poll': return renderQuestion(b, 'poll');
@@ -286,7 +288,92 @@ function weekHeader(w, depth, here) {
 </header>`;
 }
 
-const KNOWN_BEFORE = new Set(['reading', 'things to think about', 'warmup']);
+const KNOWN_BEFORE = new Set(['reading', 'things to think about', 'warmup', 'real-world case']);
+
+/* ---------- discussion callout ---------- */
+
+// What role a slide plays in the session. The run of show (tools/run-of-show.mjs)
+// uses the same labels to time the session.
+export function slideKind(s, i) {
+  const t = s.title, tag = s.tag || '';
+  if (i === 0) return 'agenda';
+  if (/^Warm-up/i.test(t)) return 'warmup';
+  if (/^Real world vs\.? Cowford/i.test(t)) return 'compare';
+  if (/^Real world:/i.test(t)) return 'realworld';
+  if (/^Season thread/i.test(t)) return 'thread';
+  if (/^Exit question/i.test(tag) || /^Exit question/i.test(t)) return 'exit';
+  if (/^Before you go/i.test(t)) return 'close';
+  if (/^Lab\b/i.test(tag) || s.body.some(b => b.type === 'lab')) return 'lab';
+  if (/^Hook/i.test(tag)) return 'hook';
+  return 'concept';
+}
+// Just the question: the slide's paragraph goes on with how to work the lab.
+export const businessQuestion = s => { const t = s.body.find(b => b.type === 'p' && /^Business question:/i.test(b.text))?.text.replace(/^Business question:\s*/i, '') || ''; const q = t.indexOf('?'); return q >= 0 ? t.slice(0, q + 1) : t; };
+export const isOnline = w => /\bonline\b/i.test(`${w.meta.session || ''} ${w.meta.dates || ''}`);
+
+// Written prompts are posed, not typed: in person they are asked in class
+// (Socratic, commit then defend); in online weeks students answer one on
+// video. Nothing on the site collects a typed answer.
+export function discussionQuestions(w) {
+  const think = (w.before['things to think about'] || []).flatMap(b => (b.type === 'ol' || b.type === 'ul') ? b.items : []);
+  const lab = w.slides.find((s, i) => slideKind(s, i) === 'lab');
+  const bq = lab ? businessQuestion(lab) : '';
+  return bq ? [...think, `Lab business question: ${bq}`] : think;
+}
+
+// Every section posts a graded video discussion every week except the
+// Midterm and Finals weeks (Label: Midterm Week / Finals Week, or Video: none).
+// Weeks 1 and 2 are online for every section, so all students post one.
+export const hasVideoDiscussion = w => !/^none$/i.test(w.meta.video || '') && !/midterm|final/i.test(`${w.meta.label || ''}`) && w.number !== 7 && discussionQuestions(w).length > 0;
+const { videos } = JSON.parse(readFileSync(join(ROOT, 'content/schedule.json'), 'utf8'));
+const videoWhere = w => {
+  const dates = videos[w.number];
+  if (!dates) return inline(w.meta.video || 'Check Canvas for the discussion instructions.');
+  const [first, reply] = dates;
+  const next = reply ? `Reply by video to two different classmates by ${reply} at 11:59 PM ET.` : 'No replies are due for this discussion.';
+  return `Post in the <strong>Week ${w.number} Video Discussion</strong> in Canvas by ${first} at 11:59 PM ET. ${next}`;
+};
+const videoRecipe = `<ul class="video-recipe"><li><strong>Your answer</strong>, stated in one sentence.</li><li><strong>Your reason</strong>: the number, step, or idea from this week that backs it up.</li><li><strong>One example</strong> from a Cowford subsidiary or a real business.</li></ul>`;
+
+export function renderDiscussCallout(w) {
+  const qs = discussionQuestions(w);
+  if (!qs.length) return '';
+  const list = `<ol class="discuss-list">${qs.map(q => `<li>${inline(q)}</li>`).join('')}</ol>`;
+  const onSlides = w.slides.reduce((t, s) => t + s.body.filter(b => b.type === 'poll').length, 0);
+  if (isOnline(w)) {
+    return `<div class="panel discuss-callout online"><p class="callout-k">Online this week · every section</p><h3>Graded video discussion</h3>
+<p>${esc(w.label)} is online for everyone, so the discussion happens on video instead of in the room. Pick <strong>one</strong> question below and record a 2 to 3 minute answer:</p>
+${videoRecipe}${list}<p class="video-submit"><strong>Where it goes:</strong> ${videoWhere(w)}</p>
+<p class="fine">Talk it through the way you would in class. No script and no slides; your face or your voice is fine. The questions in the class deck are for checking yourself as you go.</p></div>`;
+  }
+  // A week can set its own video task with a "Video prompt:" line, instead of a choice of the class questions.
+  const videoTask = w.meta['video prompt'] ? inline(w.meta['video prompt']) : 'Pick one question above and record a 2 to 3 minute answer: your answer in one sentence, your reason, and one example from Cowford or a real business.';
+  const online = hasVideoDiscussion(w)
+    ? `<div class="video-section"><p class="callout-k">Every section · after class</p><p>Your discussion continues in a <strong>graded video</strong>. ${videoTask} ${videoWhere(w)}</p></div>`
+    : '';
+  return `<div class="panel discuss-callout"><p class="callout-k">In class this week</p><h3>Questions we will discuss</h3>
+<p>Class runs on discussion, not lecture. Come with an answer <strong>and a reason</strong> for each question below. Expect to be called on, and expect "why?" or "how would you know?" as the follow-up. There is nothing to type or submit.</p>
+${list}
+<p class="fine">In the room we vote first, then defend. ${onSlides ? `About ${onSlides} more questions come up on the slides.` : ''} If you miss class, the class deck walks through the same questions with the reasoning.</p>${online}</div>`;
+}
+
+// The same six-step path on every teaching week, so students always know
+// what comes next: Canvas reading, Before, class, lab, After, graded work.
+// Weeks without a class deck or a reading (Week 0, review weeks, Finals) skip it.
+export function weekPath(w) {
+  if (!w.slides.length || !w.before.reading) return '';
+  const n = w.number;
+  const labLink = w.meta.lab ? inline(w.meta.lab) : '';
+  const items = [
+    ['Read', `W${n}.A Reading in Canvas`],
+    ['Prepare', `<a href="#before">Before class</a>: ${w.before['real-world case'] ? 'the real-world case, ' : ''}${isOnline(w) ? 'the questions for your graded video' : 'the questions we will discuss, then your graded video'}, and the warm-up`],
+    ['Class', `<a href="present/">Class deck</a>, in the room or on your own`],
+    labLink ? ['Lab', labLink] : null,
+    ['Review', `<a href="#after">After class</a>: the Weekly Recap and practice questions`],
+    ['Submit', 'Graded work in Canvas, listed below'],
+  ].filter(Boolean);
+  return `<nav class="panel week-path" aria-label="Your path this week"><h3>Your path this week</h3><ol>${items.map(([k, v]) => `<li><span class="path-k">${k}</span> <span class="path-v">${v}</span></li>`).join('')}</ol></nav>`;
+}
 
 export function renderHub(w) {
   qid = 0;
@@ -295,12 +382,26 @@ export function renderHub(w) {
   const panel = (title, html, extra = '') => `<div class="panel"><h3>${inline(title)}</h3>${html}${extra}</div>`;
   const beforeParts = [];
   if (b.reading) beforeParts.push(panel('Reading', b.reading.map(renderBlock).join('')));
-  if (b['things to think about']) beforeParts.push(panel('Things to think about', b['things to think about'].map(renderBlock).join(''), '<p class="fine">Bring your answers to class. We start with them.</p>'));
+  const callout = renderDiscussCallout(w);
+  if (b['things to think about'] && !callout) beforeParts.push(panel('Things to think about', b['things to think about'].map(renderBlock).join('')));
   const extraBefore = Object.entries(b).filter(([k]) => !KNOWN_BEFORE.has(k)).map(([k, bs]) => panel(w.beforeTitles?.[k] || k, bs.map(renderBlock).join('')));
   const outline = w.slides.map((s, i) => `<li><a href="present/#s${i + 1}">${inline(s.title)}</a></li>`).join('');
-  const due = w.meta.dueList || [];
+  const due = [...(w.meta.dueList || [])];
+  if (hasVideoDiscussion(w) && videos[w.number]) {
+    const [first, reply] = videos[w.number];
+    const points = reply ? '30 pts' : '50 pts, no replies';
+    due.push(`**Week ${w.number} Video Discussion** (every section): first video (${points}), ${first}, 11:59 PM ET.`);
+  }
+  for (const [week, [, reply]] of Object.entries(videos)) {
+    // Both opening weeks share a reply deadline. Week 10 replies follow spring break.
+    const reminderWeek = Number(week) === 1 ? 3 : Number(week) + 1;
+    if (reply && reminderWeek === w.number) {
+      due.push(`**Week ${week} Video Responses**: two replies (10 pts each), ${reply}, 11:59 PM ET.`);
+    }
+  }
+  if (w.number === 16) due.push('Optional Extra Credit Quiz (up to 5 bonus points), Apr 24 to 30.');
   const graded = due.length
-    ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul><p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
+    ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul>${w.meta.excel ? `<p>${inline(w.meta.excel)}</p>` : ''}<p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
     : `<div class="panel graded"><h3>Graded work this week</h3><p>Nothing is due this week.</p></div>`;
   const during = w.slides.length
     ? `<div class="panel">
@@ -313,14 +414,22 @@ export function renderHub(w) {
   const afterParts = [];
   if (w.after.recap.length) afterParts.push(panel(`Weekly Recap`, `<p>One page with the big ideas, key terms, formulas, common mistakes, and what you should be able to do. Print it or keep it open while you study.</p><p class="actions"><a class="btn" href="recap/">Open the ${esc(w.label)} Recap</a></p>`));
   for (const x of w.after.extra) afterParts.push(panel(x.title, x.blocks.map(renderBlock).join('')));
-  if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Nothing is saved or submitted.</p>`));
+  if (w.after.labs.length) afterParts.push(panel('Labs', `<ul>${w.after.labs.map(l => `<li>${inline(l)}</li>`).join('')}</ul><p class="fine">Labs are ungraded practice. Some workspaces save progress locally in your browser, and graded submissions go through Canvas.</p>`));
+  const path = weekPath(w);
+  // Module objectives up front (Quality Matters 2.2): the recap's "You should be able to" list, stated before the work starts.
+  const can = w.after.recap.find(r => /^you should be able to$/i.test(r.title.trim()));
+  const goals = can ? `<div class="panel goals"><h3>This week you will be able to</h3>${can.blocks.map(renderBlock).join('')}<p class="fine">The Weekly Recap ends with the same list, so you can check yourself after class.</p></div>` : '';
   const body = `${weekHeader(w, 2, 'Week hub')}
 <nav class="phase-tabs" aria-label="Phases"><a href="#before">Before class</a><a href="#during">During class</a><a href="#after">After class</a></nav>
 <main id="main" class="hub">
   ${w.meta.guide ? lola(w.meta.guide, 'lola-hub') : ''}
+  ${path}
+  ${goals}
   ${graded}
   <section id="before" class="phase" aria-labelledby="before-h">
     <h2 id="before-h"><span class="phase-num">1</span> Before class</h2>
+    ${b['real-world case'] ? `<div class="panel real-case"><h3>Real-world case</h3>${b['real-world case'].map(renderBlock).join('')}</div>` : ''}
+    ${callout}
     ${beforeParts.length ? `<div class="grid-2">${beforeParts.join('')}</div>` : ''}
     ${extraBefore.join('')}
     ${b.warmup ? `<div class="panel"><h3>Warm-up</h3><p class="fine">Self-check. Ungraded, and nothing is saved or submitted.</p>${renderQuestion(b.warmup, 'selfcheck')}</div>` : ''}
@@ -390,6 +499,42 @@ export function renderIndex(weeks) {
   return page({ title: 'Spring 2027 weekly class pages', description: 'MAN 3504 Spring 2027 weekly class pages.', depth: 1, body });
 }
 
+
+// Week start and end dates (ISO) from a "Dates:" line such as "Jan 18 to 24 (...)" or "Mar 29 to Apr 4".
+const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5 };
+export function weekSpan(dates, year = 2027) {
+  const m = String(dates || '').match(/\b(Jan|Feb|Mar|Apr|May)\w* (\d{1,2}) to (?:(Jan|Feb|Mar|Apr|May)\w* )?(\d{1,2})\b/);
+  if (!m) return null;
+  const iso = (mo, d) => `${year}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  return { start: iso(MONTHS[m[1]], m[2]), end: iso(MONTHS[m[3] || m[1]], m[4]) };
+}
+
+export function renderHome(weeks) {
+  BASE = './';
+  const rows = weeks.map(w => {
+    const span = weekSpan(w.meta.dates);
+    const data = span ? ` data-start="${span.start}" data-end="${span.end}"` : '';
+    return `<li${data}><a href="weeks/w${pad(w.number)}/"><span class="wk">${esc(w.label)}</span> ${inline(w.meta.title)}</a>${w.meta.dates ? ` <span class="fine">${esc(w.meta.dates)}</span>` : ''}</li>`;
+  }).join('');
+  const seen = new Set();
+  const labs = [];
+  for (const w of weeks) for (const l of w.after.labs) {
+    const href = (l.match(/\]\(([^)]+)\)/) || [])[1];
+    if (!href || seen.has(href)) continue;
+    seen.add(href);
+    labs.push(`<li><span class="wk">${esc(w.label)}</span> ${inline(l)}</li>`);
+  }
+  const body = `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><p class="kicker">MAN 3504 Operations Management · Spring 2027 · University of North Florida</p><h1>Course site</h1><p class="sub">Readings guides, class decks, recaps, and labs for every week. Graded work, due dates, and grades are in Canvas.</p></header>
+<main id="main" class="hub">
+  <div class="panel this-week" id="this-week" aria-live="polite"><h2>Start here</h2><p>New to the course? Open <a href="weeks/w00/">Week 0: Start Here</a> first. It takes about 15 minutes.</p></div>
+  <div class="panel"><h2>Weeks</h2><ol class="week-list" id="week-list">${rows}</ol></div>
+  <div class="panel"><h2>Labs</h2><p>Every lab is ungraded practice with Cowford Holdings, a fictional Jacksonville company with eight operating subsidiaries: Bakery, Coffee, Fitness, Brewery, Medical Supply, Logistics, Green Build, and Tech Services.</p><ul class="week-list">${labs.join('')}</ul></div>
+  <div class="panel"><h2>Other pages</h2><ul><li><a href="archive/fall-2026/">Fall 2026 lab directory (archived)</a></li><li><a href="clicker/">Presenter remote test page</a></li></ul></div>
+</main>`;
+  return page({ title: 'Spring 2027 course site', description: 'MAN 3504 Operations Management, Spring 2027: weekly class pages, recaps, and labs.', depth: 0, body, scripts: ['home.js'] });
+}
+
 /* ---------- main ---------- */
 
 export function buildAll(contentDir = join(ROOT, 'content'), outRoot = ROOT) {
@@ -410,6 +555,7 @@ export function buildAll(contentDir = join(ROOT, 'content'), outRoot = ROOT) {
     if (w.after.recap.length) write(`weeks/w${n}/recap/index.html`, renderRecap(w));
   }
   write('weeks/index.html', renderIndex(weeks));
+  write('index.html', renderHome(weeks));
   return written;
 }
 
