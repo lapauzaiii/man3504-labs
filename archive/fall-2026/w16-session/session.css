@@ -1,6 +1,6 @@
 /* Week 12 In-Class Session — builds on ../../styles/shared.css tokens */
 :root {
-  --teal: #067c86;
+  --teal: #1b3a5c;
   --red: #b42318;
   --green: #1f7a3a;
   --amber: #b45309;
@@ -10,7 +10,7 @@
   --grid: #d9dee4;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --teal: #4fc3cc; --red: #ff8a80; --green: #6fcf8f; --amber: #f0a35e; --r2: #c59be6; --grid: #3a3f45; }
+  :root { --teal: #9cc3e6; --red: #ff8a80; --green: #6fcf8f; --amber: #f0a35e; --r2: #c59be6; --grid: #3a3f45; }
 }
 
 body { font-size: 15px; background: var(--bg-primary); color: var(--ink); margin: 0; }

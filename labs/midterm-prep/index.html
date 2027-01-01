@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Midterm Prep | MAN3504 Operations Management</title>
 <style>
-:root{--navy:#0E2841;--navy-90:#1a3654;--navy-light:#e8edf3;--orange:#E97132;--orange-light:#fef3ec;--orange-hover:#d4602a;--text:#212529;--muted:#6c757d;--light-gray:#f8f9fa;--border:#e9ecef;--white:#fff;--green:#198754;--green-light:#d1e7dd;--red:#dc3545;--red-light:#f8d7da;--card-shadow:0 2px 4px rgba(0,0,0,0.1);--radius:10px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--navy:#0E2841;--navy-90:#1a3654;--navy-light:#e8edf3;--orange:#b04e19;--orange-light:#fef3ec;--orange-hover:#d4602a;--text:#212529;--muted:#5c636a;--light-gray:#f8f9fa;--border:#e9ecef;--white:#fff;--green:#198754;--green-light:#d1e7dd;--red:#dc3545;--red-light:#f8d7da;--card-shadow:0 2px 4px rgba(0,0,0,0.1);--radius:10px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#1a3654;--navy-light:#111e2e;--text:#e8f0f8;--muted:#8fa8c8;--light-gray:#14202e;--border:#243448;--white:#0d1820;--green-light:#0a2e1a;--red-light:#2d0f13;--orange-light:#2a1a0a;--card-shadow:0 2px 8px rgba(0,0,0,0.4)}}
 :root[data-theme="dark"]{--navy:#1a3654;--navy-light:#111e2e;--text:#e8f0f8;--muted:#8fa8c8;--light-gray:#14202e;--border:#243448;--white:#0d1820;--green-light:#0a2e1a;--red-light:#2d0f13;--orange-light:#2a1a0a;--card-shadow:0 2px 8px rgba(0,0,0,0.4)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -36,7 +36,7 @@ body{font-family:-apple-system,"system-ui","Segoe UI",Roboto,"Helvetica Neue",Ar
 .section-tab{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s}
 .section-tab:hover{border-color:var(--orange);color:var(--orange)}
 .section-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.section-tab .ct{font-weight:400;opacity:.7;margin-left:.25rem}
+.section-tab .ct{font-weight:400;opacity:.9;margin-left:.25rem}
 
 /* Question card */
 .q-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:0;box-shadow:var(--card-shadow);transition:border-color .3s;animation:fadeIn .3s ease}
@@ -113,15 +113,16 @@ body{font-family:-apple-system,"system-ui","Segoe UI",Roboto,"Helvetica Neue",Ar
 footer{text-align:center;font-size:.76rem;color:var(--muted);padding:2rem 1rem 1rem;border-top:1px solid var(--border);margin-top:2rem}
 
 @media(max-width:500px){.hero{padding-top:4rem}.hero h1{font-size:1.35rem}.section-tabs{gap:.25rem}.section-tab{font-size:.7rem;padding:.25rem .5rem}.match-pair{grid-template-columns:1fr;gap:.25rem}.match-arrow{display:none}.q-card{padding:1.1rem}}
-</style>
+@media (prefers-color-scheme: dark){.progress-counter{color:#9cc3e6}.q-num{color:#f5a06b}}
+  </style>
 </head>
 <body>
 <header class="hero">
-<a class="home-link" href="../../" aria-label="Return to the MAN3504 lab homepage">&larr; Home</a>
+<a class="home-link" href="../../weeks/w07/" aria-label="Back to the Week 7 page">&larr; Week 7</a>
 <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
 <div class="badge">Week 7 · Midterm Prep</div>
 <h1>MAN3504 Interactive Review</h1>
-<p>Operations Management · Cowford Holdings · Fall 2026</p>
+<p>Operations Management · Cowford Holdings</p>
 </header>
 <div class="container">
 <div class="progress-wrap">
@@ -133,7 +134,7 @@ footer{text-align:center;font-size:.76rem;color:var(--muted);padding:2rem 1rem 1
 <div id="quizArea"></div>
 <div class="hidden" id="scorePanel"></div>
 </div>
-<footer>MAN3504 Operations Management · Coggin College of Business, UNF · Fall 2026</footer>
+<footer>MAN3504 Operations Management · Coggin College of Business, UNF</footer>
 <script>
 const QUESTIONS=[
 {s:"W1: OM Foundations",type:"mcq",q:"Which of the following best defines Operations Management?",opts:["Managing financial records","Managing processes that create goods and services","Managing sales campaigns","Managing employee benefits"],ans:1,exp:"OM is the management of processes that transform inputs into goods and services."},
@@ -153,12 +154,12 @@ const QUESTIONS=[
 {s:"W2: Process Design",type:"multi",q:"Which of the following are characteristics of a line process? (Select all that apply)",opts:["High volume","Standardized products","Low flexibility","High customization","High cost per unit"],ans:[0,1,2],exp:"Line processes = high volume, standardized, low flexibility, LOW cost per unit. High customization describes job/project processes."},
 {s:"W2: Process Design",type:"tf",q:"A batch process has higher variety and lower volume compared to a line process.",ans:true,exp:"Batch sits between job shop and line on the process matrix."},
 {s:"W2: Process Design",type:"mcq",q:"A bottleneck is:",opts:["The step with the most labor","The step with the least effective capacity","The fastest step in the process","The average of all steps"],ans:1,exp:"The bottleneck constrains the entire system's output — always the step with the least effective capacity."},
-{s:"W2: Process Design",type:"match",q:"Match each term to its definition:",terms:["Bottleneck","Cycle time","Throughput"],defs:["Slowest step — caps system output","Time to complete one unit","Actual output rate of the system"],ans:[0,1,2],exp:"Bottleneck = slowest step. Cycle time = time per unit. Throughput = actual output rate."},
+{s:"W2: Process Design",type:"match",q:"Match each term to its definition:",terms:["Bottleneck","Cycle time","Throughput time"],defs:["Slowest step — caps system output","Time between finished units, set by the bottleneck","Total time for one unit to go from start to finish"],ans:[0,1,2],exp:"Bottleneck = slowest step. Cycle time = the time between finished units, which equals the bottleneck's time per unit. Throughput time = start-to-finish time for one unit, including waiting."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"Cowford Logistics can process 60 shipments/hour at receiving, 40 at sorting and 55 at dispatch. What limits system capacity?",opts:["Receiving","Sorting","Dispatch","The average of the three rates"],ans:1,exp:"Sorting is the bottleneck at 40 shipments/hour. Faster non-bottleneck work alone cannot increase system capacity."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"What happens when a non-bottleneck produces faster than the bottleneck can process?",opts:["System throughput necessarily rises","Work-in-process can accumulate","The bottleneck disappears","Capacity cushion becomes zero"],ans:1,exp:"Excess work queues at the constraint. Local output gains do not necessarily improve system throughput."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"Which of the following is NOT a step in the Theory of Constraints?",opts:["Identify the bottleneck","Exploit the bottleneck","Subordinate other decisions","Maximize local efficiency"],ans:3,exp:"TOC explicitly rejects local optimization. Maximizing non-bottleneck output builds inventory without increasing throughput."},
 {s:"W3: Capacity & Bottlenecks",type:"tf",q:"Theory of Constraints assumes bottlenecks are permanently eliminated once elevated.",ans:false,exp:"Once you elevate a constraint, a new bottleneck emerges. TOC is a continuous cycle."},
-{s:"W3: Capacity & Bottlenecks",type:"tf",q:"Increasing cycle time always increases throughput.",ans:false,exp:"Longer cycle time = each unit takes longer = throughput decreases, not increases."},
+{s:"W3: Capacity & Bottlenecks",type:"tf",q:"Increasing cycle time always increases throughput.",ans:false,exp:"Longer cycle time = more time between finished units = a lower output rate, not a higher one."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"A machine can produce 200 units/day but averages 150. What is utilization?",opts:["50%","65%","75%","80%"],ans:2,exp:"Utilization = Actual ÷ Design Capacity = 150 ÷ 200 = 75%."},
 {s:"W3: Capacity & Bottlenecks",type:"mcq",q:"Design capacity = 1,000 units/week, effective capacity = 850, actual output = 700. Utilization is:",opts:["70%","82%","85%","100%"],ans:0,exp:"Utilization = Actual ÷ DESIGN Capacity = 700 ÷ 1,000 = 70%. (Efficiency would use effective capacity.)"},
 {s:"W3: Capacity & Bottlenecks",type:"tf",q:"A negative capacity cushion means demand exceeds capacity.",ans:true,exp:"Cushion = 100% − Utilization. Negative means utilization > 100% — demand outstrips capacity."},

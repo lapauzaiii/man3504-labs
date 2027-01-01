@@ -7,109 +7,6 @@
 const analytics = new LabAnalytics('W5-Forecasting');
 
 // ============================================
-// Phase 1: Regression Calculator
-// ============================================
-
-function calculateRegression(months, trendStrength, baseDemand) {
-  // Generate synthetic data matching Cowford Coffee cold brew scenario
-  const data = [];
-  for (let t = 1; t <= months; t++) {
-    const noise = (Math.random() - 0.5) * 30; // ±15 unit variation
-    const demand = baseDemand + trendStrength * t + noise;
-    data.push({ t, demand: Math.round(demand) });
-  }
-
-  // Calculate regression statistics
-  const n = data.length;
-  const sumT = data.reduce((sum, d) => sum + d.t, 0);
-  const sumD = data.reduce((sum, d) => sum + d.demand, 0);
-  const sumTD = data.reduce((sum, d) => sum + d.t * d.demand, 0);
-  const sumT2 = data.reduce((sum, d) => sum + d.t * d.t, 0);
-
-  const tMean = sumT / n;
-  const dMean = sumD / n;
-
-  // Slope (b) and intercept (a)
-  const b = (n * sumTD - sumT * sumD) / (n * sumT2 - sumT * sumT);
-  const a = dMean - b * tMean;
-
-  // R-squared
-  const ssRes = data.reduce((sum, d) => {
-    const predicted = a + b * d.t;
-    return sum + Math.pow(d.demand - predicted, 2);
-  }, 0);
-  const ssTot = data.reduce((sum, d) => sum + Math.pow(d.demand - dMean, 2), 0);
-  const rSquared = 1 - (ssRes / ssTot);
-
-  // Forecast for next period
-  const nextT = months + 1;
-  const forecast = a + b * nextT;
-
-  // Standard error
-  const mse = ssRes / (n - 2);
-  const stdError = Math.sqrt(mse);
-  const ci95Upper = forecast + 1.96 * stdError;
-  const ci95Lower = forecast - 1.96 * stdError;
-
-  return {
-    data,
-    slope: MathUtils.round(b, 2),
-    intercept: MathUtils.round(a, 2),
-    rSquared: MathUtils.round(rSquared, 3),
-    forecast: Math.round(forecast),
-    ci95Upper: Math.round(ci95Upper),
-    ci95Lower: Math.round(ci95Lower),
-    stdError: MathUtils.round(stdError, 2),
-    equation: `ŷ = ${MathUtils.round(a, 1)} + ${MathUtils.round(b, 2)}x`,
-  };
-}
-
-function displayRegressionResults(result) {
-  const container = DOMUtils.query('#regression-results');
-  container.innerHTML = '';
-
-  // Regression equation and fit
-  const eqBox = DOMUtils.create('div', 'calculation-result');
-  eqBox.innerHTML = `
-    <strong>Regression Equation:</strong><br>
-    ${result.equation}<br>
-    <br>
-    <strong>Regression Fit (R²):</strong> ${result.rSquared}<br>
-    <strong>Interpretation:</strong> ${(result.rSquared * 100).toFixed(1)}% of the variation in cold brew demand is explained by the linear trend.
-  `;
-  container.appendChild(eqBox);
-
-  // Forecast
-  const forecastBox = DOMUtils.create('div', 'calculation-result');
-  forecastBox.innerHTML = `
-    <strong>Forecast for Month ${result.data.length + 1}:</strong> ${result.forecast} units<br>
-    <strong>95% Confidence Interval:</strong> [${result.ci95Lower}, ${result.ci95Upper}] units<br>
-    <br>
-    <strong>Interpretation:</strong> Plan inventory for the range, not a single point. If actual demand falls outside this range, the underlying trend may have changed.
-  `;
-  container.appendChild(forecastBox);
-
-  analytics.track('regression_calculated', {
-    months: result.data.length,
-    rSquared: result.rSquared,
-    forecast: result.forecast,
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const calcBtn = DOMUtils.query('#calc-regression');
-  if (calcBtn) {
-    calcBtn.addEventListener('click', () => {
-      const months = parseInt(DOMUtils.query('#months-input').value);
-      const trend = parseInt(DOMUtils.query('#trend-strength').value);
-      const base = parseInt(DOMUtils.query('#base-demand').value);
-      const result = calculateRegression(months, trend, base);
-      displayRegressionResults(result);
-    });
-  }
-});
-
-// ============================================
 // Phase 1: Method Selection Scenarios
 // ============================================
 
@@ -205,7 +102,7 @@ function displayScenarios() {
     let showingAnswer = false;
     const card = DOMUtils.create('button', 'flashcard');
     card.setAttribute('type', 'button');
-    card.setAttribute('aria-label', `Scenario ${idx + 1}: ${s.cowford}. Click to show answer.`);
+    card.setAttribute('aria-pressed', 'false');
 
     const renderCard = () => {
       card.innerHTML = '';
@@ -249,12 +146,7 @@ function displayScenarios() {
 
     card.addEventListener('click', () => {
       showingAnswer = !showingAnswer;
-      card.setAttribute(
-        'aria-label',
-        showingAnswer
-          ? `Scenario ${idx + 1}: ${s.cowford}. Answer shown. Click to return to question.`
-          : `Scenario ${idx + 1}: ${s.cowford}. Click to show answer.`
-      );
+      card.setAttribute('aria-pressed', String(showingAnswer));
       renderCard();
       analytics.track('scenario_flashcard_toggled', {
         scenario: s.id,
@@ -268,59 +160,64 @@ function displayScenarios() {
 }
 
 // ============================================
-// Phase 2: Quiz Questions (Exact from W5.C)
+// Phase 2: Practice cards (written for this lab; not drawn from W5.C)
 // ============================================
 
 const quizzes = [
   {
     id: 'q1',
-    question: 'Which method uses repeated anonymous questionnaires to move a panel of experts toward a forecast?',
+    question: 'Cowford Green Build needs a five-year forecast of demand for net-zero homes, a market with no sales history. It asks eight outside experts for estimates over three anonymous rounds, sharing a summary between rounds. Which method is this?',
     type: 'multiple-choice',
-    options: ['Delphi method', 'Sales force composite', 'Market survey', 'Moving average'],
+    options: ['Delphi method', 'Jury of executive opinion', 'Market survey', 'Linear regression'],
     correctAnswer: 0,
-    explanation: 'Delphi is the structured, iterative expert method that uses anonymity to reduce groupthink.',
+    explanation: 'Anonymous, repeated rounds of expert input with feedback between rounds is the Delphi method. Anonymity keeps one strong voice from steering the group.',
   },
   {
     id: 'q2',
-    question: 'A sales force composite is built primarily from:',
+    question: 'Before launching an oat-milk cold brew, Cowford Coffee asks 400 customers in its cafés whether they would buy it at $5.50. Which method is this, and what is its main weakness?',
     type: 'multiple-choice',
-    options: ['External economists', 'Estimates from salespeople closest to customers', 'Anonymous consumer panels', 'Time-series smoothing'],
+    options: [
+      'Sales force composite; salespeople are too optimistic',
+      'Market survey; people do not always buy what they say they will',
+      'Delphi method; it takes too many rounds',
+      'Moving average; it lags the trend',
+    ],
     correctAnswer: 1,
-    explanation: 'Sales force composite leverages the frontline input of salespeople who know customers best.',
+    explanation: 'Asking potential customers directly is a market survey. Stated intent tends to run higher than actual purchases, so treat the result as an upper bound.',
   },
   {
     id: 'q3',
-    question: 'Which qualitative method directly asks potential customers about purchasing intentions?',
+    question: 'Cowford Logistics fits daily deliveries = 120 + 0.8 × (online orders the day before). Yesterday brought 500 online orders. How many deliveries does it forecast today?',
     type: 'multiple-choice',
-    options: ['Jury of executive opinion', 'Delphi method', 'Market survey', 'Trend projection'],
+    options: ['120', '400', '520', '620'],
     correctAnswer: 2,
-    explanation: 'Market survey gathers direct customer input on purchase intent—ideal for new products.',
+    explanation: 'y = 120 + 0.8 × 500 = 120 + 400 = 520 deliveries.',
   },
   {
     id: 'q4',
-    question: 'In the regression equation y = a + bx, the slope b represents:',
+    question: 'Cowford Coffee regresses daily iced drink sales on the day\'s high temperature (°F): sales = −150 + 6x. What does the 6 mean?',
     type: 'multiple-choice',
     options: [
-      'The forecast when x equals zero',
-      'The expected change in y for a one-unit increase in x',
-      'The unexplained proportion of variation',
-      'The average forecast error',
+      'About 6 more iced drinks are sold for each additional degree',
+      'Sales are 6 when the temperature is zero',
+      '6% of the variation in sales is explained',
+      'The forecast is off by 6 drinks on average',
     ],
-    correctAnswer: 1,
-    explanation: 'The slope b quantifies the rate of change—how much y changes per unit change in x.',
+    correctAnswer: 0,
+    explanation: 'The slope is the expected change in y for a one-unit increase in x. The intercept (−150) has no useful meaning here, because the data never include days near 0°F.',
   },
   {
     id: 'q5',
-    question: 'An R-squared value of 0.85 means:',
+    question: 'A regression of Cowford Medical Supply\'s weekly orders on regional hospital admissions has R² = 0.64. Which statement is supported?',
     type: 'multiple-choice',
     options: [
-      'The forecast is accurate 85% of the time',
-      '85% of the variation in the dependent variable is explained by the model',
-      'The slope equals 0.85',
-      'The model proves causation',
+      'Admissions cause 64% of orders',
+      'The forecast will be right 64% of the time',
+      'About 64% of the week-to-week variation in orders moves with admissions',
+      'The slope is 0.64',
     ],
-    correctAnswer: 1,
-    explanation: 'R² measures the proportion of variance explained—not forecast accuracy or causation.',
+    correctAnswer: 2,
+    explanation: 'R² is the share of variation in y explained by the model. It does not measure accuracy or prove causation.',
   },
 ];
 
@@ -337,19 +234,14 @@ function initializeQuizzes() {
 
     const card = DOMUtils.create('button', 'flashcard');
     card.setAttribute('type', 'button');
-    card.setAttribute(
-      'aria-label',
-      showingAnswer
-        ? `Question ${currentIndex + 1}. Answer shown. Click to return to question.`
-        : `Question ${currentIndex + 1}. Click to show answer.`
-    );
+    card.setAttribute('aria-pressed', String(showingAnswer));
 
     const surface = DOMUtils.create('div', 'flashcard-surface');
     const side = DOMUtils.create('div', 'flashcard-side');
     side.textContent = showingAnswer ? 'Answer' : 'Question';
 
     const title = DOMUtils.create('div', 'flashcard-title');
-    title.textContent = `Concept Check ${currentIndex + 1} of ${quizzes.length}`;
+    title.textContent = `Practice card ${currentIndex + 1} of ${quizzes.length}`;
 
     const main = DOMUtils.create('div', 'flashcard-main');
     main.textContent = showingAnswer ? q.options[q.correctAnswer] : q.question;
@@ -529,13 +421,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeQuizzes();
   initializeDiagnostic();
   initializeReadinessChecklist();
-
-  // Auto-run first regression
-  const months = parseInt(DOMUtils.query('#months-input').value);
-  const trend = parseInt(DOMUtils.query('#trend-strength').value);
-  const base = parseInt(DOMUtils.query('#base-demand').value);
-  const result = calculateRegression(months, trend, base);
-  displayRegressionResults(result);
 
   analytics.track('lab_loaded', { week: 5 });
 });

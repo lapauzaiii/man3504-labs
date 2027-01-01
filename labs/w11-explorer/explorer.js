@@ -217,7 +217,7 @@
     el.appendChild(svg('polyline', { points: pts.join(' '), fill: 'none', stroke: css('--teal'), 'stroke-width': 2.5 }));
     el.appendChild(svg('circle', { cx: xs(best.prevention), cy: ys(best.total), r: 5, fill: 'none', stroke: css('--green'), 'stroke-width': 2 }));
     el.appendChild(svg('text', { x: xs(best.prevention), y: ys(best.total) + 20, 'text-anchor': 'middle', 'font-size': 11, fill: css('--green') }, 'lowest total'));
-    el.appendChild(svg('circle', { cx: xs(p), cy: ys(c.total), r: 7, fill: '#E97132', stroke: '#fff', 'stroke-width': 2 }));
+    el.appendChild(svg('circle', { cx: xs(p), cy: ys(c.total), r: 7, fill: '#b04e19', stroke: '#fff', 'stroke-width': 2 }));
     el.appendChild(svg('text', { x: L, y: 12, 'font-size': 11, fill: css('--text-secondary') }, 'Total cost of quality'));
   }
 
@@ -269,12 +269,12 @@
       pts.push([x + w / 2, yp(r.cumulative), r.cumulative]);
     });
     if (order === 'pareto') {
-      for (const t of [0, 50, 100]) el.appendChild(svg('text', { x: W - R + 6, y: yp(t) + 4, 'font-size': 11, fill: '#E97132' }, t + '%'));
-      el.appendChild(svg('line', { x1: L, x2: W - R, y1: yp(80), y2: yp(80), stroke: '#E97132', 'stroke-dasharray': '4 4', opacity: .7 }));
-      el.appendChild(svg('polyline', { points: pts.map(q => q[0] + ',' + q[1]).join(' '), fill: 'none', stroke: '#E97132', 'stroke-width': 2.5 }));
+      for (const t of [0, 50, 100]) el.appendChild(svg('text', { x: W - R + 6, y: yp(t) + 4, 'font-size': 11, fill: '#b04e19' }, t + '%'));
+      el.appendChild(svg('line', { x1: L, x2: W - R, y1: yp(80), y2: yp(80), stroke: '#b04e19', 'stroke-dasharray': '4 4', opacity: .7 }));
+      el.appendChild(svg('polyline', { points: pts.map(q => q[0] + ',' + q[1]).join(' '), fill: 'none', stroke: '#b04e19', 'stroke-width': 2.5 }));
       pts.forEach(q => {
-        el.appendChild(svg('circle', { cx: q[0], cy: q[1], r: 3.5, fill: '#E97132' }));
-        el.appendChild(svg('text', { x: q[0] + 6, y: q[1] - 6, 'font-size': 10, fill: '#E97132' }, fmt(q[2], 0) + '%'));
+        el.appendChild(svg('circle', { cx: q[0], cy: q[1], r: 3.5, fill: '#b04e19' }));
+        el.appendChild(svg('text', { x: q[0] + 6, y: q[1] - 6, 'font-size': 10, fill: '#b04e19' }, fmt(q[2], 0) + '%'));
       });
     }
     el.appendChild(svg('text', { x: L, y: 12, 'font-size': 11, fill: css('--text-secondary') }, 'Order errors last quarter'));
@@ -372,8 +372,8 @@
       el.appendChild(svg('line', { x1: xs(v), x2: xs(v), y1: T, y2: B, stroke: css('--text-primary'), 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
       el.appendChild(svg('text', { x: xs(v), y: T - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: css('--text-primary') }, lab));
     });
-    el.appendChild(svg('line', { x1: xs(mean), x2: xs(mean), y1: ys(peak), y2: B, stroke: '#E97132', 'stroke-width': 2 }));
-    el.appendChild(svg('text', { x: xs(mean), y: B + 32, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#E97132' }, `mean ${mean.toFixed(1)}°`));
+    el.appendChild(svg('line', { x1: xs(mean), x2: xs(mean), y1: ys(peak), y2: B, stroke: '#b04e19', 'stroke-width': 2 }));
+    el.appendChild(svg('text', { x: xs(mean), y: B + 32, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#b04e19' }, `mean ${mean.toFixed(1)}°`));
     $('#capFormula').textContent = `Cp = (8 − 2) ÷ (6 × ${sd.toFixed(2)}) = ${fmt(c.cp, 2)}   ·   Cpk = min[(8 − ${mean.toFixed(1)}) ÷ (3 × ${sd.toFixed(2)}), (${mean.toFixed(1)} − 2) ÷ (3 × ${sd.toFixed(2)})] = ${fmt(c.cpk, 2)}`;
     const v = M.verdict(c.cp, c.cpk, critical);
     $('#capM').innerHTML =

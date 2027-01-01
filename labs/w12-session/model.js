@@ -37,7 +37,7 @@
     };
   }
 
-  /* ---------- Western Electric rules on the X-bar chart ---------- */
+  /* ---------- The four course signal rules on the X-bar chart (the six-point trend is not a Western Electric zone rule) ---------- */
   // Returns, for each point, the list of rules (1–4) that point completes.
   function westernElectric(means, lim) {
     const s = lim.sigmaXbar, cl = lim.grand;
