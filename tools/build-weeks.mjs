@@ -12,7 +12,7 @@
 // Instructor-only material must never reach this folder. The publish check
 // below stops the build if it finds any sign of it.
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -331,7 +331,7 @@ const videoWhere = w => {
   if (!dates) return inline(w.meta.video || 'Check Canvas for the discussion instructions.');
   const [first, reply] = dates;
   const next = reply ? `Reply by video to two different classmates by ${reply} at 11:59 PM ET.` : 'No replies are due for this discussion.';
-  return `Post in the <strong>Week ${w.number} Video Discussion</strong> in Canvas by ${first} at 11:59 PM ET. ${next}`;
+  return `Post in the <strong>Week ${w.number} Video Discussion</strong> in Canvas by ${first} at 11:59 PM ET. ${next} <a href="${BASE}weeks/rubrics/">See how videos are graded</a>.`;
 };
 const videoRecipe = `<ul class="video-recipe"><li><strong>Your answer</strong>, stated in one sentence.</li><li><strong>Your reason</strong>: the number, step, or idea from this week that backs it up.</li><li><strong>One example</strong> from a Cowford subsidiary or a real business.</li></ul>`;
 
@@ -401,7 +401,7 @@ export function renderHub(w) {
   }
   if (w.number === 16) due.push('Optional Extra Credit Quiz (up to 5 bonus points), Apr 24 to 30.');
   const graded = due.length
-    ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul>${w.meta.excel ? `<p>${inline(w.meta.excel)}</p>` : ''}<p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
+    ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul>${w.meta.excel ? `<p>${inline(w.meta.excel)}</p>` : ''}<p><a href="../../weeks/rubrics/">Grading rubrics</a> for videos, Excel workbooks, and the AI Lab.</p><p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
     : `<div class="panel graded"><h3>Graded work this week</h3><p>Nothing is due this week.</p></div>`;
   const during = w.slides.length
     ? `<div class="panel">
@@ -490,6 +490,27 @@ export function renderRecap(w) {
   return page({ title: `${w.label} Recap: ${w.meta.title}`, description: `One-page recap of ${w.label} for review and recall.`, depth: 3, body, bodyClass: 'recap-page' });
 }
 
+// Every rubric on one page, from content/rubrics.md (## area, ### assignment).
+export function renderRubrics(raw) {
+  publishCheck(raw, 'rubrics.md');
+  BASE = '../../';
+  const lines = normalize(raw).split('\n');
+  const intro = blocks(lines.slice(0, lines.findIndex(l => l.startsWith('## '))).filter(l => !/^Status:/.test(l)));
+  const areas = sections(lines, 2).map(area => {
+    const first = area.lines.findIndex(l => l.startsWith('### '));
+    const lead = blocks(first < 0 ? area.lines : area.lines.slice(0, first));
+    const parts = sections(area.lines, 3).map(p => `<h3>${inline(p.title)}</h3>${blocks(p.lines).map(renderBlock).join('')}`).join('');
+    return `<div class="panel"><h2>${inline(area.title)}</h2>${lead.map(renderBlock).join('')}${parts}</div>`;
+  }).join('\n');
+  const body = `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="crumbs" aria-label="Course"><a href="../../weeks/">All weeks</a></nav><p class="kicker">MAN 3504 Operations Management · Spring 2027</p><h1>Grading rubrics</h1><p class="sub">How every video, workbook, and AI Lab phase is scored.</p></header>
+<main id="main" class="hub">${intro.map(renderBlock).join('')}
+${areas}
+</main>
+<footer class="site-footer"><p>MAN 3504 Operations Management · Canvas is authoritative for due dates and grades.</p></footer>`;
+  return page({ title: 'Grading rubrics', description: 'MAN 3504 Spring 2027 rubrics for video discussions, Excel workbooks, and the AI Lab.', depth: 2, body });
+}
+
 export function renderIndex(weeks) {
   BASE = '../';
   const rows = weeks.map(w => `<li><a href="w${pad(w.number)}/"><span class="wk">${esc(w.label)}</span> ${inline(w.meta.title)}</a>${w.meta.dates ? ` <span class="fine">${esc(w.meta.dates)}</span>` : ''}</li>`).join('');
@@ -530,7 +551,7 @@ export function renderHome(weeks) {
   <div class="panel this-week" id="this-week" aria-live="polite"><h2>Start here</h2><p>New to the course? Open <a href="weeks/w00/">Week 0: Start Here</a> first. It takes about 15 minutes.</p></div>
   <div class="panel"><h2>Weeks</h2><ol class="week-list" id="week-list">${rows}</ol></div>
   <div class="panel"><h2>Labs</h2><p>Every lab is ungraded practice with Cowford Holdings, a fictional Jacksonville company with eight operating subsidiaries: Bakery, Coffee, Fitness, Brewery, Medical Supply, Logistics, Green Build, and Tech Services.</p><ul class="week-list">${labs.join('')}</ul></div>
-  <div class="panel"><h2>Other pages</h2><ul><li><a href="archive/fall-2026/">Fall 2026 lab directory (archived)</a></li><li><a href="clicker/">Presenter remote test page</a></li></ul></div>
+  <div class="panel"><h2>Other pages</h2><ul><li><a href="archive/fall-2026/">Fall 2026 lab directory (archived)</a></li><li><a href="weeks/rubrics/">Grading rubrics</a></li><li><a href="clicker/">Presenter remote test page</a></li></ul></div>
 </main>`;
   return page({ title: 'Spring 2027 course site', description: 'MAN 3504 Operations Management, Spring 2027: weekly class pages, recaps, and labs.', depth: 0, body, scripts: ['home.js'] });
 }
@@ -555,6 +576,8 @@ export function buildAll(contentDir = join(ROOT, 'content'), outRoot = ROOT) {
     if (w.after.recap.length) write(`weeks/w${n}/recap/index.html`, renderRecap(w));
   }
   write('weeks/index.html', renderIndex(weeks));
+  const rubrics = join(contentDir, 'rubrics.md');
+  if (existsSync(rubrics)) write('weeks/rubrics/index.html', renderRubrics(readFileSync(rubrics, 'utf8')));
   write('index.html', renderHome(weeks));
   return written;
 }
