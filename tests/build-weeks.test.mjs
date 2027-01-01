@@ -165,6 +165,14 @@ test('Week hubs pose discussion questions instead of collecting typed answers', 
   assert.match(hub3, /Week 3 Video Discussion/);
   for (const n of ['07', '16']) assert.doesNotMatch(readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8'), /video-section|Video Discussion<\/strong>/, `no weekly video in Week ${n}`);
   for (const n of ['04', '05', '06', '08', '09', '10', '11', '12', '13', '14', '15']) assert.match(readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8'), /class="video-section"/, `Week ${n} has the every-section video`);
+  const excelWeeks = { '04': 'Week 25', '06': 'Month 10', 12: 'Subgroup 21', 14: 'Pilot News' };
+  for (const [n, sheet] of Object.entries(excelWeeks)) {
+    const hub = readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8');
+    assert.match(hub, new RegExp(`W${+n}\\.D has two parts`), `Week ${n} explains the Excel workbook`);
+    assert.match(hub, new RegExp(`Show your ${sheet} sheet on screen`), `Week ${n} video uses the workbook`);
+    assert.doesNotMatch(hub, /Pick one question above/, `Week ${n} video is not a choice of questions`);
+  }
+  assert.match(hub3, /Pick one question above/, 'other weeks keep the choice of questions');
   for (const f of readdirSync(join(out, 'weeks')).filter(d => /^w\d\d$/.test(d))) {
     const hub = readFileSync(join(out, 'weeks', f, 'index.html'), 'utf8');
     assert.doesNotMatch(hub, /<textarea|type="text"/, `${f} hub has no typed-answer boxes`);

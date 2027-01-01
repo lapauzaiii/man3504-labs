@@ -258,6 +258,10 @@
         grid-template-columns: 1fr;
       }
     }
+  /* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+      .step-card h3, .callout h3, .download-card h3, .card-header h3, h3 { color: #9cc3e6; }
+}
   </style>
 </head>
 <body>

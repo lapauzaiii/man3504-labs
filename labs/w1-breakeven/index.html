@@ -10,6 +10,8 @@
   <script src="model.js" defer></script>
   <script src="app.js" defer></script>
   <script src="../../js/labframe.js" defer></script>
+  <link rel="stylesheet" href="../../styles/keypoints.css">
+  <script src="../../js/keypoints.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lab</a>
@@ -41,7 +43,9 @@
       <label>Variable cost per <span class="unit"></span> ($)<input id="variable" type="number" min="0" step="any" inputmode="decimal"></label>
       <label>Price per <span class="unit"></span> ($)<input id="price" type="number" min="0" step="any" inputmode="decimal"></label>
       <label>Volume to test (<span class="units"></span> per month)<input id="volume" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Most you could make and sell (<span class="units"></span> per month)<input id="cap" type="number" min="0" step="any" inputmode="decimal"></label>
     </div>
+    <p class="fine">The "most you could make and sell" figure is made up for this lab. Change it to test whether break-even is realistic.</p>
     <div class="result" id="result" aria-live="polite"></div>
   </section>
   <section class="panel" aria-labelledby="p2">
@@ -57,8 +61,24 @@
       <li>Return the price, then raise the variable cost by $0.50. Which change moved break-even more?</li>
       <li>Double the fixed costs. Does break-even double too? Why?</li>
       <li>Set the variable cost equal to the price. What does the lab say, and why?</li>
+      <li>Cold brew: to make more than 5,000 a month, Coffee needs another brewer that adds $6,000 in fixed costs. Raise both fixed costs and the most it could make. Is the plan safer or riskier?</li>
     </ol>
+    <p>Break-even assumes the price, the variable cost per unit, and the fixed costs all stay put, and that you sell one product. Which of those is least likely to hold for cold brew in January?</p>
   </section>
+  <section class="panel" aria-labelledby="p4">
+    <h2 id="p4">4. Did productivity improve?</h2>
+    <p>Break-even tells you how much to sell. Productivity tells you how well you turn inputs into output: output ÷ input. The starting numbers are made up for this lab.</p>
+    <div class="grid-3">
+      <label>Drinks made before<input id="out1" type="number" min="0" step="any" value="2400" inputmode="decimal"></label>
+      <label>Labor hours before<input id="in1" type="number" min="0" step="any" value="160" inputmode="decimal"></label>
+      <label>Drinks made after<input id="out2" type="number" min="0" step="any" value="2520" inputmode="decimal"></label>
+      <label>Labor hours after<input id="in2" type="number" min="0" step="any" value="150" inputmode="decimal"></label>
+    </div>
+    <div class="result" id="prodResult" aria-live="polite"></div>
+    <p><strong>Try it.</strong> Set drinks after to 2,700 and hours after to 190. Output went up. Did productivity?</p>
+  </section>
+
+  <section data-keypoints="w01" aria-label="Key points check"></section>
 
   <section class="panel recommend discuss" aria-labelledby="rec-h">
     <h2 id="rec-h">Be ready to answer in class</h2>

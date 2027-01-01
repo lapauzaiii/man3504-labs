@@ -223,7 +223,7 @@ function renderBlock(b) {
     case 'p': return `<p>${inline(b.text)}</p>`;
     case 'ul': return `<ul>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ul>`;
     case 'ol': return `<ol>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ol>`;
-    case 'table': return `<div class="table-wrap"><table><thead><tr>${b.head.map((h, i) => `<th scope="col"${i && b.rows.every(r => isNum(r[i])) ? ' class="num"' : ''}>${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${isNum(c) ? ' class="num"' : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'table': return `<div class="table-wrap" tabindex="0"><table><thead><tr>${b.head.map((h, i) => `<th scope="col"${i && b.rows.every(r => isNum(r[i])) ? ' class="num"' : ''}>${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${isNum(c) ? ' class="num"' : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'steps': return `<ol class="steps">${b.items.map(t => `<li class="step">${inline(t)}</li>`).join('')}</ol>`;
     case 'lab': return `<p class="lab-link">${inline(b.text).replace('<a ', '<a class="btn-lab" ')}</p>`;
     case 'poll': return renderQuestion(b, 'poll');
@@ -325,7 +325,14 @@ export function discussionQuestions(w) {
 // Midterm and Finals weeks (Label: Midterm Week / Finals Week, or Video: none).
 // Weeks 1 and 2 are online for every section, so all students post one.
 export const hasVideoDiscussion = w => !/^none$/i.test(w.meta.video || '') && !/midterm|final/i.test(`${w.meta.label || ''}`) && w.number !== 7 && discussionQuestions(w).length > 0;
-const videoWhere = w => w.meta.video && !/^none$/i.test(w.meta.video) ? inline(w.meta.video) : (w.number === 15 ? `Post it in the <strong>Week 15 Video Discussion</strong> in Canvas by the end of this week's module. There are no reply videos this week. Canvas has the prompt, points, and due date.` : `Post it in the <strong>Week ${w.number} Video Discussion</strong> in Canvas by the end of this week's module, then reply on video to at least two classmates by the end of the following week. Canvas has the prompt, points, and due dates.`);
+const { videos } = JSON.parse(readFileSync(join(ROOT, 'content/schedule.json'), 'utf8'));
+const videoWhere = w => {
+  const dates = videos[w.number];
+  if (!dates) return inline(w.meta.video || 'Check Canvas for the discussion instructions.');
+  const [first, reply] = dates;
+  const next = reply ? `Reply by video to two different classmates by ${reply} at 11:59 PM ET.` : 'No replies are due for this discussion.';
+  return `Post in the <strong>Week ${w.number} Video Discussion</strong> in Canvas by ${first} at 11:59 PM ET. ${next}`;
+};
 const videoRecipe = `<ul class="video-recipe"><li><strong>Your answer</strong>, stated in one sentence.</li><li><strong>Your reason</strong>: the number, step, or idea from this week that backs it up.</li><li><strong>One example</strong> from a Cowford subsidiary or a real business.</li></ul>`;
 
 export function renderDiscussCallout(w) {
@@ -339,8 +346,10 @@ export function renderDiscussCallout(w) {
 ${videoRecipe}${list}<p class="video-submit"><strong>Where it goes:</strong> ${videoWhere(w)}</p>
 <p class="fine">Talk it through the way you would in class. No script and no slides; your face or your voice is fine. The questions in the class deck are for checking yourself as you go.</p></div>`;
   }
+  // A week can set its own video task with a "Video prompt:" line, instead of a choice of the class questions.
+  const videoTask = w.meta['video prompt'] ? inline(w.meta['video prompt']) : 'Pick one question above and record a 2 to 3 minute answer: your answer in one sentence, your reason, and one example from Cowford or a real business.';
   const online = hasVideoDiscussion(w)
-    ? `<div class="video-section"><p class="callout-k">Every section · after class</p><p>Your discussion continues in a <strong>graded video</strong>. Pick one question above and record a 2 to 3 minute answer: your answer in one sentence, your reason, and one example from Cowford or a real business. ${videoWhere(w)}</p></div>`
+    ? `<div class="video-section"><p class="callout-k">Every section · after class</p><p>Your discussion continues in a <strong>graded video</strong>. ${videoTask} ${videoWhere(w)}</p></div>`
     : '';
   return `<div class="panel discuss-callout"><p class="callout-k">In class this week</p><h3>Questions we will discuss</h3>
 <p>Class runs on discussion, not lecture. Come with an answer <strong>and a reason</strong> for each question below. Expect to be called on, and expect "why?" or "how would you know?" as the follow-up. There is nothing to type or submit.</p>
@@ -378,9 +387,21 @@ export function renderHub(w) {
   const extraBefore = Object.entries(b).filter(([k]) => !KNOWN_BEFORE.has(k)).map(([k, bs]) => panel(w.beforeTitles?.[k] || k, bs.map(renderBlock).join('')));
   const outline = w.slides.map((s, i) => `<li><a href="present/#s${i + 1}">${inline(s.title)}</a></li>`).join('');
   const due = [...(w.meta.dueList || [])];
-  if (hasVideoDiscussion(w)) due.push(w.number === 15 ? `**Week 15 Video Discussion** (every section): your video this week (50 pts), no replies. Canvas has the date.` : `**Week ${w.number} Video Discussion** (every section): your video this week (30 pts) and two reply videos by the end of next week (20 pts). Canvas has the dates.`);
+  if (hasVideoDiscussion(w) && videos[w.number]) {
+    const [first, reply] = videos[w.number];
+    const points = reply ? '30 pts' : '50 pts, no replies';
+    due.push(`**Week ${w.number} Video Discussion** (every section): first video (${points}), ${first}, 11:59 PM ET.`);
+  }
+  for (const [week, [, reply]] of Object.entries(videos)) {
+    // Both opening weeks share a reply deadline. Week 10 replies follow spring break.
+    const reminderWeek = Number(week) === 1 ? 3 : Number(week) + 1;
+    if (reply && reminderWeek === w.number) {
+      due.push(`**Week ${week} Video Responses**: two replies (10 pts each), ${reply}, 11:59 PM ET.`);
+    }
+  }
+  if (w.number === 16) due.push('Optional Extra Credit Quiz (up to 5 bonus points), Apr 24 to 30.');
   const graded = due.length
-    ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul><p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
+    ? `<div class="panel graded"><h3>Graded work this week</h3><ul>${due.map(d => `<li>${inline(d)}</li>`).join('')}</ul>${w.meta.excel ? `<p>${inline(w.meta.excel)}</p>` : ''}<p class="fine">Instructions and submissions are in Canvas. Canvas is authoritative for due dates and grades.</p></div>`
     : `<div class="panel graded"><h3>Graded work this week</h3><p>Nothing is due this week.</p></div>`;
   const during = w.slides.length
     ? `<div class="panel">
