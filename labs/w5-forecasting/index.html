@@ -32,13 +32,6 @@
       margin-top: 0;
     }
 
-    .regression-input-group {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: var(--spacing-md);
-      margin: var(--spacing-lg) 0;
-    }
-
     .calculation-result {
       background-color: #f0f4ff;
       border-left: 4px solid var(--unf-navy);
@@ -75,6 +68,33 @@
 
     .comparison-table tbody tr:hover {
       background-color: var(--bg-secondary);
+    }
+
+    .rg-row { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--spacing-sm) 0; }
+    .rg-btn { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border: 1px solid var(--text-secondary); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); cursor: pointer; }
+    .rg-btn[aria-pressed="true"] { background: #0E2841; color: #fff; border-color: #7f8da0; }
+    .rg-btn[hidden] { display: none; }
+    .rg-table input { max-width: 7em; }
+    .rg-chart { display: block; width: 100%; height: 300px; margin-top: var(--spacing-md); color: var(--text-primary); }
+    .rg-chart text { font-size: 13px; fill: var(--text-primary); }
+    .rg-band { fill: currentColor; opacity: .08; }
+    .rg-axis { stroke: currentColor; opacity: .5; }
+    .rg-line { stroke: #d9682b; stroke-width: 3; }
+    .rg-dash { stroke-dasharray: 6 5; }
+    .rg-dot { fill: currentColor; }
+    .rg-mark { fill: #d9682b; stroke: currentColor; stroke-width: 1.5; }
+    .calculation-result p { margin: 4px 0; }
+    .rg-big { font-size: 1.2em; font-weight: 700; }
+    .rg-trust { border-left: 4px solid #1f7a3f; padding-left: 10px; }
+    .rg-near { border-left-color: #b8860b; }
+    .rg-far { border-left-color: #c0392b; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .calculation-result { background-color: #1a2340; }
+      :root:not([data-theme="light"]) .card-header,
+      :root:not([data-theme="light"]) .card-header h3 { color: #c9d6ea; }
+      :root:not([data-theme="light"]) .flashcard-side,
+      :root:not([data-theme="light"]) #diagnostic-container .card-header span { color: #f0935f !important; }
     }
 
     .phase-badge {
@@ -294,6 +314,8 @@
   </style>
   <link rel="stylesheet" href="../../styles/labframe.css">
   <script src="../../js/labframe.js" defer></script>
+  <link rel="stylesheet" href="../../styles/keypoints.css">
+  <script src="../../js/keypoints.js" defer></script>
 </head>
 <body>
   <div class="lab-header">
@@ -312,11 +334,11 @@
   </section>
     <!-- PHASE 1: LIVE SESSION -->
     <section class="phase-section">
-      <div class="phase-badge">Phase 1: Live Session (35–45 min)</div>
+      <div class="phase-badge">Phase 1: In Class (about 15 min)</div>
       <h2>Interactive Forecasting Method Explorer</h2>
       <p>
         Discover when to use qualitative methods (Delphi, market survey, sales force composite) vs. quantitative approaches (regression, trend projection).
-        Build a regression forecast and explore how different Cowford scenarios demand different methods.
+        In class, focus on the regression tool: fit the line, then test how far it can be trusted. Use the scenarios to practice choosing a method.
       </p>
 
       <!-- Three Families of Methods -->
@@ -328,7 +350,7 @@
           Different forecasting contexts call for different methods. In this phase, you'll explore when each family is strongest.
         </p>
 
-        <table class="comparison-table">
+        <div style="overflow-x:auto" tabindex="0"><table class="comparison-table">
           <thead>
             <tr>
               <th>Family</th>
@@ -357,39 +379,36 @@
               <td>Delphi, market survey, sales force composite</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
 
-      <!-- Regression Calculator -->
+      <!-- Regression tool: model.js + regression.js -->
       <div class="card">
         <div class="card-header">
-          <h3>Regression Forecast Calculator: Cowford Coffee Cold Brew</h3>
+          <h3>Regression Tool: How Far Can You Trust the Line?</h3>
         </div>
-        <p class="card-body">
-          Cowford Coffee has 8 months of cold brew sales data. Build a linear regression forecast and see how the slope, intercept, and R-squared change when you adjust the data.
-        </p>
-
-        <div class="regression-input-group">
-          <div>
-            <label for="months-input">Number of Months (3–12):</label>
-            <input type="number" id="months-input" value="8" min="3" max="12" step="1">
-          </div>
-
-          <div>
-            <label for="trend-strength">Trend Strength (0–50 units/month):</label>
-            <input type="number" id="trend-strength" value="18" min="0" max="50" step="1">
-          </div>
-
-          <div>
-            <label for="base-demand">Base Demand (300–500 units):</label>
-            <input type="number" id="base-demand" value="392" min="300" max="500" step="10">
-          </div>
+        <p>Change any number and the line refits. The shaded band marks the range the line has seen.</p>
+        <div class="rg-row" role="group" aria-label="Data set">
+          <button type="button" class="rg-btn" data-set="temp">Temperature and cold brew</button>
+          <button type="button" class="rg-btn" data-set="trend">Sales by month (trend)</button>
         </div>
-
-        <button class="btn btn-primary" id="calc-regression" style="margin-top: var(--spacing-lg);">Build Regression</button>
-
-        <!-- Regression Results -->
-        <div id="regression-results" style="margin-top: var(--spacing-lg);"></div>
+        <p id="rgNote"></p>
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Data points"><table class="comparison-table rg-table" id="rgTable"></table></div>
+        <div class="rg-row">
+          <button type="button" class="rg-btn" id="rgRain" aria-pressed="false">Add a rainy 90°F week (250 sold)</button>
+          <button type="button" class="rg-btn" id="rgReset">Reset the data</button>
+        </div>
+        <label for="rgAt" id="rgAtLabel">Forecast for a high of (°F)</label>
+        <input type="number" id="rgAt" step="any" inputmode="decimal">
+        <svg id="rgChart" class="rg-chart" role="img" aria-label="Scatter chart of the data, the fitted line, and the forecast point"></svg>
+        <div class="calculation-result" id="rgResult" aria-live="polite"></div>
+        <h4>Predict, then check</h4>
+        <ol>
+          <li>Forecast an 88°F week, then a 105°F week. The equation gives an answer both times. Which one would you brew to?</li>
+          <li>Add the rainy 90°F week. What happens to the slope and to R²? What does that tell you about using temperature alone?</li>
+          <li>Temperature fits well here. Does that prove heat causes the sales? What else changes on hot days?</li>
+          <li>Switch to sales by month. Compare the forecast for month 9 with month 24. What are you assuming in the second one?</li>
+        </ol>
       </div>
 
       <!-- Method Selection Scenarios -->
@@ -407,7 +426,7 @@
 
     <!-- PHASE 2: REINFORCEMENT LAB -->
     <section class="phase-section">
-      <div class="phase-badge">Phase 2: Reinforcement Lab (15–20 min)</div>
+      <div class="phase-badge">Phase 2: After Class, Practice Cards (15–20 min)</div>
       <h2>Practice Cards</h2>
       <p>Five Cowford scenarios written for this lab. Answer each one in your head, then flip the card to check. These are not taken from W5.C.</p>
 
@@ -416,7 +435,7 @@
 
     <!-- PHASE 3: GUIDED DIAGNOSTIC -->
     <section class="phase-section">
-      <div class="phase-badge">Phase 3: Guided Diagnostic (10–15 min)</div>
+      <div class="phase-badge">Phase 3: After Class, Guided Diagnostic (10–15 min)</div>
       <h2>Step-by-Step Method Selection Framework</h2>
       <p>
         Follow this four-step framework to tackle any W5.D Cowford scenario. These are the same steps you'll use on the quiz.
@@ -427,7 +446,7 @@
 
     <!-- PHASE 4: ASSIGNMENT READINESS -->
     <section class="phase-section">
-      <div class="phase-badge">Phase 4: Assignment Readiness</div>
+      <div class="phase-badge">Phase 4: After Class, Assignment Readiness</div>
       <h2>Before You Start W5.C & W5.D</h2>
       <p>Use this checklist to confirm you're ready for the formal assessments.</p>
 
@@ -480,6 +499,8 @@
 
   <!-- Scripts -->
 
+  <section data-keypoints="w05" aria-label="Key points check"></section>
+
   <section class="lf recommend discuss" aria-labelledby="rec-h">
     <h2 id="rec-h">Be ready to answer in class</h2>
     <p>Bring your answer to the business question, with the number that supports it. Nothing to type or submit here: you will be asked to defend it out loud in class.</p>
@@ -487,6 +508,8 @@
   </section>
   <script src="../../js/shared.js"></script>
   <script src="../../js/components.js"></script>
-  <script src="js/app.js?v=20260916-checklist"></script>
+  <script src="model.js"></script>
+  <script src="regression.js"></script>
+  <script src="js/app.js?v=20270104"></script>
 </body>
 </html>

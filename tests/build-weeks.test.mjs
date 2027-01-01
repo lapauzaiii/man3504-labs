@@ -35,7 +35,7 @@ test('Week 3 pairs a real-world case with Cowford and shows the weekly path', ()
   const hub = readFileSync(join(out, 'weeks/w03/index.html'), 'utf8');
   assert.match(hub, /class="panel week-path"/);
   assert.match(hub, /class="panel real-case"/);
-  assert.ok(hub.indexOf('real-case') < hub.indexOf('Things to think about'), 'real-world case comes first in Before');
+  assert.ok(hub.indexOf('real-case') < hub.indexOf('discuss-callout'), 'real-world case comes first in Before');
   const w00 = readFileSync(join(out, 'weeks/w00/index.html'), 'utf8');
   assert.doesNotMatch(w00, /week-path/, 'no path on weeks without a class deck');
 });
@@ -147,4 +147,58 @@ test('no lab asks students to type a written answer; classroom prompts render as
   const js = readFileSync(join(ROOT, 'js/classroom.js'), 'utf8');
   assert.doesNotMatch(js, /<textarea/, 'classroom.js should not render text boxes');
   assert.match(js, /Discuss in class/);
+});
+
+test('Week hubs pose discussion questions instead of collecting typed answers', async () => {
+  const { buildRunOfShow, renderCards, renderRunOfShow } = await import('../tools/run-of-show.mjs');
+  const out = mkdtempSync(join(tmpdir(), 'weeks-'));
+  buildAll(join(ROOT, 'content'), out);
+  const hub3 = readFileSync(join(out, 'weeks/w03/index.html'), 'utf8');
+  assert.match(hub3, /class="panel discuss-callout"/);
+  assert.match(hub3, /Questions we will discuss/);
+  assert.match(hub3, /Lab business question: should Cowford Logistics buy a second sorter, or can it get there by exploiting the one it has\?<\/li>/);
+  const hub1 = readFileSync(join(out, 'weeks/w01/index.html'), 'utf8');
+  assert.match(hub1, /discuss-callout online/);
+  assert.match(hub1, /Graded video discussion/);
+  assert.match(hub1, /Week 1 Video Discussion/);
+  assert.match(hub3, /class="video-section"/, 'every section gets a graded video every regular week');
+  assert.match(hub3, /Week 3 Video Discussion/);
+  for (const n of ['07', '16']) assert.doesNotMatch(readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8'), /video-section|Video Discussion<\/strong>/, `no weekly video in Week ${n}`);
+  for (const n of ['04', '05', '06', '08', '09', '10', '11', '12', '13', '14', '15']) assert.match(readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8'), /class="video-section"/, `Week ${n} has the every-section video`);
+  const excelWeeks = { '04': 'Week 25', '06': 'Month 10', 12: 'Subgroup 21', 14: 'Pilot News' };
+  for (const [n, sheet] of Object.entries(excelWeeks)) {
+    const hub = readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8');
+    assert.match(hub, new RegExp(`W${+n}\\.D has two parts`), `Week ${n} explains the Excel workbook`);
+    assert.match(hub, new RegExp(`Show your ${sheet} sheet on screen`), `Week ${n} video uses the workbook`);
+    assert.doesNotMatch(hub, /Pick one question above/, `Week ${n} video is not a choice of questions`);
+  }
+  assert.match(hub3, /Pick one question above/, 'other weeks keep the choice of questions');
+  for (const f of readdirSync(join(out, 'weeks')).filter(d => /^w\d\d$/.test(d))) {
+    const hub = readFileSync(join(out, 'weeks', f, 'index.html'), 'utf8');
+    assert.doesNotMatch(hub, /<textarea|type="text"/, `${f} hub has no typed-answer boxes`);
+  }
+  const w = parseWeek(w03, 'w03.md');
+  const plan = buildRunOfShow(w);
+  assert.ok(plan.total >= 45 && plan.total <= 60, `session is 45 to 60 minutes (got ${plan.total})`);
+  assert.doesNotMatch(renderCards(plan), /Land it|data-correct/, 'board cards carry no answers');
+  assert.match(renderRunOfShow(plan), /Land it/);
+});
+
+test('fresh Notion imports accept site routes but reject Notion document links', () => {
+  const header = 'Week: 1\nTitle: Test week\n\n## After\n\n### Labs\n\n';
+  const site = extractContent(header + '- [Lab](https://app.notion.com/labs/w1-breakeven/)');
+  assert.doesNotThrow(() => parseWeek(site, 'site lab'));
+  const leak = extractContent(header + '- [Key](https://app.notion.com/p/123)');
+  assert.throws(() => parseWeek(leak, 'Notion document'), /Publish check failed/);
+});
+
+test('every teaching week states its objectives at the top of the hub', () => {
+  const out = mkdtempSync(join(tmpdir(), 'weeks-'));
+  buildAll(join(ROOT, 'content'), out);
+  for (const n of ['01', '02', '03', '04', '05', '06', '08', '09', '10', '11', '12', '13', '14']) {
+    const hub = readFileSync(join(out, `weeks/w${n}/index.html`), 'utf8');
+    const goals = hub.indexOf('This week you will be able to');
+    assert.ok(goals > 0, `w${n}: objectives panel`);
+    assert.ok(goals < hub.indexOf('id="before"'), `w${n}: objectives come before the Before section`);
+  }
 });

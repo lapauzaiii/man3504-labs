@@ -4,7 +4,7 @@
    lab's own answers). Rendered by classroom.js; behaviour in labframe.js. */
 window.CLASSROOM_FRAMES = {
   'w4-forecasting': {
-    question: 'Cowford Coffee orders beans a month ahead. Which forecasting method should it trust to set next month\'s order?',
+    question: 'Cowford Coffee orders beans every week. Which forecasting method should it trust to set next week\'s order?',
     real: 'Real world first: before Hurricane Frances in 2004, Walmart forecast storm demand from its sales during Hurricane Charley weeks earlier. You are doing the same thing with Cowford Coffee\'s bean history.',
     predict: { q: 'Bean demand has been climbing for eight weeks. Which forecast will lag furthest behind the trend?', options: [
       ['A three-week simple moving average', 'A simple average weights old weeks as heavily as new ones, so on a rising trend it trails behind.', true],

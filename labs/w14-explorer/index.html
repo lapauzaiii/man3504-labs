@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../styles/shared.css">
   <link rel="stylesheet" href="explorer.css">
   <style>
-    :root { --lg: #5b7896; --pr: #1b3a5c; --cu: #3b82c4; --fi: #E97132; }
+    :root { --lg: #5b7896; --pr: #1b3a5c; --cu: #3b82c4; --fi: #b04e19; }
     @media (prefers-color-scheme: dark) { :root { --lg: #b8c7d6; --pr: #9cc3e6; --cu: #4f8fca; --fi: #f7b48d; } }
     .sw-lg { background: var(--lg); } .sw-pr { background: var(--pr); } .sw-cu { background: var(--cu); } .sw-fi { background: var(--fi); }
     .controls-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -20,6 +20,10 @@
     .cpm-table tr.crit td { font-weight: 700; color: var(--unf-orange); }
     .table-scroll { overflow-x: auto; }
     @media (max-width: 720px) { .controls-2 { grid-template-columns: 1fr; } }
+  /* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+      .cpm-table tr.crit td { color: #f5a06b; }
+}
   </style>
   <script src="model.js" defer></script>
   <script src="explorer.js" defer></script>
@@ -28,7 +32,7 @@
   <a class="skip" href="#explorer">Skip to the explorer</a>
   <header class="ex-header">
     <a class="ex-home" href="../../weeks/w14/" aria-label="Back to the Week 14 page">&larr; Week 14</a>
-    <p class="ex-kicker">Week 14 · Performance Measurement, Process Control, and Continuous Improvement</p>
+    <p class="ex-kicker">Week 14 · Project Management, Performance Measurement, and Continuous Improvement</p>
     <h1>Improvement Explorer: Getting Better at Cowford Medical Supply</h1>
     <p class="ex-sub">Self-paced, about 35–45 minutes. Pairs with the W14.A reading. Ungraded, and nothing you do here is saved or submitted.</p>
   </header>
@@ -322,7 +326,7 @@
         <h3>Where to next</h3>
         <ul>
           <li>Check your understanding with the <strong>W14.C Concept Check</strong> in Canvas.</li>
-          <li>Apply it on your own in the <strong>W14.D Cowford Application Quiz</strong> in Canvas. It uses Cowford Fitness and different numbers, so nothing here carries over directly.</li>
+          <li>For <strong>W14.D</strong>, use the Cowford Fitness case in Canvas. Start the workbook, complete the quiz (40 points), then finish and upload the workbook (10 points). Use Pilot News for your video.</li>
           <li>Practice with your class in the <a href="../w14-performance/">Week 14 classroom lab</a>.</li>
         </ul>
       </div>

@@ -23,7 +23,20 @@
     const best = Math.max(...totals.map(t => t.total));
     return { weightSum: sum, valid, totals, leaders: totals.filter(t => Math.abs(t.total - best) < 1e-9).map(t => t.name) };
   }
-  const api = { totalAcquisitionCost, preferenceMatrix };
+  // Bullwhip: each tier orders its demand plus k weeks' worth of any change in demand.
+  // With shared data, the stock adjustment follows the end customer's change, not the last order seen.
+  // Returns one row per tier; row 0 is the end customer.
+  function bullwhip(demand, tiers, k, share) {
+    const cover = pos(k, 'Extra stock');
+    const d = demand.map(x => pos(x, 'Weekly sales'));
+    const rows = [d];
+    for (let i = 0; i < tiers; i += 1) {
+      const incoming = rows[i], signal = share ? d : incoming;
+      rows.push(incoming.map((q, w) => Math.max(0, q + (w ? cover * (signal[w] - signal[w - 1]) : 0))));
+    }
+    return rows.map(r => ({ orders: r, peak: Math.max(...r), low: Math.min(...r), swing: r[0] ? (Math.max(...r) - Math.min(...r)) / r[0] : 0 }));
+  }
+  const api = { totalAcquisitionCost, preferenceMatrix, bullwhip };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.W8Model = api;
 })(this);
