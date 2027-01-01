@@ -52,7 +52,8 @@ test('weekday-and-date pairs are real 2027 dates', () => {
 test('Spring discussion dates include both opening weeks and the breaks', () => {
   const hub = n => readFileSync(join(ROOT, 'weeks', 'w' + String(n).padStart(2, '0'), 'index.html'), 'utf8');
   assert.match(hub(0), /9 of 10/);
-  assert.match(hub(0), /10 raw points/);
+  assert.match(hub(0), /loses 10% of the available points/);
+  assert.doesNotMatch(hub(0), /raw points/);
   assert.equal(Object.keys(schedule.videos).length, 14);
   for (const [week, [due, reply]] of Object.entries(schedule.videos)) {
     assert.ok(hub(week).includes('by ' + due + ' at 11:59 PM ET'));
