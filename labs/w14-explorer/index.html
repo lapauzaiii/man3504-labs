@@ -20,6 +20,10 @@
     .cpm-table tr.crit td { font-weight: 700; color: var(--unf-orange); }
     .table-scroll { overflow-x: auto; }
     @media (max-width: 720px) { .controls-2 { grid-template-columns: 1fr; } }
+  /* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+      .cpm-table tr.crit td { color: #f5a06b; }
+}
   </style>
   <script src="model.js" defer></script>
   <script src="explorer.js" defer></script>

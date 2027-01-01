@@ -202,3 +202,8 @@ body.presenting .fine { font-size: 15px; }
 .ex-table.num td:last-child, .ex-table.num th:last-child { text-align: left; }
 .chart-card { overflow-x: auto; }
 @media (max-width: 760px) { .chart-card.wide .chart { min-width: 620px; } .chart-card .chart { min-width: 360px; } }
+
+/* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+  .tag, details.recap > summary, .bubble-name, .sliders output, .stat { color: #f5a06b; }
+}

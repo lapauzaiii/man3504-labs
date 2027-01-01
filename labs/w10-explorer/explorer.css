@@ -231,3 +231,8 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); text-a
 @media print {
   .ex-progress, .pager, .take-btn, .ex-home, .skip { display: none !important; }
 }
+
+/* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+  .bubble-name, .control output, .big-readout strong { color: #f5a06b; }
+}

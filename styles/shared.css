@@ -437,3 +437,8 @@ select:focus {
 
 /* Links inside running text are underlined so they don't rely on color alone (WCAG 1.4.1). */
 main p a:not([class]), main li a:not([class]), main td a:not([class]) { text-decoration: underline; }
+
+/* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #f5a06b; --accent-hover: #ffc29c; }
+}
