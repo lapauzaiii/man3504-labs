@@ -106,11 +106,57 @@
     logEl.append(li);
   }
 
+  // "Show me an example": a scripted walk through the Logistics scenario
+  // that shows why only a change at the bottleneck moves output.
+  $('#showExample').addEventListener('click', () => {
+    load('logistics');
+    const out = $('#exampleOut');
+    const base = M.analyzeProcess(steps, 1200).output;
+    const recv = M.analyzeProcess(steps.map(s => s.name === 'Receiving' ? { ...s, capacity: s.capacity * 1.1 } : s), 1200).output;
+    const sortUp = steps.map(s => s.name === 'Sorting' ? { ...s, capacity: s.capacity * 1.1 } : s);
+    const sort = M.analyzeProcess(sortUp, 1200);
+    out.hidden = false;
+    out.innerHTML = `<p><strong>Worked example: Cowford Logistics</strong></p>
+      <ol class="example-steps">
+        <li>Start: output is <strong>${fmt(base)}</strong> parcels a day, set by sorting. Demand is 1,200.</li>
+        <li>Raise receiving by 10%: output is still <strong>${fmt(recv)}</strong>. Receiving was never the problem.</li>
+        <li>Raise sorting by 10% instead: output rises to <strong>${fmt(sort.output, 2)}</strong>. Only the bottleneck moves output.</li>
+        <li>Sorting is still the bottleneck and still short of 1,200, so keep going: try the +10% buttons yourself until output reaches 1,200, and watch which step takes over.</li>
+      </ol>`;
+    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
   demandEl.addEventListener('input', update);
   document.querySelectorAll('[data-scenario]').forEach(b => b.addEventListener('click', () => load(b.dataset.scenario)));
   $('#resetProcess').addEventListener('click', () => load(scenarioKey));
 
-  /* ---------- 2. capacity measures ---------- */
+  /* ---------- 2. five focusing steps ---------- */
+  const on = { exploit: false, subordinate: false, elevate: false };
+  function focusSteps() {
+    const demand = Number($('#focusDemand').value) || 0;
+    const base = SCENARIOS.logistics.steps.map(([name, capacity]) => ({ name, capacity }));
+    const out = $('#focusResult');
+    try {
+      const r = M.focus(base, 'Sorting', demand, { shift: Number($('#shift').value), idle: Number($('#idle').value), ...on });
+      const cushion = r.output - demand;
+      const verdict = r.constraint === 'capacity'
+        ? `Still ${fmt(r.shortfall)} short of demand each day. ${esc(r.bottlenecks.join(' and '))} is the constraint.`
+        : `Demand is met. ${cushion < 1 ? 'There is no cushion, so one jam means a short day.' : `The slowest step, ${esc(r.bottlenecks.join(' and '))}, could handle ${fmt(cushion)} more.`} The market is now the constraint.`;
+      out.innerHTML = `<p>Sorting capacity: <strong>${fmt(r.capacityAtConstraint)}</strong> parcels a day</p>
+        <p class="big">Shipped: ${fmt(r.served)} of ${fmt(demand)} parcels a day</p>
+        <p>${verdict}</p>
+        <p>${r.pileup > 0 ? `Pile-up in front of sorting: ${fmt(r.pileup)} more parcels every day. Receiving is outrunning the sorter.` : r.held > 0 ? `No pile-up: ${fmt(r.held)} parcels a day wait at the gate instead of on the floor. Output did not rise, but the floor is under control.` : 'No pile-up in front of sorting.'}</p>
+        ${on.elevate ? `<p class="fine">${on.exploit ? 'With both, you are paying for capacity demand does not use yet.' : 'This works, but it spends money before using the minutes you already own.'}</p>` : ''}`;
+    } catch (e) { out.innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
+  }
+  document.querySelectorAll('[data-focus]').forEach(b => b.addEventListener('click', () => {
+    on[b.dataset.focus] = !on[b.dataset.focus];
+    b.setAttribute('aria-pressed', String(on[b.dataset.focus]));
+    focusSteps();
+  }));
+  ['#shift', '#idle', '#focusDemand'].forEach(id => $(id).addEventListener('input', focusSteps));
+
+  /* ---------- 3. capacity measures ---------- */
   function measures() {
     const d = Number($('#design').value), e = Number($('#effective').value), a = Number($('#actual').value);
     try {
@@ -124,7 +170,7 @@
   }
   ['#design', '#effective', '#actual'].forEach(id => $(id).addEventListener('input', measures));
 
-  /* ---------- 3. expected value ---------- */
+  /* ---------- 4. expected value and other decision rules ---------- */
   const evRows = [['High', 0.45, 920000, 310000], ['Moderate', 0.35, 540000, 390000], ['Low', 0.20, 180000, 420000]];
   const evBody = $('#evBody');
   evBody.innerHTML = evRows.map((r, i) => `<tr><th scope="row">${r[0]}</th>
@@ -134,18 +180,24 @@
   function ev() {
     const val = (k, i) => Number(evBody.querySelector(`[data-k="${k}"][data-i="${i}"]`).value) || 0;
     const probs = evRows.map((_, i) => val('p', i));
-    const r = M.expectedValues(probs, [
+    const choices = [
       { name: 'Build', payoffs: evRows.map((_, i) => val('a', i)) },
       { name: "Don't build", payoffs: evRows.map((_, i) => val('b', i)) }
-    ]);
+    ];
+    const r = M.expectedValues(probs, choices);
+    const rules = M.decisionRules(choices);
+    const names = list => list.map(esc).join(' or ');
     const money = n => `${n < 0 ? '−' : ''}$${fmt(Math.abs(n), 0)}`;
     $('#evResult').innerHTML = `
       ${r.evs.map(e => `<p>EV(${esc(e.name)}) = <strong>${money(e.ev)}</strong></p>`).join('')}
-      ${r.probsOk ? `<p class="big">Expected value favors ${esc(r.best.name)}.</p>` : `<p class="warn">Probabilities add up to ${fmt(r.probTotal, 3)}, not 1. Fix them before comparing.</p>`}`;
+      ${r.probsOk ? `<p class="big">Expected value favors ${esc(r.best.name)}.</p>` : `<p class="warn">Probabilities add up to ${fmt(r.probTotal, 3)}, not 1. Fix them before comparing.</p>`}
+      <p>Cautious (maximin), best of the worst results: ${rules.rows.map(x => `${esc(x.name)} ${money(x.worst)}`).join(', ')}. Picks <strong>${names(rules.cautious)}</strong>.</p>
+      <p>Optimistic (maximax), best of the best results: ${rules.rows.map(x => `${esc(x.name)} ${money(x.best)}`).join(', ')}. Picks <strong>${names(rules.optimistic)}</strong>.</p>`;
   }
   evBody.addEventListener('input', ev);
 
   load('logistics');
+  focusSteps();
   measures();
   ev();
 })();

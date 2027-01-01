@@ -274,14 +274,6 @@
     return `<details><summary>Cowford ${n}</summary><p><span class="fit-pill ${cls}">${fit}</span> · <strong>${chart}</strong></p><p>${why}</p></details>`;
   }).join('');
 
-  /* ---------- Exit ticket ---------- */
-  $('#copyTicket').addEventListener('click', () => {
-    const qs = $$('.ticket label');
-    const text = qs.map(l => l.firstChild.textContent.trim() + '\n' + l.querySelector('textarea').value.trim()).join('\n\n');
-    const done = ok => { $('#copyNote').textContent = ok ? 'Copied. Paste it anywhere you keep notes.' : 'Copy was blocked; select the text and copy it manually.'; };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); else done(false);
-  });
-
   /* ---------- Expand / collapse ---------- */
   $('#btnExpand').addEventListener('click', () => $$('details').forEach(d => { d.open = true; }));
   $('#btnCollapse').addEventListener('click', () => $$('details').forEach(d => { d.open = false; }));

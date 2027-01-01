@@ -7,7 +7,7 @@ const M = require('../labs/final-review/explorer/model.js');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const guide = read('labs/final-review/index.html');
 const rev = read('labs/final-review/explorer/index.html') + read('labs/final-review/explorer/review.js') + read('labs/final-review/explorer/model.js');
-const sess = read('labs/w16-session/index.html') + read('labs/w16-session/session.js');
+const sess = read('archive/fall-2026/w16-session/index.html') + read('archive/fall-2026/w16-session/session.js');
 const P = Object.fromEntries(M.STOPS.flatMap(s => s.problems).map(p => [p.id, p]));
 const near = (a, b, t) => Math.abs(a - b) <= t;
 
@@ -34,11 +34,12 @@ test('checker accepts answers within tolerance and formatted input', () => {
   for (const s of M.STOPS) assert.ok(s.think.best >= 0 && s.think.best < s.think.options.length);
 });
 
-test('study guide blueprint adds to 60 questions and 150 points', () => {
-  const qs = [12, 6, 8, 7, 7, 8, 6, 6];
-  assert.equal(qs.reduce((a, b) => a + b), 60);
-  assert.equal(qs.reduce((a, b) => a + b) * 2.5, 150);
-  for (const [q, p] of [[12, 30], [6, 15], [8, 20], [7, 17.5]]) assert.match(guide, new RegExp(`>${q}</td><td class="n">${p}<`));
+test('study guide coverage matches the Spring 2027 Final: 300 points, 62 from Weeks 1-6, 238 from Weeks 8-14', () => {
+  assert.match(guide, /300 points/);
+  assert.match(guide, /One attempt, 180 minutes/);
+  const points = [...guide.matchAll(/<tr><td>(?:1 to 6|8|9|1[0-4])<\/td><td>[^<]*<\/td><td>(\d+)<\/td><\/tr>/g)].map(m => Number(m[1]));
+  assert.deepEqual(points, [62, 34, 34, 34, 34, 34, 34, 34]);
+  assert.equal(points.reduce((a, b) => a + b), 300);
 });
 
 test('final prep pages store nothing and make no unconfirmed promises', () => {

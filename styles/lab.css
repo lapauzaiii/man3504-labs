@@ -5,7 +5,7 @@
 .station { position: relative; background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 12px; }
 .station.is-bottleneck { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(233,113,50,.2); }
 .station h3 { margin: 0 0 6px; font-size: 1rem; }
-.station .badge { position: absolute; top: -11px; right: 10px; background: var(--orange); color: #fff; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.station .badge { position: absolute; top: -11px; right: 10px; background: var(--orange-dark); color: #fff; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
 .station label { display: block; font-size: .85rem; color: var(--muted); }
 .station input { width: 100%; }
 .meter { height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; border: 1px solid var(--line); }
@@ -16,6 +16,9 @@
 .demand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 input[type="number"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); max-width: 180px; }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.lab .grid-3 select { font: inherit; padding: 8px 10px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.grid-3 label.check { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; }
+.grid-3 label.check input { width: 20px; height: 20px; flex: none; }
 .grid-3 label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
 .result { margin-top: 12px; background: var(--bg); border-left: 4px solid var(--orange); border-radius: 0 8px 8px 0; padding: 10px 14px; }
 .result p { margin: 4px 0; }
@@ -36,3 +39,18 @@ input[type="number"] { font: inherit; padding: 8px 10px; border: 1px solid var(-
 
 /* Narrow number inputs inside lab tables */
 .lab td.num input { width: 5.5em; text-align: right; }
+
+/* Lab frame: business question, predict first, recommendation */
+.business-q { border-left: 5px solid var(--orange); }
+.business-q .q-big { font-size: 1.2rem; font-weight: 700; margin: 4px 0 8px; }
+.predict .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.predict .choices .btn[aria-pressed="true"] { border-color: var(--navy); }
+.predict-feedback { margin: 8px 0 0; padding: 10px 14px; border-radius: 0 8px 8px 0; border-left: 4px solid var(--line); background: var(--bg); }
+.predict-feedback.is-right { border-left-color: var(--good, #2e7d32); }
+.predict-feedback.is-wrong { border-left-color: var(--bad, #b3261e); }
+.example-steps { margin: 8px 0 0; padding-left: 1.2em; }
+.example-steps li { margin: 4px 0; }
+.recommend .starter { font-style: italic; }
+@media (max-width: 520px) {
+  .predict .choices .btn, .scenario-pick .btn { flex: 1 1 100%; text-align: left; }
+}

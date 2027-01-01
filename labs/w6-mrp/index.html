@@ -10,12 +10,12 @@
   --navy:       #0E2841;
   --navy-mid:   #1a3d5c;
   --navy-soft:  #e8edf3;
-  --orange:     #E97132;
-  --orange-dim: #c45e20;
+  --orange:     #b04e19;
+  --orange-dim: #a84a17;
   --orange-bg:  #fef3ec;
   --text:       #1a2332;
   --text-mid:   #3d5068;
-  --muted:      #617d96;
+  --muted:      #4f6a82;
   --border:     #cdd8e3;
   --surface:    #ffffff;
   --surface-2:  #f5f7fa;
@@ -77,7 +77,7 @@ body {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: .07em;
-  color: var(--orange);
+  color: #f7b48d;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -278,6 +278,9 @@ select:focus, input[type="number"]:focus {
   font-family: inherit;
 }
 .run-btn:hover { background: var(--orange-dim); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .run-btn, :root:not([data-theme="light"]) .site-header .week-badge { color: #14202c; }
+}
 .run-btn:active { transform: translateY(1px); }
 
 /* ── OUTPUT TABLE ── */
@@ -506,6 +509,10 @@ select:focus, input[type="number"]:focus {
   .card { padding: 1rem; }
 }
 </style>
+  <link rel="stylesheet" href="../../styles/labframe.css">
+  <script src="../../js/labframe.js" defer></script>
+  <link rel="stylesheet" href="../../styles/keypoints.css">
+  <script src="../../js/keypoints.js" defer></script>
 </head>
 <body>
 
@@ -520,13 +527,20 @@ select:focus, input[type="number"]:focus {
 
 <!-- ── PHASE NAV ── -->
 <nav class="phase-nav" role="tablist" aria-label="Lab phases">
-  <button class="phase-btn active" onclick="showPhase(0)" role="tab">① Live Session</button>
+  <button class="phase-btn active" onclick="showPhase(0)" role="tab">① In Class</button>
   <button class="phase-btn" onclick="showPhase(1)" role="tab">② Reinforcement</button>
   <button class="phase-btn" onclick="showPhase(2)" role="tab">③ Guided Diagnostic</button>
   <button class="phase-btn" onclick="showPhase(3)" role="tab">④ Readiness</button>
 </nav>
 
 <main class="lab-shell">
+
+  <section class="lf business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Cowford Medical Supply faces 6,000 to 12,000 cases a month. Should it hire for the peak or build inventory early?</p>
+    <p>Real world first: UPS planned about 100,000 seasonal hires for the 2026 holidays, because a delivery cannot be made ahead of time. Medical Supply can pack ahead. Your job is to decide which strategy costs less.</p>
+    <details class="example"><summary>Show me an example</summary><ol class="example-steps"><li>Class example: demand 6,000, 8,000, 12,000, 10,000 cases; one worker packs 500 a month; 18 workers now.</li><li>Chase: 12, 16, 24, 20 workers, so 12 hires at $2,000 and 10 layoffs at $3,000 = $54,000.</li><li>Level: 36,000 ÷ 4 = 9,000 a month = 18 workers, no hiring or layoffs.</li><li>Ending inventory 3,000, 4,000, 1,000, 0, so holding = 8,000 × $2 = $16,000. Level is cheaper here.</li></ol><p class="fine">These are the class deck's numbers. Work the lab's own numbers yourself.</p></details>
+  </section>
 
 <!-- ════════════════════════════════════════════
      PHASE 1 — LIVE SESSION
@@ -537,16 +551,16 @@ select:focus, input[type="number"]:focus {
   <div class="phase-header">
     <span class="ph-icon">📊</span>
     <div>
-      <h2>Phase 1 — Live Session Explorer</h2>
-      <p>Three tools for this week's toolkit. Work through all three. Project scheduling (CPM) comes in Week 14.</p>
+      <h2>Phase 1: In Class</h2>
+      <p>Start with Tool 1, which answers the business question. Finish Tools 2 and 3 after class if time runs out.</p>
     </div>
-    <span class="ph-time">30–40 min</span>
+    <span class="ph-time">About 15 min in class</span>
   </div>
   <div class="card">
 
     <!-- ── TOOL 1: Aggregate Planning ── -->
     <div class="card-section">
-      <div class="section-label">Tool 1 of 3 — Aggregate Planning: Cowford Brewery</div>
+      <div class="section-label">Tool 1 of 3: Aggregate Planning</div>
 
       <div class="thread-strip">
         <span class="thread-tag">W3 Decisions under uncertainty</span>
@@ -555,68 +569,74 @@ select:focus, input[type="number"]:focus {
       </div>
 
       <div class="prior-week">
-        <strong>Building on W4 Forecasting:</strong> In Week 4 you generated a demand forecast using moving averages and tracked error with MAD and MAPE. This tool takes that forecast as a given and asks the next question — <em>how do you staff and produce against it?</em> Brewery's seasonal demand is the kind of forecast you built in Week 4, and it is now your planning input.
+        <strong>Building on W4 Forecasting:</strong> In Week 4 you generated a demand forecast using moving averages and tracked error with MAD and MAPE. This tool takes that forecast as a given and asks the next question — <em>how do you staff and produce against it?</em> Medical Supply's four-month demand below is that kind of forecast.
       </div>
 
-      <p style="font-size:.86rem;margin-bottom:1rem;">Cowford Brewery faces seasonal demand. Adjust the demand pattern and strategy, then calculate the full cost comparison. The math is yours to verify — the tool shows the work.</p>
+      <p style="font-size:.86rem;margin-bottom:1rem;">Start with Cowford Medical Supply. Calculate chase, level, and mixed, and compare the totals. Then switch companies: does the same strategy still win?</p>
 
       <div class="explorer-grid">
         <div class="control-group">
-          <label for="ap-pattern">Demand Pattern (barrels/month)</label>
+          <label for="ap-pattern">Company</label>
           <select id="ap-pattern" onchange="updateAPPreset()">
-            <option value="seasonal">Seasonal Brewery — 600 / 1,000 / 800 / 400</option>
-            <option value="stable">Stable Medical Supply — 900 / 900 / 900 / 900</option>
-            <option value="volatile">Volatile Green Build — 300 / 1,200 / 500 / 800</option>
+            <option value="medical">Cowford Medical Supply (cases)</option>
+            <option value="seasonal">Cowford Brewery (barrels)</option>
+            <option value="volatile">Cowford Green Build (panels)</option>
           </select>
         </div>
         <div class="control-group">
           <label for="ap-strategy">Planning Strategy</label>
           <select id="ap-strategy">
-            <option value="chase">Chase — hire/lay off to match demand</option>
-            <option value="level">Level — stable workforce, absorb via inventory</option>
-            <option value="mixed">Mixed — stable core + limited overtime</option>
+            <option value="chase">Chase: match demand each month</option>
+            <option value="level">Level: steady crew, build stock</option>
+            <option value="mixed">Mixed: small crew plus overtime</option>
           </select>
         </div>
         <div class="control-group">
-          <label for="ap-output">Output per worker (barrels/month)</label>
-          <input type="number" id="ap-output" value="100" min="50" max="200" step="10">
+          <label for="ap-output">Output per worker (<span class="ap-unit">cases</span>/month)</label>
+          <input type="number" id="ap-output" value="500" min="1" max="5000" step="any">
         </div>
         <div class="control-group">
           <label for="ap-current">Current workforce (workers)</label>
-          <input type="number" id="ap-current" value="8" min="1" max="30" step="1">
+          <input type="number" id="ap-current" value="18" min="0" max="200" step="1">
         </div>
         <div class="control-group">
           <label for="ap-hire">Hiring cost ($ per worker)</label>
-          <input type="number" id="ap-hire" value="1500" min="0" max="10000" step="100">
+          <input type="number" id="ap-hire" value="2000" min="0" max="20000" step="any">
         </div>
         <div class="control-group">
           <label for="ap-layoff">Layoff cost ($ per worker)</label>
-          <input type="number" id="ap-layoff" value="2000" min="0" max="10000" step="100">
+          <input type="number" id="ap-layoff" value="3000" min="0" max="20000" step="any">
         </div>
         <div class="control-group">
-          <label for="ap-hold">Holding cost ($ per barrel/month)</label>
-          <input type="number" id="ap-hold" value="8" min="0" max="50" step="1">
+          <label for="ap-hold">Holding cost ($ per <span class="ap-unit-one">case</span>/month)</label>
+          <input type="number" id="ap-hold" value="2" min="0" max="100" step="any">
         </div>
         <div class="control-group">
-          <label for="ap-ot">Overtime premium ($ per extra barrel)</label>
-          <input type="number" id="ap-ot" value="15" min="0" max="50" step="1">
+          <label for="ap-ot">Overtime premium ($ per extra <span class="ap-unit-one">case</span>)</label>
+          <input type="number" id="ap-ot" value="5" min="0" max="100" step="any">
         </div>
       </div>
+      <p id="ap-note" style="font-size:.86rem;margin:.6rem 0;"></p>
 
       <button class="run-btn" onclick="runAP()">Calculate Plan →</button>
 
-      <div class="output-area" id="ap-output-area" style="display:none;margin-top:1rem;">
+      <div class="output-area" id="ap-output-area" tabindex="0" role="region" aria-label="Plan by month" style="display:none;margin-top:1rem;overflow-x:auto;">
         <table>
           <thead id="ap-thead"></thead>
           <tbody id="ap-tbody"></tbody>
         </table>
       </div>
-      <div class="result-banner" id="ap-result"></div>
+      <div class="result-banner" id="ap-result" aria-live="polite"></div>
+      <ol style="font-size:.86rem;margin:.75rem 0 0 1.2rem;">
+        <li>Medical Supply: before you calculate, predict which plan costs least. What does the winner depend on?</li>
+        <li>Raise the holding cost. At what cost per case do chase and level tie?</li>
+        <li>Switch to the Brewery and run level. Why does it fail in Month 2, even though it makes enough beer over four months?</li>
+      </ol>
     </div>
 
     <!-- ── TOOL 2: Job Sequencing ── -->
     <div class="card-section">
-      <div class="section-label">Tool 2 of 3 — Job Sequencing: Cowford Bakery</div>
+      <div class="section-label">Tool 2 of 3: Job Sequencing: Cowford Bakery</div>
 
       <div class="thread-strip">
         <span class="thread-tag">W2 Process flow & bottlenecks</span>
@@ -628,7 +648,7 @@ select:focus, input[type="number"]:focus {
         <strong>Building on W2 &amp; W3:</strong> In Week 2 you identified the bottleneck workstation as the constraint limiting throughput. In Week 3, TOC told you to <em>subordinate everything to the constraint</em>. Job sequencing is how you execute that subordination — deciding the order jobs enter the constraint so the bottleneck processes work that matters most, first.
       </div>
 
-      <p style="font-size:.86rem;margin-bottom:.9rem;">Six custom orders are queued for the Bakery oven. Compare SPT and EDD — see how average flow time and lateness change, and which orders each rule fails.</p>
+      <p style="font-size:.86rem;margin-bottom:.9rem;">Six custom orders are queued for the Bakery oven. Compare SPT and EDD — see how average flow time, lateness and tardiness change, and which orders each rule fails.</p>
 
       <div id="seq-jobs-table"></div>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0;">
@@ -642,7 +662,7 @@ select:focus, input[type="number"]:focus {
 
     <!-- ── TOOL 3: MRP Explorer ── -->
     <div class="card-section">
-      <div class="section-label">Tool 3 of 3 — MRP: Cowford Medical Supply</div>
+      <div class="section-label">Tool 3 of 3: MRP: Cowford Medical Supply</div>
 
       <div class="thread-strip">
         <span class="thread-tag">W4 &amp; W5 Demand forecasts</span>
@@ -657,7 +677,7 @@ select:focus, input[type="number"]:focus {
 
       <div class="explorer-grid">
         <div class="control-group">
-          <label for="mrp-kits">MPS — Kits needed (Week 3)</label>
+          <label for="mrp-kits">MPS: kits needed (Week 3)</label>
           <input type="number" id="mrp-kits" value="500" min="100" max="1000" step="50">
         </div>
         <div class="control-group">
@@ -680,11 +700,19 @@ select:focus, input[type="number"]:focus {
           <label for="mrp-lt">Lead time (weeks)</label>
           <input type="number" id="mrp-lt" value="1" min="1" max="4" step="1">
         </div>
+        <div class="control-group">
+          <label for="mrp-lot">Lot size rule</label>
+          <select id="mrp-lot">
+            <option value="0">Lot-for-lot (order the net requirement)</option>
+            <option value="500">Fixed lots of 500</option>
+          </select>
+        </div>
       </div>
 
       <button class="run-btn" onclick="runMRP()">Explode MRP →</button>
-      <div class="mrp-table-wrap" id="mrp-output" style="display:none;"></div>
-      <div class="result-banner" id="mrp-result"></div>
+      <div class="mrp-table-wrap" tabindex="0" id="mrp-output" style="display:none;"></div>
+      <div class="result-banner" id="mrp-result" aria-live="polite"></div>
+      <p style="font-size:.86rem;margin-top:.75rem;"><strong>Try it.</strong> Switch to fixed lots of 500. What happens to the liners you did not need this week? Then set the lead time to 3 weeks. What is the record telling you?</p>
     </div>
 
   </div><!-- /card -->
@@ -699,17 +727,17 @@ select:focus, input[type="number"]:focus {
   <div class="phase-header">
     <span class="ph-icon">🧠</span>
     <div>
-      <h2>Phase 2 — Reinforcement Quiz</h2>
-      <p>Seven questions across the three W6 topics, plus two prior-week integration questions. Immediate feedback.</p>
+      <h2>Phase 2: After Class, Practice Questions</h2>
+      <p>Nine questions: seven on this week's three topics and two that connect to earlier weeks. Feedback after each one.</p>
     </div>
     <span class="ph-time">15–20 min</span>
   </div>
   <div class="card" id="quiz-card">
-    <div class="section-label">Questions 1–12 · Select an answer, then check it</div>
+    <div class="section-label">Questions 1 to 9 · Select an answer, then check it</div>
     <div id="quiz-container"></div>
     <div style="margin-top:1.25rem;">
       <div class="progress-bar-wrap"><div class="progress-bar-fill" id="quiz-progress" style="width:0%"></div></div>
-      <div style="font-size:.78rem;color:var(--muted);margin-top:.25rem;" id="quiz-score-label">0 of 12 answered</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:.25rem;" id="quiz-score-label">0 of 9 answered</div>
     </div>
   </div>
 
@@ -724,7 +752,7 @@ select:focus, input[type="number"]:focus {
   <div class="phase-header">
     <span class="ph-icon">🔬</span>
     <div>
-      <h2>Phase 3 — Guided Diagnostic</h2>
+      <h2>Phase 3: After Class, Guided Diagnostic</h2>
       <p>Step-by-step frameworks for each problem type you'll encounter on W6.C and W6.D.</p>
     </div>
     <span class="ph-time">10–15 min</span>
@@ -774,7 +802,7 @@ select:focus, input[type="number"]:focus {
         </div>
         <div class="step-item">
           <div class="step-num">3</div>
-          <div class="step-body"><strong>Calculate lateness for each job</strong> Lateness = Completion Time − Due Date. If this is negative (early), record 0. Never record a negative lateness.</div>
+          <div class="step-body"><strong>Calculate lateness and tardiness</strong> Lateness = completion time − due date. It is negative when an order finishes early. Tardiness = max(0, lateness).</div>
         </div>
         <div class="step-item">
           <div class="step-num">4</div>
@@ -808,7 +836,7 @@ select:focus, input[type="number"]:focus {
         </div>
         <div class="step-item">
           <div class="step-num">4</div>
-          <div class="step-body"><strong>Calculate the net requirement</strong> Net Req = max(0, Gross Req + Safety Stock − Available). Under lot-for-lot ordering, the planned receipt equals this net requirement.</div>
+          <div class="step-body"><strong>Calculate the net requirement</strong> Net Req = max(0, Gross Req + Safety Stock − Available). Under lot-for-lot ordering, the planned receipt equals this net requirement. With a fixed lot size, round up to whole lots; the extra carries into later weeks.</div>
         </div>
         <div class="step-item">
           <div class="step-num">5</div>
@@ -833,7 +861,7 @@ select:focus, input[type="number"]:focus {
   <div class="phase-header">
     <span class="ph-icon">✅</span>
     <div>
-      <h2>Phase 4 — Assignment Readiness</h2>
+      <h2>Phase 4: After Class, Assignment Readiness</h2>
       <p>Self-assess before W6.C and W6.D. Check every box you can honestly claim.</p>
     </div>
     <span class="ph-time">5 min</span>
@@ -864,29 +892,38 @@ select:focus, input[type="number"]:focus {
       <div class="progress-bar-wrap" style="height:10px;">
         <div class="progress-bar-fill" id="ready-progress" style="width:0%;height:10px;"></div>
       </div>
-      <div style="font-size:.82rem;color:var(--muted);margin-top:.35rem;" id="ready-label">0 of 15 items checked</div>
+      <div style="font-size:.82rem;color:var(--muted);margin-top:.35rem;" id="ready-label">0 of 16 items checked</div>
 
       <div class="callout info" style="margin-top:1rem;">
         <span class="callout-icon">ℹ️</span>
         <div>
-          <strong>W6.C — Concept Check:</strong> Timed questions covering Week 6 concepts and calculations.<br>
-          <strong>W6.D — Cowford Application Quiz:</strong> An applied scenario requiring calculation and managerial judgment.<br>
+          <strong>W6.C — Concept Check:</strong> Untimed, unlimited attempts. Your highest adjusted score counts.<br>
+          <strong>W6.D Cowford Application</strong> Start the Aggregate Plan and Liner MRP workbook, complete the quiz (40 points), then finish and upload the workbook (10 points). Use the Month 10 sheet in your video.<br>
           <strong>Before starting:</strong> Check Canvas for the current question count, point value, time limit, attempt limit, and navigation rules.
         </div>
       </div>
 
       <div class="callout warn" style="margin-top:.5rem;">
         <span class="callout-icon">⚠️</span>
-        <div>If you have two or more items unchecked in any section, return to the related Phase 1 tool or Phase 3 framework before opening W6.C. Review the current assessment rules in Canvas before beginning the timed concept check.</div>
+        <div>If you have two or more items unchecked in any section, return to the related Phase 1 tool or Phase 3 framework before opening W6.C. Review the current assessment rules in Canvas before starting the concept check.</div>
       </div>
     </div>
 
   </div><!-- /card -->
 </div><!-- /phase-3 -->
 
+
+  <section data-keypoints="w06" aria-label="Key points check"></section>
+
+  <section class="lf recommend discuss" aria-labelledby="rec-h">
+    <h2 id="rec-h">Be ready to answer in class</h2>
+    <p>Bring your answer to the business question, with the number that supports it. Nothing to type or submit here: you will be asked to defend it out loud in class.</p>
+    <p class="fine starter">Sentence starter: “Cowford Medical Supply should use a (chase / level / mixed) plan because ___. The risk to watch is ___.”</p>
+  </section>
 </main>
 
 <!-- ════════════ JAVASCRIPT ════════════ -->
+<script src="model.js"></script>
 <script>
 
 /* ── PHASE NAV ── */
@@ -899,154 +936,69 @@ function showPhase(n) {
    AGGREGATE PLANNING
 ══════════════════════════════════════ */
 const AP_PRESETS = {
-  seasonal: [600,1000,800,400],
-  stable:   [900,900,900,900],
-  volatile: [300,1200,500,800]
+  medical:  {demand:[6000,8000,12000,10000], unit:'cases', one:'case', output:500, current:18, hire:2000, layoff:3000, hold:2, ot:5,
+             note:'Demand, output, and costs come from class. The $5 overtime premium is made up for this lab.'},
+  seasonal: {demand:[600,1000,800,400], unit:'barrels', one:'barrel', output:100, current:8, hire:1500, layoff:2000, hold:8, ot:15,
+             note:'Made-up numbers for this lab. Beer also has a shelf life, which this tool does not count.'},
+  volatile: {demand:[300,1200,500,800], unit:'panels', one:'panel', output:100, current:8, hire:1500, layoff:2000, hold:8, ot:15,
+             note:'Made-up numbers for this lab.'}
 };
+const AP_FIELDS = ['output','current','hire','layoff','hold','ot'];
+let apRuns = {};
+const usd = n => '$' + n.toLocaleString('en-US');
 
 function updateAPPreset() {
-  // no-op for now; pattern label informs user
+  const p = AP_PRESETS[document.getElementById('ap-pattern').value];
+  AP_FIELDS.forEach(f => { document.getElementById('ap-' + f).value = p[f]; });
+  document.querySelectorAll('.ap-unit').forEach(e => { e.textContent = p.unit; });
+  document.querySelectorAll('.ap-unit-one').forEach(e => { e.textContent = p.one; });
+  document.getElementById('ap-note').textContent = `Four months of demand: ${p.demand.map(d => d.toLocaleString('en-US')).join(', ')} ${p.unit}. ${p.note}`;
+  resetAP();
+}
+
+// Totals are only comparable when every input matches, so any change starts over.
+function resetAP() {
+  apRuns = {};
+  document.getElementById('ap-output-area').style.display = 'none';
+  document.getElementById('ap-result').classList.remove('show');
 }
 
 function runAP() {
-  const pattern  = document.getElementById('ap-pattern').value;
+  const preset = AP_PRESETS[document.getElementById('ap-pattern').value];
   const strategy = document.getElementById('ap-strategy').value;
-  const output   = +document.getElementById('ap-output').value;
-  const current  = +document.getElementById('ap-current').value;
-  const hireCost = +document.getElementById('ap-hire').value;
-  const layCost  = +document.getElementById('ap-layoff').value;
-  const holdCost = +document.getElementById('ap-hold').value;
-  const otCost   = +document.getElementById('ap-ot').value;
-
-  const demand = AP_PRESETS[pattern];
-  const months = ['Month 1','Month 2','Month 3','Month 4'];
-  let rows = [];
-  let totalHireCost=0, totalLayCost=0, totalHoldCost=0, totalOTCost=0;
-  let prevWorkers = current;
-  let prevInv = 0;
-
-  // Determine level workforce (total demand / periods, round up)
-  const totalDemand = demand.reduce((a,b)=>a+b,0);
-  const avgDemand   = totalDemand / demand.length;
-  const levelWF     = Math.ceil(avgDemand / output);
-
-  for(let i=0;i<4;i++){
-    let workers, hires=0, layoffs=0, inventory=0, ot=0;
-    let hireCostP=0, layCostP=0, holdCostP=0, otCostP=0;
-
-    if(strategy==='chase'){
-      workers = Math.ceil(demand[i]/output);
-      const delta = workers - prevWorkers;
-      if(delta>0) hires=delta; else layoffs=Math.abs(delta);
-      hireCostP = hires*hireCost;
-      layCostP  = layoffs*layCost;
-    } else if(strategy==='level'){
-      workers = levelWF;
-      if(i===0){
-        const delta=workers-current;
-        if(delta>0) hires=delta; else layoffs=Math.abs(delta);
-        hireCostP=hires*hireCost; layCostP=layoffs*layCost;
-      }
-      inventory = prevInv + workers*output - demand[i];
-      holdCostP = Math.max(inventory,0)*holdCost;
-    } else { // mixed: stable at ceil(avg)+1, with limited overtime for peaks
-      workers = Math.min(current, Math.ceil(avgDemand/output)+1);
-      if(i===0){
-        const delta=workers-current;
-        if(delta>0) hires=delta; else layoffs=Math.abs(delta);
-        hireCostP=hires*hireCost; layCostP=layoffs*layCost;
-      }
-      const regularProd = workers*output;
-      if(demand[i]>regularProd){
-        ot = demand[i]-regularProd;
-        otCostP = ot*otCost;
-      }
-      inventory = Math.max(prevInv + regularProd + ot - demand[i], 0);
-      holdCostP = inventory*holdCost;
-    }
-
-    const periodCost = hireCostP+layCostP+holdCostP+otCostP;
-    totalHireCost+=hireCostP; totalLayCost+=layCostP;
-    totalHoldCost+=holdCostP; totalOTCost+=otCostP;
-
-    rows.push({month:months[i],demand:demand[i],workers,hires,layoffs,ot,inventory,
-      hireCostP,layCostP,holdCostP,otCostP,periodCost,feasible:inventory>=0||strategy==='chase'});
-
-    prevWorkers=workers;
-    prevInv=inventory;
-  }
-
-  const totalCost = totalHireCost+totalLayCost+totalHoldCost+totalOTCost;
-  const isChase = strategy==='chase';
-
-  // Build table
-  const colsChase  = ['Month','Demand','Workers Needed','Hires','Layoffs','Hiring Cost','Layoff Cost','Period Cost'];
-  const colsLevel  = ['Month','Demand','Workers','Ending Inventory','Holding Cost','Hire/Layoff Cost','Period Cost'];
-  const colsMixed  = ['Month','Demand','Workers','OT Barrels','Ending Inventory','OT Cost','Hold Cost','Period Cost'];
-
-  let thead='<tr>';
-  let cols = isChase ? colsChase : strategy==='level' ? colsLevel : colsMixed;
-  cols.forEach(c=>{ thead+=`<th>${c}</th>`; });
-  thead+='</tr>';
-
-  let tbody='';
-  rows.forEach(r=>{
-    const inf = !r.feasible ? ' class="shortage"' : '';
-    if(isChase){
-      tbody+=`<tr${inf}><td>${r.month}</td><td class="num">${r.demand}</td>
-        <td class="num">${r.workers}</td><td class="num">${r.hires}</td><td class="num">${r.layoffs}</td>
-        <td class="num">$${r.hireCostP.toLocaleString()}</td><td class="num">$${r.layCostP.toLocaleString()}</td>
-        <td class="num">$${r.periodCost.toLocaleString()}</td></tr>`;
-    } else if(strategy==='level'){
-      const invClass = r.inventory<0?' class="pos"':r.inventory===0?' class="zero"':'';
-      tbody+=`<tr${inf}><td>${r.month}</td><td class="num">${r.demand}</td>
-        <td class="num">${r.workers}</td>
-        <td class="num"${invClass}>${r.inventory<0?'⚠️ '+r.inventory:r.inventory}</td>
-        <td class="num">$${r.holdCostP.toLocaleString()}</td>
-        <td class="num">$${(r.hireCostP+r.layCostP).toLocaleString()}</td>
-        <td class="num">$${r.periodCost.toLocaleString()}</td></tr>`;
-    } else {
-      tbody+=`<tr><td>${r.month}</td><td class="num">${r.demand}</td>
-        <td class="num">${r.workers}</td><td class="num">${r.ot}</td>
-        <td class="num">${r.inventory}</td>
-        <td class="num">$${r.otCostP.toLocaleString()}</td>
-        <td class="num">$${r.holdCostP.toLocaleString()}</td>
-        <td class="num">$${r.periodCost.toLocaleString()}</td></tr>`;
-    }
-  });
-
-  // Total row
-  if(isChase){
-    tbody+=`<tr class="total"><td colspan="4">Total</td>
-      <td class="num">$${totalHireCost.toLocaleString()}</td>
-      <td class="num">$${totalLayCost.toLocaleString()}</td>
-      <td class="num">$${totalCost.toLocaleString()}</td></tr>`;
-  } else if(strategy==='level'){
-    tbody+=`<tr class="total"><td colspan="5">Total</td>
-      <td class="num">$${totalHoldCost.toLocaleString()}</td>
-      <td class="num">$${(totalHireCost+totalLayCost).toLocaleString()}</td>
-      <td class="num">$${totalCost.toLocaleString()}</td></tr>`;
-  } else {
-    tbody+=`<tr class="total"><td colspan="5">Total</td>
-      <td class="num">$${totalOTCost.toLocaleString()}</td>
-      <td class="num">$${totalHoldCost.toLocaleString()}</td>
-      <td class="num">$${totalCost.toLocaleString()}</td></tr>`;
-  }
-
-  const area = document.getElementById('ap-output-area');
-  area.style.display='block';
-  document.getElementById('ap-thead').innerHTML=thead;
-  document.getElementById('ap-tbody').innerHTML=tbody;
-
-  const hasShortfall = rows.some(r=>r.inventory<0);
-  const stratLabel = {chase:'Chase',level:'Level',mixed:'Mixed'}[strategy];
-  let msg = `<strong>${stratLabel} strategy total cost: $${totalCost.toLocaleString()}</strong>`;
-  if(hasShortfall) msg += ' — ⚠️ One or more periods show a production shortfall. This plan is infeasible as written — consider raising the workforce level or adding a subcontracting buffer.';
-  else msg += ' — Plan is feasible. Try a different strategy to compare total costs.';
-
+  const input = { demand: preset.demand, strategy };
+  AP_FIELDS.forEach(f => { input[f] = +document.getElementById('ap-' + f).value; });
   const res = document.getElementById('ap-result');
-  res.innerHTML=msg; res.classList.add('show');
+  let r;
+  try { r = W6Model.plan(input); } catch (e) { res.textContent = e.message; res.classList.add('show'); return; }
+
+  const n = v => v.toLocaleString('en-US');
+  const COLS = {
+    chase: [['Workers needed','workers',n],['Hires','hires',n],['Layoffs','layoffs',n],['Hiring cost','hireCost',usd],['Layoff cost','layoffCost',usd]],
+    level: [['Workers','workers',n],['Ending inventory','inventory',n],['Holding cost','holdCost',usd],['Hiring cost','hireCost',usd],['Layoff cost','layoffCost',usd]],
+    mixed: [['Workers','workers',n],['Overtime ' + preset.unit,'ot',n],['Ending inventory','inventory',n],['Holding cost','holdCost',usd],['Overtime cost','otCost',usd],['Hire or layoff cost','crewCost',usd]]
+  }[strategy];
+  document.getElementById('ap-thead').innerHTML = '<tr>' + ['Month','Demand',...COLS.map(c => c[0]),'Month total'].map(c => `<th scope="col">${c}</th>`).join('') + '</tr>';
+  document.getElementById('ap-tbody').innerHTML = r.rows.map((x, i) =>
+    `<tr${x.inventory < 0 ? ' class="shortage"' : ''}><td style="white-space:nowrap">Month ${i + 1}</td><td class="num">${n(x.demand)}</td>${COLS.map(([, k, f]) =>
+      `<td class="num">${k === 'inventory' && x[k] < 0 ? 'Short ' + n(-x[k]) : f(x[k])}</td>`).join('')}<td class="num">${usd(x.cost)}</td></tr>`).join('') +
+    `<tr class="total"><td>Total</td><td></td>${COLS.map(([, k, f]) => `<td class="num">${f === usd ? usd(r[k]) : ''}</td>`).join('')}<td class="num">${usd(r.total)}</td></tr>`;
+  document.getElementById('ap-output-area').style.display = 'block';
+
+  const NAMES = { chase: 'Chase', level: 'Level', mixed: 'Mixed' };
+  apRuns[strategy] = r;
+  let msg = `<strong>${NAMES[strategy]} plan: ${usd(r.total)}</strong>. ` + (r.feasible
+    ? 'It meets demand every month.'
+    : 'It runs short in at least one month, so it does not work as written, whatever it costs.');
+  const done = Object.keys(NAMES).filter(k => apRuns[k]);
+  if (done.length > 1) {
+    msg += `<br>So far: ${done.map(k => `${NAMES[k]} ${usd(apRuns[k].total)}${apRuns[k].feasible ? '' : ' (runs short)'}`).join(' · ')}`;
+  }
+  if (done.length < 3) msg += `<br>Next, try ${Object.keys(NAMES).filter(k => !apRuns[k]).map(k => NAMES[k].toLowerCase()).join(' and ')}.`;
+  res.innerHTML = msg; res.classList.add('show');
 }
+AP_FIELDS.forEach(f => document.getElementById('ap-' + f).addEventListener('input', resetAP));
+updateAPPreset();
 
 
 /* ══════════════════════════════════════
@@ -1062,7 +1014,7 @@ const JOBS = [
 ];
 
 (function initSeqTable(){
-  let h='<div class="seq-table-wrap"><table class="seq-table"><thead><tr>';
+  let h='<div class="seq-table-wrap" tabindex="0"><table class="seq-table"><thead><tr>';
   ['Job','Description','Proc. Time (hrs)','Due (hrs)','Revenue'].forEach(c=>h+=`<th>${c}</th>`);
   h+='</tr></thead><tbody>';
   JOBS.forEach(j=>{
@@ -1098,17 +1050,18 @@ function runSeq(rule){
   let rows=[];
   seq.forEach(j=>{
     ct+=j.pt;
-    const late=Math.max(ct-j.due,0);
+    const lateness=ct-j.due;
+    const late=Math.max(lateness,0);
     if(late>0){ lateCount++; totalRevLate+=j.revenue; }
     totalCT+=ct;
-    rows.push({...j,ct,late});
+    rows.push({...j,ct,lateness,late});
   });
   const avgFT=(totalCT/seq.length).toFixed(1);
 
   let h=`<div style="margin-top:.75rem;">
     <div class="section-label">${label} — Results</div>
-    <div class="seq-table-wrap"><table class="seq-table"><thead><tr>`;
-  ['Order','Job','Description','Proc.','Completion','Due','Lateness'].forEach(c=>h+=`<th>${c}</th>`);
+    <div class="seq-table-wrap" tabindex="0"><table class="seq-table"><thead><tr>`;
+  ['Order','Job','Description','Proc.','Completion','Due','Lateness','Tardiness'].forEach(c=>h+=`<th>${c}</th>`);
   h+='</tr></thead><tbody>';
   rows.forEach((r,i)=>{
     const lateClass = r.late>0?'late':'ontime';
@@ -1116,7 +1069,8 @@ function runSeq(rule){
     h+=`<tr${hl}><td>${i+1}</td><td><strong>${r.id}</strong></td><td>${r.name}</td>
       <td class="num">${r.pt}</td><td class="num">${r.ct}</td>
       <td class="num">${r.due}</td>
-      <td class="num ${lateClass}">${r.late>0?'+'+r.late+' ★':'On time'}</td></tr>`;
+      <td class="num">${r.lateness}</td>
+      <td class="num ${lateClass}">${r.late}</td></tr>`;
   });
   h+='</tbody></table></div>';
   h+=`<div class="result-banner show" style="margin-top:.65rem;">
@@ -1142,12 +1096,9 @@ function runMRP(){
   const ss    = +document.getElementById('mrp-ss').value;
   const lt    = +document.getElementById('mrp-lt').value;
 
-  const grossReq = kits * per;
-  const available = oh + sr;
-  const netReq = Math.max(grossReq + ss - available, 0);
-  const orderQty = netReq;
-  const releaseWeek = 3 - lt; // requirement week 3
-  const feasible = netReq===0 || releaseWeek >= 1;
+  const lot   = +document.getElementById('mrp-lot').value;
+  const m = W6Model.mrp({ kits, per, onHand: oh, receipt: sr, receiptWeek: 2, safety: ss, lead: lt, need: 3, lot });
+  const grossReq = m.gross, available = m.available, netReq = m.net, orderQty = m.order, releaseWeek = m.release, feasible = m.feasible;
 
   // Build MRP record table — 5 weeks
   const weeks = [1,2,3,4,5];
@@ -1169,7 +1120,7 @@ function runMRP(){
     r.oh_end = projOH;
   });
 
-  let h='<div class="mrp-table-wrap"><table class="mrp-table"><thead><tr>';
+  let h='<div class="mrp-table-wrap" tabindex="0"><table class="mrp-table"><thead><tr>';
   h+='<th class="row-hdr">MRP Record — Sterile Liners</th>';
   weeks.forEach(w=>h+=`<th>Wk ${w}</th>`);
   h+='</tr></thead><tbody>';
@@ -1203,7 +1154,7 @@ function runMRP(){
   } else if(netReq===0){
     msg=`<strong>No order needed.</strong> Available supply (${available} liners) covers the gross requirement of ${grossReq} liners and leaves ${available-grossReq} liners, meeting the ${ss}-liner safety-stock target.`;
   } else {
-    msg=`<strong>Order ${orderQty} liners in Week ${releaseWeek}</strong> to arrive in Week 3. Gross requirement: ${grossReq}; safety-stock target: ${ss}; available supply: ${oh} on-hand + ${sr} scheduled receipt = ${available}. Net requirement: max(0, ${grossReq} + ${ss} − ${available}) = ${netReq}.`;
+    msg=`<strong>Order ${orderQty} liners in Week ${releaseWeek}</strong> to arrive in Week 3. Gross requirement: ${grossReq}; safety-stock target: ${ss}; available supply: ${oh} on-hand + ${sr} scheduled receipt = ${available}. Net requirement: max(0, ${grossReq} + ${ss} − ${available}) = ${netReq}.` + (m.extra ? ` Whole lots of ${lot} bring in ${m.extra} more than you need, and they carry into later weeks as inventory.` : '');
   }
   const res=document.getElementById('mrp-result');
   res.innerHTML=msg; res.classList.add('show');
@@ -1342,7 +1293,8 @@ function checkAnswer(qi){
   const q=QUESTIONS[qi];
   const selected=answered[qi];
   if(selected===undefined){
-    alert('Please select an answer first.'); return;
+    const hint=document.getElementById(`qfb-${qi}`);
+    hint.className='quiz-fb show'; hint.textContent='Pick an answer first.'; return;
   }
   const fb=document.getElementById(`qfb-${qi}`);
   const correct=selected===q.ans;
@@ -1371,11 +1323,11 @@ const CL={
     'I can compute total chase strategy cost (hiring + layoff costs across all periods)',
     'I can build a level strategy inventory schedule and spot infeasible periods (negative ending inventory)',
     'I can identify when a mixed strategy is preferable and name at least two levers it uses',
-    'I can explain which Cowford subsidiary best illustrates each strategy and why',
+    'I can explain why a service such as Tech Services cannot use a level plan the way Medical Supply can',
   ],
   'cl-seq':[
     'I can sort a job queue under SPT, EDD, and FCFS and compute completion times',
-    'I can calculate average flow time and per-job lateness (never negative) for any sequence',
+    'I can calculate average flow time, signed lateness and nonnegative tardiness for any sequence',
     'I can explain what each rule optimizes and under what business conditions you would choose it',
     'I know where job sequencing rules do NOT apply (project-based operations like Green Build)',
   ],
@@ -1400,8 +1352,8 @@ function buildChecklist(){
     let h='';
     items.forEach((item,i)=>{
       clTotal++;
-      h+=`<label class="check-item" id="cli-${id}-${i}" onclick="toggleCheck(this,'${id}',${i})">
-        <input type="checkbox" onclick="event.stopPropagation()"> ${item}
+      h+=`<label class="check-item" id="cli-${id}-${i}">
+        <input type="checkbox" onchange="toggleCheck(this)"> ${item}
       </label>`;
     });
     el.innerHTML=h;
@@ -1409,10 +1361,8 @@ function buildChecklist(){
   updateReadyProgress();
 }
 
-function toggleCheck(el,id,i){
-  const cb=el.querySelector('input');
-  cb.checked=!cb.checked;
-  el.classList.toggle('checked',cb.checked);
+function toggleCheck(cb){
+  cb.closest('.check-item').classList.toggle('checked',cb.checked);
   clChecked=document.querySelectorAll('.check-item.checked').length;
   updateReadyProgress();
 }
