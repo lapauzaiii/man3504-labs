@@ -34,6 +34,10 @@
     .lola p { margin: 0; }
     @media (max-width: 720px) { .cards3 { grid-template-columns: 1fr; } }
     @media print { .cta, .sg-header a { display: none; } details.wk { break-inside: avoid; } details.wk:not([open]) > *:not(summary) { display: block; } }
+  /* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+      .card3 strong, .sg-main strong > a, .card3 strong a { color: #f5a06b; }
+}
   </style>
 </head>
 <body>

@@ -223,7 +223,7 @@ function renderBlock(b) {
     case 'p': return `<p>${inline(b.text)}</p>`;
     case 'ul': return `<ul>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ul>`;
     case 'ol': return `<ol>${b.items.map(t => `<li>${inline(t)}</li>`).join('')}</ol>`;
-    case 'table': return `<div class="table-wrap"><table><thead><tr>${b.head.map((h, i) => `<th scope="col"${i && b.rows.every(r => isNum(r[i])) ? ' class="num"' : ''}>${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${isNum(c) ? ' class="num"' : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'table': return `<div class="table-wrap" tabindex="0"><table><thead><tr>${b.head.map((h, i) => `<th scope="col"${i && b.rows.every(r => isNum(r[i])) ? ' class="num"' : ''}>${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${isNum(c) ? ' class="num"' : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'steps': return `<ol class="steps">${b.items.map(t => `<li class="step">${inline(t)}</li>`).join('')}</ol>`;
     case 'lab': return `<p class="lab-link">${inline(b.text).replace('<a ', '<a class="btn-lab" ')}</p>`;
     case 'poll': return renderQuestion(b, 'poll');

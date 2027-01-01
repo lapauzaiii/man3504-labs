@@ -12,7 +12,7 @@ New workspaces use independent illustrative data from the Notion instructor labs
 
 Instructor solutions and spoken talk tracks remain in instructor Notion pages. Do not put keys, instructor notes, graded item banks or instructor Notion links in this public repository or its history. An unlisted URL or noindex directive is not access control.
 
-Formats vary by topic. A four-phase format is not required for every resource. New workspaces provide no keyed correctness feedback; the instructor leads the debrief.
+Formats vary by topic. A four-phase format is not required for every resource. Classroom workspaces give no keyed feedback on the case itself; the instructor leads the debrief. The short key-points check at the end does give feedback, on separate practice questions.
 
 ## Maintenance
 
@@ -20,6 +20,7 @@ Formats vary by topic. A four-phase format is not required for every resource. N
 - `styles/shared.css`: existing course palette and styles.
 - `styles/classroom.css`: classroom workspace styles.
 - `js/classroom-cases.js`: student datasets and prompts only.
+- `js/keypoints.js` and `styles/keypoints.css`: the "Lock in the week" check at the end of each weekly lab. Original questions only: never copy Canvas quiz, class deck or recap questions into it.
 - `js/classroom.js`: saving, data/work export, import, printing and charts.
 - `labs/`: resource entry points and existing lab logic.
 - `docs/CANVAS-EMBEDDING.md`: complete URL list and embedding guidance.

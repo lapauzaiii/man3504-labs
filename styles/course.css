@@ -222,3 +222,12 @@ body.presenting .lola-note { display: none; }
 .discuss-callout .video-section p { margin: 4px 0; }
 .week-list li.current { background: var(--bg); border-left: 4px solid var(--orange); padding-left: 8px; border-radius: 0 6px 6px 0; }
 .week-list li.current::after { content: " ← this week"; color: var(--orange-dark); font-weight: 700; font-size: .85rem; }
+
+/* Dark mode: the brand orange is tuned for white backgrounds, so orange text needs a lighter tint. */
+@media (prefers-color-scheme: dark) {
+  .week-list .wk, .week-list li.current::after, .lola .bubble-name, .discuss-callout .callout-k, .week-path .path-k::before { color: #ffb48a; }
+  .discuss-callout.online .callout-k, .discuss-callout .video-section .callout-k { color: var(--navy-2); }
+  .lola .bubble, .title-slide .lola .bubble, body.presenting .title-slide .lola .bubble { color: #eef2f6; }
+  /* Present mode stays white, so links there keep a dark blue. */
+  body.presenting .slide:not(.title-slide) a:not(.btn-lab) { color: #0a4f96; }
+}

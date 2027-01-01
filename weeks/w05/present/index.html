@@ -130,13 +130,13 @@
 <section class="slide" id="s15" aria-label="Slide 15 of 20: Choosing a forecasting method">
   <p class="tag">Concept · Weeks 4 and 5</p>
   <h2>Choosing a forecasting method</h2>
-  <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Situation</th><th scope="col">Starting method</th></tr></thead><tbody><tr><th scope="row">No history, new product</th><td>Market research, Delphi</td></tr><tr><th scope="row">Short term, stable history</th><td>Moving average, exponential smoothing</td></tr><tr><th scope="row">History with a trend</th><td>Trend projection (regression on time)</td></tr><tr><th scope="row">A measurable driver</th><td>Causal regression</td></tr><tr><th scope="row">Known upcoming event</th><td>Statistical forecast plus judgment adjustment</td></tr></tbody></table></div>
+  <div class="slide-body"><div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Situation</th><th scope="col">Starting method</th></tr></thead><tbody><tr><th scope="row">No history, new product</th><td>Market research, Delphi</td></tr><tr><th scope="row">Short term, stable history</th><td>Moving average, exponential smoothing</td></tr><tr><th scope="row">History with a trend</th><td>Trend projection (regression on time)</td></tr><tr><th scope="row">A measurable driver</th><td>Causal regression</td></tr><tr><th scope="row">Known upcoming event</th><td>Statistical forecast plus judgment adjustment</td></tr></tbody></table></div>
 <ul><li>Whatever the method, measure its error with Week 4&#39;s tools: MAD, MAPE, and the tracking signal.</li></ul></div>
 </section>
 <section class="slide" id="s16" aria-label="Slide 16 of 20: Real world vs. Cowford">
   <p class="tag">Compare</p>
   <h2>Real world vs. Cowford</h2>
-  <div class="slide-body"><div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Zillow</th><th scope="col">Cowford Coffee</th></tr></thead><tbody><tr><th scope="row">The model</th><td>Home prices from market data</td><td>Cold brews = −92 + 5.6 × temperature</td></tr><tr><th scope="row">Where it breaks</th><td>Prices moved in ways the model had not seen</td><td>Far outside the 70 to 90°F data</td></tr><tr><th scope="row">The guardrail</th><td>Limit what you bet on one forecast</td><td>Check R² and stay near the data</td></tr></tbody></table></div></div>
+  <div class="slide-body"><div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Question</th><th scope="col">Zillow</th><th scope="col">Cowford Coffee</th></tr></thead><tbody><tr><th scope="row">The model</th><td>Home prices from market data</td><td>Cold brews = −92 + 5.6 × temperature</td></tr><tr><th scope="row">Where it breaks</th><td>Prices moved in ways the model had not seen</td><td>Far outside the 70 to 90°F data</td></tr><tr><th scope="row">The guardrail</th><td>Limit what you bet on one forecast</td><td>Check R² and stay near the data</td></tr></tbody></table></div></div>
 </section>
 <section class="slide" id="s17" aria-label="Slide 17 of 20: Season thread: Cowford Bakery">
   <p class="tag">Follows Cowford Bakery all semester</p>
@@ -147,7 +147,7 @@
   <p class="tag">Lab · about 15 minutes</p>
   <h2>Lab: Forecasting Methods Lab</h2>
   <div class="slide-body"><p>Business question: Cowford Coffee wants to set each day&#39;s cold brew batch from the weather forecast. How far should it trust the temperature line?</p>
-<p>Open the Forecasting Methods Lab. Run the cold brew regression, change the trend strength and the number of months, and watch the slope, R², and forecast change. Then work through the method-selection scenarios.</p>
+<p>Open the Forecasting Methods Lab. Fit the temperature line, then forecast an 88°F week and a 105°F week. Add the rainy week and watch what happens to R². Then switch to sales by month and compare. If time allows, work through the method-selection scenarios.</p>
 <p class="lab-link"><a class="btn-lab" href="../../../labs/w5-forecasting/">Open the Forecasting Methods Lab</a></p></div>
 </section>
 <section class="slide" id="s19" aria-label="Slide 19 of 20: Exit question">
